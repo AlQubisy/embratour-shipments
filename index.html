@@ -9,67 +9,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-dark: #071b34;
-      --navy: #0b2c59;
-      --navy-mid: #12407a;
-      --teal: #0d9488;
-      --teal-light: #14b8a6;
-      --cyan: #0891b2;
-      --gold: #d97706;
-      --gold-light: #f59e0b;
-      --bg: #eef3f8;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #d5dfea;
+      --navy-dark: #071b34; --navy: #0b2c59; --navy-mid: #12407a;
+      --teal: #0d9488; --teal-light: #14b8a6; --cyan: #0891b2;
+      --gold: #d97706; --bg: #eef3f8; --card: #ffffff;
+      --text: #0f172a; --muted: #64748b; --border: #d5dfea;
       --shadow-sm: 0 2px 8px rgba(11, 44, 89, 0.06);
       --shadow-md: 0 8px 24px rgba(11, 44, 89, 0.10);
       --shadow-lg: 0 20px 50px rgba(7, 27, 52, 0.35);
       --radius: 14px;
     }
-
     * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
-    body {
-      background:
-        radial-gradient(circle at 10% 0%, rgba(8, 145, 178, 0.08), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(11, 44, 89, 0.07), transparent 40%),
-        var(--bg);
-      margin: 0; padding: 14px; color: var(--text); min-height: 100vh;
-    }
+    body { background: radial-gradient(circle at 10% 0%, rgba(8, 145, 178, 0.08), transparent 36%), var(--bg); margin: 0; padding: 14px; color: var(--text); min-height: 100vh; }
     .app-container { max-width: 1520px; margin: 0 auto; }
 
     /* شاشة الدخول */
-    .login-overlay {
-      position: fixed; inset: 0;
-      background:
-        linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.82) 55%, rgba(8, 145, 178, 0.72)),
-        url("images/hero-banner.jpg") center/cover no-repeat;
-      display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px;
-    }
-    .login-box {
-      position: relative; z-index: 2; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      width: 100%; max-width: 420px; border-radius: 20px; padding: 34px 28px 28px; text-align: center;
-      box-shadow: var(--shadow-lg); border-top: 5px solid var(--gold);
-    }
-    .login-logo-wrap { width: 96px; height: 96px; margin: 0 auto 12px; background: linear-gradient(145deg, #f8fafc, #e2e8f0); border-radius: 22px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .login-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.82) 55%, rgba(8, 145, 178, 0.72)), url("images/hero-banner.jpg") center/cover no-repeat; display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
+    .login-box { background: rgba(255, 255, 255, 0.96); width: 100%; max-width: 420px; border-radius: 20px; padding: 34px 28px 28px; text-align: center; box-shadow: var(--shadow-lg); border-top: 5px solid var(--gold); }
+    .login-logo-wrap { width: 96px; height: 96px; margin: 0 auto 12px; background: #f8fafc; border-radius: 22px; display: flex; align-items: center; justify-content: center; padding: 8px; }
     .login-logo { width: 100%; height: 100%; object-fit: contain; }
     .login-badge { display: inline-block; background: #e0f2fe; color: var(--navy); font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
     .login-box h2 { margin: 0 0 4px; color: var(--navy); font-size: 22px; font-weight: 800; }
     .login-box p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
     .login-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; text-align: center; margin-bottom: 12px; outline: none; background: #f8fafc; }
-    .login-input:focus { border-color: var(--cyan); background: #fff; box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.14); }
     .login-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--cyan)); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
     .login-error { color: #dc2626; font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 20px; }
 
     /* الهيدر */
-    .header {
-      background:
-        linear-gradient(to left, rgba(7, 27, 52, 0.90) 25%, rgba(11, 44, 89, 0.68) 65%, rgba(14, 90, 120, 0.45) 100%),
-        url("images/hero-banner.jpg") center/cover no-repeat;
-      color: #fff; padding: 20px 24px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow-md); border-bottom: 3px solid var(--gold);
-    }
+    .header { background: linear-gradient(to left, rgba(7, 27, 52, 0.90) 25%, rgba(11, 44, 89, 0.68) 65%, rgba(14, 90, 120, 0.45) 100%), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 20px 24px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow-md); border-bottom: 3px solid var(--gold); }
     .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-logo-frame { width: 66px; height: 66px; background: rgba(255, 255, 255, 0.96); border-radius: 14px; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-logo-frame { width: 66px; height: 66px; background: rgba(255,255,255,0.96); border-radius: 14px; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .header-logo { width: 100%; height: 100%; object-fit: contain; }
     .header-titles h1 { margin: 0; font-size: 20px; font-weight: 800; }
     .header-subtitle { font-size: 12.5px; color: #e0f2fe; display: block; margin-top: 2px; }
@@ -81,7 +49,7 @@
     /* الأزرار */
     .btn { padding: 9px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: linear-gradient(135deg, var(--teal), var(--cyan)); color: #fff; }
-    .btn-refresh { background: rgba(7, 27, 52, 0.45); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-refresh { background: rgba(7, 27, 52, 0.45); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
     .btn-lock { background: rgba(220, 38, 38, 0.90); color: #fff; }
     .btn-edit { background: var(--navy-mid); color: #fff; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
     .btn-delete { background: #ef4444; color: #fff; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
@@ -91,17 +59,16 @@
 
     /* التابات */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; background: var(--card); padding: 7px; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-    .tab-btn { flex: 1; min-width: 155px; padding: 11px 14px; border: none; border-radius: 10px; background: transparent; color: #475569; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.2s; }
+    .tab-btn { flex: 1; min-width: 130px; padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: #475569; font-weight: 700; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: linear-gradient(135deg, var(--navy), var(--cyan)); color: #fff; }
 
-    /* الإحصائيات */
+    /* الإحصائيات والبحث */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-box { background: var(--card); padding: 15px 18px; border-radius: var(--radius); border: 1px solid var(--border); border-right: 4px solid var(--navy); box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
     .stat-info span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-info strong { font-size: 22px; color: var(--navy); font-weight: 800; }
     .stat-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
-    /* البحث والفلترة */
     .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; background: var(--card); padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
     .controls > input { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; flex: 2; min-width: 220px; outline: none; background: #f8fafc; }
     .filter-group { display: flex; gap: 8px; flex: 2.2; min-width: 280px; align-items: center; background: #f8fafc; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap; }
@@ -116,7 +83,7 @@
     .ms-options { overflow-y: auto; padding: 4px 0; max-height: 215px; }
     .ms-option { display: flex; align-items: center; gap: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
 
-    /* الجدول */
+    /* الجداول */
     .table-wrap { background: var(--card); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid #e8eef5; text-align: right; white-space: nowrap; }
@@ -152,21 +119,19 @@
     .sea-fill.arrived { background: linear-gradient(90deg, #34d399, #059669); }
     .ship-icon { position: absolute; top: -11px; transform: translateX(50%); font-size: 15px; }
 
-    /* التتبع */
-    .track-hero { background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.80) 55%, rgba(14, 116, 144, 0.72)), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 34px 20px; border-radius: 18px; text-align: center; margin-bottom: 18px; border-bottom: 3px solid var(--gold); }
+    /* كروت */
+    .track-card { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 18px; border-top: 4px solid var(--cyan); }
+    .track-hero { background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.80)), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 34px 20px; border-radius: 18px; text-align: center; margin-bottom: 18px; border-bottom: 3px solid var(--gold); }
     .track-search-box { display: flex; max-width: 880px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
     .track-search-box input { flex: 2.2; padding: 13px; border-radius: 10px; border: none; font-size: 15px; min-width: 240px; font-family: monospace; text-align: center; }
-    .track-search-box select { flex: 1.5; padding: 13px 12px; border-radius: 10px; border: none; font-size: 13.5px; font-weight: 700; }
+    .track-search-box select { flex: 1.5; padding: 13px 12px; border-radius: 10px; border: none; font-weight: 700; }
     .track-search-box button.track-btn-search { flex: 0.8; padding: 13px 20px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--teal), var(--teal-light)); color: #fff; font-weight: 700; cursor: pointer; }
     .track-search-box button.track-btn-clear { flex: 0.6; padding: 13px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35); background: rgba(7, 27, 52, 0.45); color: #fff; font-weight: 700; cursor: pointer; }
     .quick-pills { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .pill { background: rgba(7, 27, 52, 0.50); color: #fff; border: 1px solid rgba(255,255,255,0.30); padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; font-family: monospace; }
-    .track-card { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 18px; border-top: 4px solid var(--cyan); }
     .carriers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
     .carrier-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 11px; padding: 13px 10px; text-align: center; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
-    .carrier-card strong { font-size: 14px; color: var(--navy); font-weight: 800; }
-    .carrier-card span { font-size: 11px; color: var(--muted); }
-    .details-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; background: #f8fafc; padding: 13px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .details-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; background: #f8fafc; padding: 13px; border-radius: 10px; }
 
     /* الصرف */
     .fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -175,11 +140,10 @@
     .calc-bar { background: #f1f6fb; border: 1px solid #cfe0f2; padding: 14px 16px; border-radius: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .calc-bar input, .calc-bar select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 
-    /* لوحة التحكم (الصلاحيات والأعمدة) */
+    /* لوحة التحكم */
     .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
     .perm-section { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .perm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-    .perm-header strong { font-size: 13.5px; color: var(--navy); }
     .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .perm-item { display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #dbe4ee; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .perm-item input { width: 15px; height: 15px; accent-color: var(--cyan); cursor: pointer; margin: 0; }
@@ -191,7 +155,7 @@
     .modal-content { background: #fff; width: 100%; max-width: 920px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--navy); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
     .modal-header h3 { margin: 0; color: var(--navy); font-weight: 800; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
     .form-group input, .form-group select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #f8fafc; outline: none; }
     .loading { text-align: center; padding: 34px; font-weight: 700; color: var(--muted); }
@@ -238,12 +202,14 @@
 
   <nav class="tabs" id="mainTabs">
     <button class="tab-btn active" id="tabBtnTable" onclick="switchTab('table')">📋 جدول الشحنات</button>
-    <button class="tab-btn" id="tabBtnTrack" onclick="switchTab('track')">🚢 التتبع المباشر عبر التوكيلات</button>
-    <button class="tab-btn" id="tabBtnTariff" onclick="switchTab('tariff')">📑 التعريفة الجمركية وأسعار العملات</button>
-    <button class="tab-btn" id="tabBtnAdmin" onclick="switchTab('admin')" style="display:none;">⚙️ لوحة التحكم (المستخدمين والصلاحيات)</button>
+    <button class="tab-btn" id="tabBtnExporters" onclick="switchTab('exporters')">🏢 الموردين</button>
+    <button class="tab-btn" id="tabBtnFactories" onclick="switchTab('factories')">🏭 المصانع</button>
+    <button class="tab-btn" id="tabBtnTrack" onclick="switchTab('track')">🚢 التتبع المباشر</button>
+    <button class="tab-btn" id="tabBtnTariff" onclick="switchTab('tariff')">📑 التعريفة والعملات</button>
+    <button class="tab-btn" id="tabBtnAdmin" onclick="switchTab('admin')" style="display:none;">⚙️ لوحة التحكم</button>
   </nav>
 
-  <!-- التاب الأول: جدول الشحنات -->
+  <!-- 1. جدول الشحنات -->
   <section id="viewTable">
     <div class="stats">
       <div class="stat-box" style="border-right-color:#0b2c59;"><div class="stat-info"><span>إجمالي الشحنات</span><strong id="totalCount">0</strong></div><div class="stat-icon" style="background:#e0e7ff;">📦</div></div>
@@ -251,19 +217,15 @@
       <div class="stat-box" style="border-right-color:#d97706;"><div class="stat-info"><span>قيد الإجراء / اسيد</span><strong id="pendingCount">0</strong></div><div class="stat-icon" style="background:#fef3c7;">⏳</div></div>
       <div class="stat-box" style="border-right-color:#0891b2;"><div class="stat-info"><span>نتائج الفلترة</span><strong id="filteredCount">0</strong></div><div class="stat-icon" style="background:#cffafe;">🔎</div></div>
     </div>
-
     <div class="controls">
       <input type="text" id="searchInput" placeholder="🔍 بحث برقم ACID، الفاتورة، البوليصة، الصنف، أو العميل..." oninput="renderTable()">
       <div class="filter-group">
         <span style="font-size:13px; font-weight:700;">فلترة حسب:</span>
         <select id="filterColumnSelect" onchange="populateFilterValues()">
           <option value="">-- اختر العمود --</option>
-          <option value="الحاله">الحالة</option>
-          <option value="العميل">العميل</option>
-          <option value="مصنع">المصنع</option>
-          <option value="الصنف">الصنف</option>
-          <option value="ميناء">الميناء</option>
-          <option value="المستند">المستند</option>
+          <option value="الحاله">الحالة</option><option value="العميل">العميل</option>
+          <option value="مصنع">المصنع</option><option value="الصنف">الصنف</option>
+          <option value="ميناء">الميناء</option><option value="المستند">المستند</option>
         </select>
         <div class="multi-select" id="multiSelectWrapper">
           <button type="button" class="multi-select-btn" id="multiSelectBtn" onclick="toggleMultiSelect()" disabled><span id="multiSelectLabel">-- اختر القيم --</span><span style="font-size:10px;">▼</span></button>
@@ -275,17 +237,68 @@
       </div>
       <button class="btn btn-clear" onclick="resetFilters()">مسح الفلتر ✖</button>
     </div>
-
     <div class="table-wrap">
       <div id="loader" class="loading">⏳ جاري الاتصال بـ Google Sheets وتحميل البيانات...</div>
-      <table id="shipmentsTable" style="display:none;">
-        <thead><tr id="tableHeaderRow"></tr></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+      <table id="shipmentsTable" style="display:none;"><thead><tr id="tableHeaderRow"></tr></thead><tbody id="tableBody"></tbody></table>
     </div>
   </section>
 
-  <!-- التاب الثاني: التتبع المباشر -->
+  <!-- 2. الموردين (EXPORTER) -->
+  <section id="viewExporters" style="display:none;">
+    <div class="track-card" style="border-top-color:#0d9488;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 style="margin:0; color:var(--navy); font-weight:800;">🏢 بيانات الموردين (EXPORTER) — <span id="exportersCount">0</span></h3>
+        <button class="btn btn-primary" onclick="openExporterModal()">+ مورد جديد</button>
+      </div>
+      <input type="text" id="exporterSearch" placeholder="🔍 بحث بالرقم الضريبي، اسم المورد، الدولة، مسئول التواصل، أو التليفون..." oninput="renderExportersTable()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:14px; background:#f8fafc;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>إجراء</th>
+              <th>الرقم الضريبى</th>
+              <th>المورد</th>
+              <th>الدولة</th>
+              <th>مسئول التواصل</th>
+              <th>رقم التليفون</th>
+              <th>الإيميل</th>
+              <th>العنوان</th>
+            </tr>
+          </thead>
+          <tbody id="exportersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. المصانع (FACRTORY) -->
+  <section id="viewFactories" style="display:none;">
+    <div class="track-card" style="border-top-color:#d97706;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 style="margin:0; color:var(--navy); font-weight:800;">🏭 بيانات المصانع (FACRTORY) — <span id="factoriesCount">0</span></h3>
+        <button class="btn btn-primary" onclick="openFactoryModal()">+ مصنع جديد</button>
+      </div>
+      <input type="text" id="factorySearch" placeholder="🔍 بحث باسم المصنع عربي أو إنجليزي، الرقم الضريبي، أو التليفون..." oninput="renderFactoriesTable()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:14px; background:#f8fafc;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>إجراء</th>
+              <th>اسم المصنع عربى</th>
+              <th>اسم المصنع انجليزى</th>
+              <th>رقم ضريبى</th>
+              <th>العنوان</th>
+              <th>تليفون</th>
+              <th>إيميل</th>
+            </tr>
+          </thead>
+          <tbody id="factoriesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. التتبع المباشر -->
   <section id="viewTrack" style="display:none;">
     <div class="track-hero">
       <h2>🚢 بوابة التتبع المباشر عبر التوكيلات الملاحية</h2>
@@ -293,16 +306,11 @@
       <div class="track-search-box">
         <input type="text" id="trackQuery" placeholder="مثال: 237111150 أو COSU6470804580..." onkeypress="if(event.key==='Enter') runDirectTracking()">
         <select id="trackCarrierSelect">
-          <option value="AUTO">🔍 عرض كل الروابط + كشف تلقائي</option>
-          <option value="MAEU">Maersk Line (MAEU)</option>
-          <option value="MSCU">MSC (MSCU)</option>
-          <option value="CMDU">CMA CGM (CMDU)</option>
-          <option value="COSU">COSCO Shipping (COSU)</option>
-          <option value="HLCU">Hapag-Lloyd (HLCU)</option>
-          <option value="ONEY">ONE Line (ONEY)</option>
-          <option value="EGLV">Evergreen (EGLV)</option>
-          <option value="DPW">DP World (السخنة)</option>
-          <option value="MT">MarineTraffic</option>
+          <option value="AUTO">🔍 عرض كل الروابط</option>
+          <option value="MAEU">Maersk Line</option><option value="MSCU">MSC</option>
+          <option value="CMDU">CMA CGM</option><option value="COSU">COSCO</option>
+          <option value="HLCU">Hapag-Lloyd</option><option value="ONEY">ONE</option>
+          <option value="EGLV">Evergreen</option><option value="DPW">DP World</option>
         </select>
         <button class="track-btn-search" onclick="runDirectTracking()">بحث</button>
         <button class="track-btn-clear" onclick="clearDirectTracking()">مسح ✖</button>
@@ -313,7 +321,7 @@
     <div id="localMatchResultArea"></div>
   </section>
 
-  <!-- التاب الثالث: التعريفة والعملات -->
+  <!-- 5. التعريفة والعملات -->
   <section id="viewTariff" style="display:none;">
     <div class="track-card" style="border-top-color:#d97706;">
       <h3 style="margin:0 0 12px; color:var(--navy); font-weight:800;">💱 أسعار الصرف الجمركية (منصة نافذة)</h3>
@@ -327,13 +335,7 @@
       <div class="calc-bar">
         <strong>🧮 حاسبة الفاتورة:</strong>
         <input type="number" id="calcAmount" placeholder="المبلغ" oninput="calcCurrency()">
-        <select id="calcRate" onchange="calcCurrency()">
-          <option value="54.161">USD — 54.161</option>
-          <option value="57.773">EUR — 57.773</option>
-          <option value="69.174">GBP — 69.174</option>
-          <option value="8.08">CNY — 8.08</option>
-          <option value="14.438">SAR — 14.438</option>
-        </select>
+        <select id="calcRate" onchange="calcCurrency()"><option value="54.161">USD — 54.161</option><option value="57.773">EUR — 57.773</option><option value="69.174">GBP — 69.174</option><option value="8.08">CNY — 8.08</option><option value="14.438">SAR — 14.438</option></select>
         <span id="calcResult" style="font-weight:800; color:#047857;">= 0.00 ج.م</span>
       </div>
     </div>
@@ -347,72 +349,45 @@
     </div>
   </section>
 
-  <!-- التاب الرابع: لوحة التحكم الشاملة -->
+  <!-- 6. لوحة التحكم -->
   <section id="viewAdmin" style="display:none;">
     <div class="track-card" style="border-top-color:#7c3aed;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
         <h3 id="userFormTitle" style="margin:0; color:var(--navy); font-weight:800;">➕ إضافة مستخدم جديد للنظام</h3>
         <button type="button" class="btn btn-clear" id="cancelUserEditBtn" onclick="resetUserForm()" style="display:none;">إلغاء التعديل</button>
       </div>
-
       <form id="userForm" onsubmit="submitUserForm(event)">
         <input type="hidden" id="editTargetUsername" value="">
         <div class="admin-form-grid">
-          <div class="form-group"><label>اسم المستخدم (إنجليزي)</label><input type="text" id="u_username" required placeholder="مثال: client1"></div>
-          <div class="form-group"><label>كلمة المرور</label><input type="text" id="u_password" required placeholder="مثال: 123456"></div>
-          <div class="form-group"><label>الاسم الكامل</label><input type="text" id="u_name" required placeholder="مثال: شركة جلوبال"></div>
-          <div class="form-group">
-            <label>الصلاحية (Role)</label>
-            <select id="u_role" onchange="applyRoleDefaults()">
-              <option value="CUSTOMER">عميل (CUSTOMER)</option>
-              <option value="EMPLOYEE">موظف (EMPLOYEE)</option>
-              <option value="ADMIN">مدير (ADMIN)</option>
-            </select>
-          </div>
-          <div class="form-group"><label>العميل المخصص (أو ALL)</label><input type="text" id="u_client" value="ALL" placeholder="ALL أو اسم العميل"></div>
+          <div class="form-group"><label>اسم المستخدم</label><input type="text" id="u_username" required></div>
+          <div class="form-group"><label>كلمة المرور</label><input type="text" id="u_password" required></div>
+          <div class="form-group"><label>الاسم الكامل</label><input type="text" id="u_name" required></div>
+          <div class="form-group"><label>الصلاحية</label><select id="u_role" onchange="applyRoleDefaults()"><option value="CUSTOMER">عميل (CUSTOMER)</option><option value="EMPLOYEE">موظف (EMPLOYEE)</option><option value="ADMIN">مدير (ADMIN)</option></select></div>
+          <div class="form-group"><label>العميل المخصص (أو ALL)</label><input type="text" id="u_client" value="ALL"></div>
         </div>
-
-        <!-- اختيار التابات -->
         <div class="perm-section">
-          <div class="perm-header"><strong>🗂️ التابات المسموح بظهورها لهذا المستخدم:</strong></div>
+          <div class="perm-header"><strong>🗂️ التابات المسموح بظهورها:</strong></div>
           <div class="perm-grid">
             <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="table" checked> جدول الشحنات</label>
+            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="exporters"> الموردين</label>
+            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="factories"> المصانع</label>
             <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="track"> التتبع المباشر</label>
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="tariff"> التعريفة وأسعار العملات</label>
+            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="tariff"> التعريفة والعملات</label>
           </div>
         </div>
-
-        <!-- اختيار الأعمدة -->
         <div class="perm-section">
           <div class="perm-header">
             <strong>📋 الأعمدة المسموح بظهورها في جدول الشحنات:</strong>
-            <div class="perm-actions-mini">
-              <button type="button" onclick="setAllColPerms(true)">تحديد الكل (ALL)</button>
-              <button type="button" onclick="setAllColPerms(false)">إلغاء الكل</button>
-            </div>
+            <div class="perm-actions-mini"><button type="button" onclick="setAllColPerms(true)">تحديد الكل</button><button type="button" onclick="setAllColPerms(false)">إلغاء الكل</button></div>
           </div>
           <div class="perm-grid" id="adminColPermsGrid"></div>
         </div>
-
         <button type="submit" class="btn btn-primary" id="saveUserBtn" style="width:100%; padding:12px;">💾 حفظ المستخدم والصلاحيات</button>
       </form>
-
       <h3 style="margin:22px 0 10px; color:var(--navy); font-weight:800;">👥 قائمة المستخدمين المسجلين</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>اسم المستخدم</th>
-              <th>كلمة المرور</th>
-              <th>الاسم</th>
-              <th>الصلاحية</th>
-              <th>العميل المخصص</th>
-              <th>التابات</th>
-              <th>الأعمدة</th>
-              <th>الحالة</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
+          <thead><tr><th>اسم المستخدم</th><th>كلمة المرور</th><th>الاسم</th><th>الصلاحية</th><th>العميل المخصص</th><th>التابات</th><th>الأعمدة</th><th>الحالة</th><th>إجراء</th></tr></thead>
           <tbody id="usersTableBody"></tbody>
         </table>
       </div>
@@ -425,18 +400,19 @@
   </footer>
 </div>
 
-<!-- نافذة إضافة / تعديل شحنة -->
+<!-- قوائم الإكمال التلقائي (Autocomplete) للشحنات -->
+<datalist id="factoriesDatalist"></datalist>
+<datalist id="exportersTaxDatalist"></datalist>
+
+<!-- Modal: إضافة / تعديل شحنة -->
 <div class="modal" id="shipmentModal">
   <div class="modal-content">
-    <div class="modal-header">
-      <h3 id="modalTitle">إضافة شحنة جديدة</h3>
-      <button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
-    </div>
+    <div class="modal-header"><h3 id="modalTitle">إضافة شحنة جديدة</h3><button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
     <form id="shipmentForm">
       <input type="hidden" id="_rowIndex">
       <div class="form-grid">
         <div class="form-group"><label>الحالة</label><input list="statusList" id="f_الحاله"><datalist id="statusList"><option value="اسيد"><option value="جارى"><option value="معتمد"><option value="منتهى"><option value="تم الصرف"></datalist></div>
-        <div class="form-group"><label>مصنع</label><input type="text" id="f_مصنع" required></div>
+        <div class="form-group"><label>مصنع (يظهر تلقائياً)</label><input list="factoriesDatalist" id="f_مصنع" required placeholder="ابحث باسم المصنع..."></div>
         <div class="form-group"><label>عميل</label><input type="text" id="f_العميل"></div>
         <div class="form-group"><label>صنف</label><input type="text" id="f_الصنف"></div>
         <div class="form-group"><label>اسيد نمبر</label><input type="text" id="f_ACID NO."></div>
@@ -454,7 +430,7 @@
         <div class="form-group"><label>تاريخ الصرف</label><input type="date" id="f_تاريخ الصرف"></div>
         <div class="form-group"><label>المستخلص</label><input type="text" id="f_المستخلص"></div>
         <div class="form-group"><label>مشاكل الشهادة</label><input type="text" id="f_مشاكل  للشهاده"></div>
-        <div class="form-group"><label>ضريبي مورد</label><input type="text" id="f_ضريبى مورد"></div>
+        <div class="form-group"><label>ضريبي مورد (يظهر تلقائياً)</label><input list="exportersTaxDatalist" id="f_ضريبى مورد" placeholder="ابحث بالرقم الضريبي أو الاسم..."></div>
         <div class="form-group"><label>ميناء</label><input list="portsList" id="f_ميناء"><datalist id="portsList"><option value="Alexandria"><option value="Sokhna"><option value="Adabiya"><option value="Port Said"></datalist></div>
         <div class="form-group"><label>إذن التسليم</label><input type="text" id="f_اذن التسليم"></div>
       </div>
@@ -466,13 +442,56 @@
   </div>
 </div>
 
-<script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K8CS6L6oHQUOiwSK6jnkp0M7di6ca3ANGm01i4Dv8zP_o3A0/exec';
+<!-- Modal: إضافة / تعديل مورد -->
+<div class="modal" id="exporterModal">
+  <div class="modal-content" style="max-width:650px;">
+    <div class="modal-header"><h3 id="exporterModalTitle">إضافة مورد جديد</h3><button onclick="document.getElementById('exporterModal').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
+    <form id="exporterForm" onsubmit="submitExporterForm(event)">
+      <input type="hidden" id="exp_rowIndex">
+      <div class="form-grid">
+        <div class="form-group"><label>الرقم الضريبى</label><input type="text" id="exp_tax" required></div>
+        <div class="form-group"><label>اسم المورد</label><input type="text" id="exp_name" required></div>
+        <div class="form-group"><label>الدولة</label><input type="text" id="exp_country"></div>
+        <div class="form-group"><label>مسئول التواصل</label><input type="text" id="exp_contact"></div>
+        <div class="form-group"><label>رقم التليفون</label><input type="text" id="exp_phone"></div>
+        <div class="form-group"><label>الإيميل</label><input type="text" id="exp_email"></div>
+        <div class="form-group" style="grid-column:1 / -1;"><label>العنوان</label><input type="text" id="exp_address"></div>
+      </div>
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-clear" onclick="document.getElementById('exporterModal').style.display='none'">إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="saveExporterBtn">💾 حفظ المورد</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  let currentUser = null;
-  let currentCreds = null;
-  let allShipments = [];
-  let allUsers = [];
+<!-- Modal: إضافة / تعديل مصنع -->
+<div class="modal" id="factoryModal">
+  <div class="modal-content" style="max-width:650px;">
+    <div class="modal-header"><h3 id="factoryModalTitle">إضافة مصنع جديد</h3><button onclick="document.getElementById('factoryModal').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
+    <form id="factoryForm" onsubmit="submitFactoryForm(event)">
+      <input type="hidden" id="fac_rowIndex">
+      <div class="form-grid">
+        <div class="form-group"><label>اسم المصنع عربى</label><input type="text" id="fac_ar" required></div>
+        <div class="form-group"><label>اسم المصنع انجليزى</label><input type="text" id="fac_en"></div>
+        <div class="form-group"><label>رقم ضريبى</label><input type="text" id="fac_tax"></div>
+        <div class="form-group"><label>تليفون</label><input type="text" id="fac_phone"></div>
+        <div class="form-group"><label>إيميل</label><input type="text" id="fac_email"></div>
+        <div class="form-group" style="grid-column:1 / -1;"><label>العنوان</label><input type="text" id="fac_address"></div>
+      </div>
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-clear" onclick="document.getElementById('factoryModal').style.display='none'">إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="saveFactoryBtn">💾 حفظ المصنع</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K8CS6L6oHQUOiwSK6jnkp0M7di6ca3ANGm01i4Dv8zP_o3A0/exec';
+
+  let currentUser = null, currentCreds = null;
+  let allShipments = [], allExporters = [], allFactories = [], allUsers = [];
   let selectedFilterValues = new Set();
 
   const tariffData = [
@@ -482,15 +501,14 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
   ];
 
   const carriers = [
-    { code: 'MAEU', name: 'Maersk Line', hint: 'الموقع الرسمي لميرسك', url: q => `https://www.maersk.com/tracking/${encodeURIComponent(q)}` },
-    { code: 'MSCU', name: 'MSC', hint: 'الموقع الرسمي لـ MSC', url: q => `https://www.msc.com/en/track-a-shipment` },
-    { code: 'CMDU', name: 'CMA CGM', hint: 'الموقع الرسمي لـ CMA', url: q => `https://www.cma-cgm.com/ebusiness/tracking` },
-    { code: 'COSU', name: 'COSCO Shipping', hint: 'الموقع الرسمي لكوسكو', url: q => `https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=BILLOFLADING&number=${encodeURIComponent(q)}` },
-    { code: 'HLCU', name: 'Hapag-Lloyd', hint: 'الموقع الرسمي لهاباج', url: q => `https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html?blno=${encodeURIComponent(q)}` },
-    { code: 'ONEY', name: 'ONE Line', hint: 'الموقع الرسمي لـ ONE', url: q => `https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking` },
-    { code: 'EGLV', name: 'Evergreen', hint: 'الموقع الرسمي لإيفرجرين', url: q => `https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do` },
-    { code: 'DPW', name: 'DP World', hint: 'تتبع حاويات السخنة', url: q => `https://www.dpworld.com/sokhna` },
-    { code: 'MT', name: 'MarineTraffic', hint: 'تتبع السفن الحي', url: q => `https://www.marinetraffic.com/` }
+    { code: 'MAEU', name: 'Maersk Line', hint: 'الموقع الرسمي', url: q => `https://www.maersk.com/tracking/${encodeURIComponent(q)}` },
+    { code: 'MSCU', name: 'MSC', hint: 'الموقع الرسمي', url: q => `https://www.msc.com/en/track-a-shipment` },
+    { code: 'CMDU', name: 'CMA CGM', hint: 'الموقع الرسمي', url: q => `https://www.cma-cgm.com/ebusiness/tracking` },
+    { code: 'COSU', name: 'COSCO Shipping', hint: 'الموقع الرسمي', url: q => `https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=BILLOFLADING&number=${encodeURIComponent(q)}` },
+    { code: 'HLCU', name: 'Hapag-Lloyd', hint: 'الموقع الرسمي', url: q => `https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html?blno=${encodeURIComponent(q)}` },
+    { code: 'ONEY', name: 'ONE Line', hint: 'الموقع الرسمي', url: q => `https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking` },
+    { code: 'EGLV', name: 'Evergreen', hint: 'الموقع الرسمي', url: q => `https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do` },
+    { code: 'DPW', name: 'DP World', hint: 'السخنة', url: q => `https://www.dpworld.com/sokhna` }
   ];
 
   const tableColumns = [
@@ -527,55 +545,43 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
     'المستخلص', 'المستند', 'تاريخ الإستلام', 'تاريخ الإرسال', 'ضريبى مورد', 'اذن التسليم', 'مشاكل  للشهاده'
   ];
 
-  // ==================== بناء Checkboxes الأعمدة في لوحة التحكم ====================
-  function buildAdminColCheckboxes() {
-    const grid = document.getElementById('adminColPermsGrid');
-    if (!grid) return;
-    grid.innerHTML = tableColumns
-      .filter(c => c.type !== 'action')
-      .map(c => `<label class="perm-item"><input type="checkbox" class="col-perm-cb" value="${c.key}" checked> ${c.label}</label>`)
+  // تحديث قوائم الإكمال التلقائي في فورم الشحنات
+  function updateDatalists() {
+    document.getElementById('factoriesDatalist').innerHTML = allFactories
+      .map(f => `<option value="${f.name_ar}">${f.name_en ? f.name_en + ' — ' : ''}${f.tax_id || ''}</option>`)
+      .join('');
+    document.getElementById('exportersTaxDatalist').innerHTML = allExporters
+      .map(e => `<option value="${e['الرقم الضريبى']}">${e['المورد'] || ''}</option>`)
       .join('');
   }
 
-  function setAllColPerms(checked) {
-    document.querySelectorAll('.col-perm-cb').forEach(cb => cb.checked = checked);
+  function buildAdminColCheckboxes() {
+    document.getElementById('adminColPermsGrid').innerHTML = tableColumns
+      .filter(c => c.type !== 'action')
+      .map(c => `<label class="perm-item"><input type="checkbox" class="col-perm-cb" value="${c.key}" checked> ${c.label}</label>`).join('');
   }
-
+  function setAllColPerms(checked) { document.querySelectorAll('.col-perm-cb').forEach(cb => cb.checked = checked); }
   function applyRoleDefaults() {
     const role = document.getElementById('u_role').value;
-    document.querySelectorAll('.tab-perm-cb').forEach(cb => {
-      if (role === 'CUSTOMER') cb.checked = (cb.value === 'table');
-      else cb.checked = true;
-    });
+    document.querySelectorAll('.tab-perm-cb').forEach(cb => { cb.checked = role === 'CUSTOMER' ? (cb.value === 'table') : true; });
   }
-
-  // ==================== التحقق من الأعمدة والتابات المسموحة للمستخدم الحالي ====================
-  function getAllowedColumnsList(userObj) {
-    const raw = String(userObj.allowed_columns || 'ALL').trim();
-    if (!raw || raw.toUpperCase() === 'ALL') return null; // null يعني كل الأعمدة
-    return raw.split(',').map(x => x.trim()).filter(Boolean);
+  function getAllowedColumnsList(u) {
+    const raw = String(u.allowed_columns || 'ALL').trim();
+    return (!raw || raw.toUpperCase() === 'ALL') ? null : raw.split(',').map(x => x.trim()).filter(Boolean);
   }
-
-  function getAllowedTabsList(userObj) {
-    if (userObj.role === 'ADMIN') return ['table', 'track', 'tariff', 'admin'];
-    const raw = String(userObj.allowed_tabs || '').trim();
-    if (!raw) return userObj.role === 'CUSTOMER' ? ['table'] : ['table', 'track', 'tariff'];
+  function getAllowedTabsList(u) {
+    if (u.role === 'ADMIN') return ['table', 'exporters', 'factories', 'track', 'tariff', 'admin'];
+    const raw = String(u.allowed_tabs || '').trim();
+    if (!raw) return u.role === 'CUSTOMER' ? ['table'] : ['table', 'exporters', 'factories', 'track', 'tariff'];
     return raw.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
   }
-
   function getVisibleColumns() {
     const canEdit = currentUser && currentUser.role !== 'CUSTOMER';
     const allowedCols = currentUser.role === 'ADMIN' ? null : getAllowedColumnsList(currentUser);
-    return tableColumns.filter(col => {
-      if (col.type === 'action') return canEdit;
-      if (!allowedCols) return true;
-      return allowedCols.includes(col.key);
-    });
+    return tableColumns.filter(col => col.type === 'action' ? canEdit : (!allowedCols || allowedCols.includes(col.key)));
   }
-
   function buildTableHeaders() {
-    document.getElementById('tableHeaderRow').innerHTML = getVisibleColumns()
-      .map(col => `<th>${col.label}</th>`).join('');
+    document.getElementById('tableHeaderRow').innerHTML = getVisibleColumns().map(col => `<th>${col.label}</th>`).join('');
   }
 
   // ==================== تسجيل الدخول ====================
@@ -585,22 +591,15 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
     if (!username || !password) { errEl.innerText = '⚠️ اكتب اسم المستخدم وكلمة المرور'; return; }
-
     btn.disabled = true; btn.innerText = '⏳ جاري التحقق...'; errEl.innerText = '';
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({ action: 'login', username, password })
-      });
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'login', username, password }) });
       const json = await res.json();
       if (json.success && json.user) {
-        currentUser = json.user;
-        currentCreds = { username, password };
+        currentUser = json.user; currentCreds = { username, password };
         sessionStorage.setItem('embratour_session', JSON.stringify({ user: currentUser, creds: currentCreds }));
         unlockApp();
-      } else {
-        errEl.innerText = '❌ ' + (json.error || 'بيانات الدخول غير صحيحة');
-      }
+      } else errEl.innerText = '❌ ' + (json.error || 'بيانات الدخول غير صحيحة');
     } catch (e) { errEl.innerText = '❌ تعذر الاتصال بالسيرفر'; }
     finally { btn.disabled = false; btn.innerText = '🔓 تسجيل الدخول'; }
   }
@@ -608,13 +607,14 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
   function unlockApp() {
     document.getElementById('loginOverlay').style.display = 'none';
     document.getElementById('appContent').style.display = 'block';
-
     const roleLabel = currentUser.role === 'ADMIN' ? 'مدير' : (currentUser.role === 'EMPLOYEE' ? 'موظف' : 'عميل');
     document.getElementById('userBadge').innerText = `👤 ${currentUser.name} (${roleLabel})`;
 
     const allowedTabs = getAllowedTabsList(currentUser);
     document.getElementById('addShipmentBtn').style.display = currentUser.role !== 'CUSTOMER' ? 'inline-flex' : 'none';
     document.getElementById('tabBtnTable').style.display = allowedTabs.includes('table') ? 'block' : 'none';
+    document.getElementById('tabBtnExporters').style.display = allowedTabs.includes('exporters') ? 'block' : 'none';
+    document.getElementById('tabBtnFactories').style.display = allowedTabs.includes('factories') ? 'block' : 'none';
     document.getElementById('tabBtnTrack').style.display = allowedTabs.includes('track') ? 'block' : 'none';
     document.getElementById('tabBtnTariff').style.display = allowedTabs.includes('tariff') ? 'block' : 'none';
     document.getElementById('tabBtnAdmin').style.display = currentUser.role === 'ADMIN' ? 'block' : 'none';
@@ -628,122 +628,224 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
 
   function logoutApp() {
     sessionStorage.removeItem('embratour_session');
-    currentUser = null; currentCreds = null; allShipments = []; allUsers = [];
+    currentUser = null; currentCreds = null;
     document.getElementById('appContent').style.display = 'none';
     document.getElementById('loginPassword').value = '';
     document.getElementById('loginOverlay').style.display = 'flex';
   }
 
-  // ==================== جلب البيانات ====================
   async function fetchData() {
     const syncEl = document.getElementById('syncStatus');
     syncEl.innerText = '⏳ جاري المزامنة...';
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({ action: 'getData', username: currentCreds.username, password: currentCreds.password })
-      });
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'getData', username: currentCreds.username, password: currentCreds.password }) });
       const json = await res.json();
       if (!json.success) { alert(json.error || 'انتهت الجلسة'); logoutApp(); return; }
 
       allShipments = json.shipments || [];
+      allExporters = json.exporters || [];
+      allFactories = json.factories || [];
       allUsers = json.users || [];
 
+      updateDatalists();
       if (document.getElementById('filterColumnSelect').value) populateFilterValues(true);
-      updateStats(); renderTable(); renderQuickPills();
+      updateStats(); renderTable(); renderExportersTable(); renderFactoriesTable(); renderQuickPills();
       if (currentUser.role === 'ADMIN') renderUsersTable();
 
       document.getElementById('loader').style.display = 'none';
       document.getElementById('shipmentsTable').style.display = 'table';
       syncEl.innerText = '🟢 متصل (' + new Date().toLocaleTimeString('ar-EG') + ')';
-    } catch (err) {
-      syncEl.innerText = '🟠 تعذر التحديث اللحظي';
-    }
+    } catch (err) { syncEl.innerText = '🟠 تعذر التحديث اللحظي'; }
   }
 
-  // ==================== لوحة التحكم الشاملة ====================
+  // ==================== الموردين (EXPORTER) ====================
+  function renderExportersTable() {
+    const q = (document.getElementById('exporterSearch').value || '').toLowerCase();
+    const canDelete = currentUser && currentUser.role === 'ADMIN';
+    const filtered = allExporters.filter(e => Object.values(e).some(v => String(v).toLowerCase().includes(q)));
+    document.getElementById('exportersCount').innerText = filtered.length;
+    document.getElementById('exportersTableBody').innerHTML = filtered.map(e => `
+      <tr>
+        <td><div class="action-btns">
+          <button class="btn btn-edit" onclick="openExporterModal(${e._rowIndex})">تعديل</button>
+          ${canDelete ? `<button class="btn btn-delete" onclick="deleteExporter(${e._rowIndex})">حذف</button>` : ''}
+        </div></td>
+        <td style="font-family:monospace; font-weight:700;">${e['الرقم الضريبى'] || ''}</td>
+        <td><strong>${e['المورد'] || ''}</strong></td>
+        <td>${e['الدولة'] || ''}</td>
+        <td>${e['مسئول التواصل'] || ''}</td>
+        <td style="font-family:monospace;">${e['رقم التليفون'] || ''}</td>
+        <td>${e['الإيميل'] || ''}</td>
+        <td style="white-space:normal; min-width:220px;">${e['العنوان'] || ''}</td>
+      </tr>
+    `).join('');
+  }
+
+  function openExporterModal(rowIndex = null) {
+    document.getElementById('exporterForm').reset();
+    if (rowIndex) {
+      const e = allExporters.find(x => x._rowIndex === rowIndex);
+      if (!e) return;
+      document.getElementById('exporterModalTitle').innerText = 'تعديل بيانات المورد';
+      document.getElementById('exp_rowIndex').value = rowIndex;
+      document.getElementById('exp_tax').value = e['الرقم الضريبى'] || '';
+      document.getElementById('exp_name').value = e['المورد'] || '';
+      document.getElementById('exp_country').value = e['الدولة'] || '';
+      document.getElementById('exp_contact').value = e['مسئول التواصل'] || '';
+      document.getElementById('exp_phone').value = e['رقم التليفون'] || '';
+      document.getElementById('exp_email').value = e['الإيميل'] || '';
+      document.getElementById('exp_address').value = e['العنوان'] || '';
+    } else {
+      document.getElementById('exporterModalTitle').innerText = 'إضافة مورد جديد';
+      document.getElementById('exp_rowIndex').value = '';
+    }
+    document.getElementById('exporterModal').style.display = 'flex';
+  }
+
+  async function submitExporterForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('saveExporterBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
+    const rowIndex = document.getElementById('exp_rowIndex').value;
+    const data = {
+      'الرقم الضريبى': document.getElementById('exp_tax').value.trim(),
+      'المورد': document.getElementById('exp_name').value.trim(),
+      'الدولة': document.getElementById('exp_country').value.trim(),
+      'مسئول التواصل': document.getElementById('exp_contact').value.trim(),
+      'رقم التليفون': document.getElementById('exp_phone').value.trim(),
+      'الإيميل': document.getElementById('exp_email').value.trim(),
+      'العنوان': document.getElementById('exp_address').value.trim()
+    };
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST', redirect: 'follow',
+        body: JSON.stringify({ action: rowIndex ? 'updateExporter' : 'addExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data })
+      });
+      const json = await res.json();
+      if (json.success) { document.getElementById('exporterModal').style.display = 'none'; await fetchData(); }
+      else alert(json.error || 'تعذر الحفظ');
+    } finally { btn.disabled = false; btn.innerText = '💾 حفظ المورد'; }
+  }
+
+  async function deleteExporter(rowIndex) {
+    if (!confirm('⚠️ هل أنت متأكد من حذف هذا المورد؟')) return;
+    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex }) });
+    await fetchData();
+  }
+
+  // ==================== المصانع (FACRTORY) ====================
+  function renderFactoriesTable() {
+    const q = (document.getElementById('factorySearch').value || '').toLowerCase();
+    const canDelete = currentUser && currentUser.role === 'ADMIN';
+    const filtered = allFactories.filter(f => Object.values(f).some(v => String(v).toLowerCase().includes(q)));
+    document.getElementById('factoriesCount').innerText = filtered.length;
+    document.getElementById('factoriesTableBody').innerHTML = filtered.map(f => `
+      <tr>
+        <td><div class="action-btns">
+          <button class="btn btn-edit" onclick="openFactoryModal(${f._rowIndex})">تعديل</button>
+          ${canDelete ? `<button class="btn btn-delete" onclick="deleteFactory(${f._rowIndex})">حذف</button>` : ''}
+        </div></td>
+        <td><strong>${f.name_ar || ''}</strong></td>
+        <td>${f.name_en || ''}</td>
+        <td style="font-family:monospace; font-weight:700;">${f.tax_id || ''}</td>
+        <td style="white-space:normal; min-width:200px;">${f.address || ''}</td>
+        <td style="font-family:monospace;">${f.phone || ''}</td>
+        <td>${f.email || ''}</td>
+      </tr>
+    `).join('');
+  }
+
+  function openFactoryModal(rowIndex = null) {
+    document.getElementById('factoryForm').reset();
+    if (rowIndex) {
+      const f = allFactories.find(x => x._rowIndex === rowIndex);
+      if (!f) return;
+      document.getElementById('factoryModalTitle').innerText = 'تعديل بيانات المصنع';
+      document.getElementById('fac_rowIndex').value = rowIndex;
+      document.getElementById('fac_ar').value = f.name_ar || '';
+      document.getElementById('fac_en').value = f.name_en || '';
+      document.getElementById('fac_tax').value = f.tax_id || '';
+      document.getElementById('fac_address').value = f.address || '';
+      document.getElementById('fac_phone').value = f.phone || '';
+      document.getElementById('fac_email').value = f.email || '';
+    } else {
+      document.getElementById('factoryModalTitle').innerText = 'إضافة مصنع جديد';
+      document.getElementById('fac_rowIndex').value = '';
+    }
+    document.getElementById('factoryModal').style.display = 'flex';
+  }
+
+  async function submitFactoryForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('saveFactoryBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
+    const rowIndex = document.getElementById('fac_rowIndex').value;
+    const data = {
+      name_ar: document.getElementById('fac_ar').value.trim(),
+      name_en: document.getElementById('fac_en').value.trim(),
+      tax_id: document.getElementById('fac_tax').value.trim(),
+      address: document.getElementById('fac_address').value.trim(),
+      phone: document.getElementById('fac_phone').value.trim(),
+      email: document.getElementById('fac_email').value.trim()
+    };
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST', redirect: 'follow',
+        body: JSON.stringify({ action: rowIndex ? 'updateFactory' : 'addFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data })
+      });
+      const json = await res.json();
+      if (json.success) { document.getElementById('factoryModal').style.display = 'none'; await fetchData(); }
+      else alert(json.error || 'تعذر الحفظ');
+    } finally { btn.disabled = false; btn.innerText = '💾 حفظ المصنع'; }
+  }
+
+  async function deleteFactory(rowIndex) {
+    if (!confirm('⚠️ هل أنت متأكد من حذف هذا المصنع؟')) return;
+    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex }) });
+    await fetchData();
+  }
+
+  // ==================== لوحة التحكم ====================
   function renderUsersTable() {
-    const tbody = document.getElementById('usersTableBody');
-    if (!tbody) return;
-    tbody.innerHTML = allUsers.map(u => {
+    document.getElementById('usersTableBody').innerHTML = allUsers.map(u => {
       const roleClass = u.role === 'ADMIN' ? 'badge-role-admin' : (u.role === 'EMPLOYEE' ? 'badge-role-emp' : 'badge-role-cust');
       const statusClass = u.status === 'ACTIVE' ? 'badge-approved' : 'badge-inactive';
       const safeUser = u.username.replace(/'/g, "\\'");
       const isSelf = u.username.toLowerCase() === currentUser.username.toLowerCase();
       const colLabel = (!u.allowed_columns || u.allowed_columns.toUpperCase() === 'ALL') ? 'الكل (ALL)' : `${u.allowed_columns.split(',').length} أعمدة`;
-      return `
-        <tr>
-          <td style="font-family:monospace; font-weight:700;">${u.username}</td>
-          <td style="font-family:monospace;">${u.password}</td>
-          <td><strong>${u.name}</strong></td>
-          <td><span class="badge ${roleClass}">${u.role}</span></td>
-          <td>${u.assigned_client}</td>
-          <td style="font-size:11.5px;">${u.allowed_tabs || 'table'}</td>
-          <td style="font-size:11.5px;">${colLabel}</td>
-          <td><span class="badge ${statusClass}">${u.status === 'ACTIVE' ? 'نشط' : 'موقوف'}</span></td>
-          <td>
-            <div class="action-btns">
-              <button class="btn btn-edit" onclick="editUser('${safeUser}')">تعديل الصلاحيات</button>
-              ${!isSelf ? `
-                <button class="btn btn-toggle" onclick="toggleUserStatus('${safeUser}', this)">${u.status === 'ACTIVE' ? 'إيقاف' : 'تفعيل'}</button>
-                <button class="btn btn-delete" onclick="deleteUser('${safeUser}', this)">حذف</button>
-              ` : ''}
-            </div>
-          </td>
-        </tr>
-      `;
+      return `<tr><td style="font-family:monospace;font-weight:700;">${u.username}</td><td style="font-family:monospace;">${u.password}</td><td><strong>${u.name}</strong></td><td><span class="badge ${roleClass}">${u.role}</span></td><td>${u.assigned_client}</td><td style="font-size:11.5px;">${u.allowed_tabs||'table'}</td><td style="font-size:11.5px;">${colLabel}</td><td><span class="badge ${statusClass}">${u.status==='ACTIVE'?'نشط':'موقوف'}</span></td><td><div class="action-btns"><button class="btn btn-edit" onclick="editUser('${safeUser}')">تعديل الصلاحيات</button>${!isSelf?`<button class="btn btn-toggle" onclick="toggleUserStatus('${safeUser}',this)">${u.status==='ACTIVE'?'إيقاف':'تفعيل'}</button><button class="btn btn-delete" onclick="deleteUser('${safeUser}',this)">حذف</button>`:''}</div></td></tr>`;
     }).join('');
   }
-
   function editUser(username) {
     const u = allUsers.find(x => x.username.toLowerCase() === username.toLowerCase());
     if (!u) return;
     document.getElementById('editTargetUsername').value = u.username;
-    document.getElementById('userFormTitle').innerText = `✏️ تعديل المستخدم والصلاحيات: ${u.name} (${u.username})`;
+    document.getElementById('userFormTitle').innerText = `✏️ تعديل المستخدم والصلاحيات: ${u.name}`;
     document.getElementById('cancelUserEditBtn').style.display = 'inline-flex';
-
-    document.getElementById('u_username').value = u.username;
-    document.getElementById('u_username').disabled = true;
-    document.getElementById('u_password').value = u.password;
-    document.getElementById('u_name').value = u.name;
-    document.getElementById('u_role').value = u.role;
-    document.getElementById('u_client').value = u.assigned_client;
-
+    document.getElementById('u_username').value = u.username; document.getElementById('u_username').disabled = true;
+    document.getElementById('u_password').value = u.password; document.getElementById('u_name').value = u.name;
+    document.getElementById('u_role').value = u.role; document.getElementById('u_client').value = u.assigned_client;
     const tabs = String(u.allowed_tabs || 'table').split(',').map(x => x.trim().toLowerCase());
     document.querySelectorAll('.tab-perm-cb').forEach(cb => cb.checked = tabs.includes(cb.value));
-
     const colsRaw = String(u.allowed_columns || 'ALL').trim();
     const isAll = !colsRaw || colsRaw.toUpperCase() === 'ALL';
     const cols = isAll ? [] : colsRaw.split(',').map(x => x.trim());
     document.querySelectorAll('.col-perm-cb').forEach(cb => cb.checked = isAll || cols.includes(cb.value));
-
     document.getElementById('userForm').scrollIntoView({ behavior: 'smooth' });
   }
-
   function resetUserForm() {
-    document.getElementById('userForm').reset();
-    document.getElementById('editTargetUsername').value = '';
-    document.getElementById('u_username').disabled = false;
-    document.getElementById('u_client').value = 'ALL';
+    document.getElementById('userForm').reset(); document.getElementById('editTargetUsername').value = '';
+    document.getElementById('u_username').disabled = false; document.getElementById('u_client').value = 'ALL';
     document.getElementById('userFormTitle').innerText = '➕ إضافة مستخدم جديد للنظام';
     document.getElementById('cancelUserEditBtn').style.display = 'none';
-    setAllColPerms(true);
-    applyRoleDefaults();
+    setAllColPerms(true); applyRoleDefaults();
   }
-
   async function submitUserForm(e) {
     e.preventDefault();
-    const btn = document.getElementById('saveUserBtn');
-    btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-
+    const btn = document.getElementById('saveUserBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
     const editTarget = document.getElementById('editTargetUsername').value.trim();
     const selectedTabs = [...document.querySelectorAll('.tab-perm-cb:checked')].map(cb => cb.value);
     if (!selectedTabs.length) selectedTabs.push('table');
-
     const allColBoxes = [...document.querySelectorAll('.col-perm-cb')];
     const checkedColBoxes = allColBoxes.filter(cb => cb.checked).map(cb => cb.value);
-    const allowedColumnsStr = checkedColBoxes.length === allColBoxes.length ? 'ALL' : checkedColBoxes.join(',');
-
     const userData = {
       username: document.getElementById('u_username').value.trim(),
       password: document.getElementById('u_password').value.trim(),
@@ -751,123 +853,66 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
       role: document.getElementById('u_role').value,
       assigned_client: document.getElementById('u_client').value.trim() || 'ALL',
       allowed_tabs: selectedTabs.join(','),
-      allowed_columns: allowedColumnsStr
+      allowed_columns: checkedColBoxes.length === allColBoxes.length ? 'ALL' : checkedColBoxes.join(',')
     };
-
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({
-          action: editTarget ? 'updateUser' : 'addUser',
-          targetUsername: editTarget || undefined,
-          username: currentCreds.username, password: currentCreds.password, userData
-        })
-      });
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: editTarget ? 'updateUser' : 'addUser', targetUsername: editTarget || undefined, username: currentCreds.username, password: currentCreds.password, userData }) });
       const json = await res.json();
-      if (json.success) {
-        allUsers = json.users || [];
-        renderUsersTable();
-        resetUserForm();
-      } else {
-        alert(json.error || 'تعذر الحفظ');
-      }
-    } catch (err) { alert('حدث خطأ في الاتصال'); }
+      if (json.success) { allUsers = json.users || []; renderUsersTable(); resetUserForm(); }
+      else alert(json.error || 'تعذر الحفظ');
+    } catch (err) { alert('خطأ: ' + err.message); }
     finally { btn.disabled = false; btn.innerText = '💾 حفظ المستخدم والصلاحيات'; }
   }
-
   async function toggleUserStatus(targetUsername, btn) {
     btn.disabled = true;
-    const res = await fetch(SCRIPT_URL, {
-      method: 'POST', redirect: 'follow',
-      body: JSON.stringify({ action: 'toggleUserStatus', username: currentCreds.username, password: currentCreds.password, targetUsername })
-    });
-    const json = await res.json();
-    if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'toggleUserStatus', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
+    const json = await res.json(); if (json.success) { allUsers = json.users || []; renderUsersTable(); }
   }
-
   async function deleteUser(targetUsername, btn) {
-    if (!confirm(`⚠️ هل أنت متأكد من حذف (${targetUsername})؟`)) return;
+    if (!confirm(`⚠️ حذف (${targetUsername})؟`)) return;
     btn.disabled = true;
-    const res = await fetch(SCRIPT_URL, {
-      method: 'POST', redirect: 'follow',
-      body: JSON.stringify({ action: 'deleteUser', username: currentCreds.username, password: currentCreds.password, targetUsername })
-    });
-    const json = await res.json();
-    if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteUser', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
+    const json = await res.json(); if (json.success) { allUsers = json.users || []; renderUsersTable(); }
   }
 
-  // ==================== باقي الدوال ====================
-  function calcCurrency() {
-    const amt = parseFloat(document.getElementById('calcAmount').value) || 0;
-    const rate = parseFloat(document.getElementById('calcRate').value) || 0;
-    document.getElementById('calcResult').innerText = `= ${(amt * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
-  }
-  function filterTariff() {
-    const q = (document.getElementById('tariffSearch').value || '').trim().toLowerCase();
-    const filtered = tariffData.filter(t => t.code.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
-    document.getElementById('tariffTableBody').innerHTML = filtered.map(t => `<tr><td><strong>${t.code}</strong></td><td>${t.desc}</td><td>${t.rate}</td><td>${t.note}</td></tr>`).join('');
-  }
+  // ==================== التنقل والشحنات ====================
   function switchTab(tab) {
-    const allowed = getAllowedTabsList(currentUser);
-    if (!allowed.includes(tab)) return;
-    document.getElementById('viewTable').style.display = tab === 'table' ? 'block' : 'none';
-    document.getElementById('viewTrack').style.display = tab === 'track' ? 'block' : 'none';
-    document.getElementById('viewTariff').style.display = tab === 'tariff' ? 'block' : 'none';
-    document.getElementById('viewAdmin').style.display = tab === 'admin' ? 'block' : 'none';
-    document.getElementById('tabBtnTable').classList.toggle('active', tab === 'table');
-    document.getElementById('tabBtnTrack').classList.toggle('active', tab === 'track');
-    document.getElementById('tabBtnTariff').classList.toggle('active', tab === 'tariff');
-    document.getElementById('tabBtnAdmin').classList.toggle('active', tab === 'admin');
+    if (!getAllowedTabsList(currentUser).includes(tab)) return;
+    ['table', 'exporters', 'factories', 'track', 'tariff', 'admin'].forEach(t => {
+      document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = tab === t ? 'block' : 'none';
+      const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+      if (btn) btn.classList.toggle('active', tab === t);
+    });
     if (tab === 'track' && !document.getElementById('directLinksArea').innerHTML) renderDefaultCarrierGrid('');
     if (tab === 'tariff') filterTariff();
+    if (tab === 'exporters') renderExportersTable();
+    if (tab === 'factories') renderFactoriesTable();
     if (tab === 'admin') renderUsersTable();
   }
-
-  document.addEventListener('click', (e) => {
-    const w = document.getElementById('multiSelectWrapper');
-    if (w && !w.contains(e.target)) document.getElementById('multiSelectDropdown').classList.remove('open');
-  });
+  function calcCurrency() { const amt = parseFloat(document.getElementById('calcAmount').value)||0, rate = parseFloat(document.getElementById('calcRate').value)||0; document.getElementById('calcResult').innerText = `= ${(amt*rate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ج.م`; }
+  function filterTariff() { const q = (document.getElementById('tariffSearch').value||'').trim().toLowerCase(); document.getElementById('tariffTableBody').innerHTML = tariffData.filter(t => t.code.includes(q)||t.desc.includes(q)).map(t => `<tr><td><strong>${t.code}</strong></td><td>${t.desc}</td><td>${t.rate}</td><td>${t.note}</td></tr>`).join(''); }
+  document.addEventListener('click', (e) => { const w = document.getElementById('multiSelectWrapper'); if (w && !w.contains(e.target)) document.getElementById('multiSelectDropdown').classList.remove('open'); });
   function toggleMultiSelect() { if (!document.getElementById('multiSelectBtn').disabled) document.getElementById('multiSelectDropdown').classList.toggle('open'); }
-  function updateMultiSelectLabel() {
-    const c = selectedFilterValues.size;
-    document.getElementById('multiSelectLabel').innerText = c === 0 ? '-- الكل --' : (c <= 2 ? [...selectedFilterValues].join('، ') : `محدد (${c})`);
-  }
+  function updateMultiSelectLabel() { const c = selectedFilterValues.size; document.getElementById('multiSelectLabel').innerText = c === 0 ? '-- الكل --' : (c <= 2 ? [...selectedFilterValues].join('، ') : `محدد (${c})`); }
   function populateFilterValues(preserve = false) {
-    const colKey = document.getElementById('filterColumnSelect').value;
-    if (!preserve) selectedFilterValues.clear();
+    const colKey = document.getElementById('filterColumnSelect').value; if (!preserve) selectedFilterValues.clear();
     if (!colKey) { document.getElementById('multiSelectOptions').innerHTML = ''; document.getElementById('multiSelectBtn').disabled = true; updateMultiSelectLabel(); renderTable(); return; }
-    const vals = [...new Set(allShipments.map(s => String(s[colKey] || '').trim()).filter(v => v && v !== '-'))].sort();
-    document.getElementById('multiSelectOptions').innerHTML = vals.map(v => `<label class="ms-option"><input type="checkbox" value="${v.replace(/"/g, '&quot;')}" ${selectedFilterValues.has(v)?'checked':''} onchange="onFilterCheckboxChange(this)"><span>${v}</span></label>`).join('');
-    document.getElementById('multiSelectBtn').disabled = vals.length === 0;
-    updateMultiSelectLabel(); renderTable();
+    const vals = [...new Set(allShipments.map(s => String(s[colKey]||'').trim()).filter(v => v && v !== '-'))].sort();
+    document.getElementById('multiSelectOptions').innerHTML = vals.map(v => `<label class="ms-option"><input type="checkbox" value="${v.replace(/"/g,'&quot;')}" ${selectedFilterValues.has(v)?'checked':''} onchange="onFilterCheckboxChange(this)"><span>${v}</span></label>`).join('');
+    document.getElementById('multiSelectBtn').disabled = vals.length === 0; updateMultiSelectLabel(); renderTable();
   }
   function onFilterCheckboxChange(cb) { if (cb.checked) selectedFilterValues.add(cb.value); else selectedFilterValues.delete(cb.value); updateMultiSelectLabel(); renderTable(); }
-  function selectAllFilterValues(all) {
-    selectedFilterValues.clear();
-    document.querySelectorAll('#multiSelectOptions input[type="checkbox"]').forEach(cb => { cb.checked = all; if (all) selectedFilterValues.add(cb.value); });
-    updateMultiSelectLabel(); renderTable();
-  }
-  function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('filterColumnSelect').value = '';
-    selectedFilterValues.clear();
-    document.getElementById('multiSelectOptions').innerHTML = '';
-    document.getElementById('multiSelectBtn').disabled = true;
-    renderTable();
-  }
-  function cleanDate(val) { const s = String(val || ''); return (s.includes('T') && s.length >= 10) ? s.substring(0, 10) : s; }
+  function selectAllFilterValues(all) { selectedFilterValues.clear(); document.querySelectorAll('#multiSelectOptions input[type="checkbox"]').forEach(cb => { cb.checked = all; if (all) selectedFilterValues.add(cb.value); }); updateMultiSelectLabel(); renderTable(); }
+  function resetFilters() { document.getElementById('searchInput').value=''; document.getElementById('filterColumnSelect').value=''; selectedFilterValues.clear(); document.getElementById('multiSelectOptions').innerHTML=''; document.getElementById('multiSelectBtn').disabled=true; renderTable(); }
+  function cleanDate(val) { const s = String(val||''); return (s.includes('T') && s.length >= 10) ? s.substring(0, 10) : s; }
   function renderEtaProgress(s) {
-    const etaStr = cleanDate(s['موعد وصول']);
-    if (!etaStr || etaStr === '-') return `<td style="color:#94a3b8;">-</td>`;
-    const etaDate = new Date(etaStr + 'T00:00:00');
-    if (isNaN(etaDate.getTime())) return `<td>${etaStr}</td>`;
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const daysLeft = Math.round((etaDate - today) / 86400000);
-    let pct = Math.max(6, Math.min(100, Math.round(((30 - daysLeft) / 30) * 100)));
-    let stateClass = 'sailing', labelText = `باقي ${daysLeft} يوم`, shipEmoji = '🚢';
-    if (daysLeft <= 0) { pct = 100; stateClass = 'arrived'; labelText = daysLeft === 0 ? 'تصل اليوم!' : `وصلت (منذ ${Math.abs(daysLeft)} يوم)`; shipEmoji = '⚓'; }
-    else if (daysLeft <= 3) { stateClass = 'soon'; labelText = `باقي ${daysLeft} أيام`; }
-    return `<td class="eta-cell"><div class="eta-box ${stateClass}"><div class="eta-top"><span class="eta-date">${etaStr}</span><span class="eta-tag ${stateClass}">${labelText}</span></div><div class="sea-track"><div class="sea-fill ${stateClass}" style="width:${pct}%;"></div><span class="ship-icon" style="right:${pct}%;">${shipEmoji}</span></div></div></td>`;
+    const etaStr = cleanDate(s['موعد وصول']); if (!etaStr || etaStr === '-') return `<td style="color:#94a3b8;">-</td>`;
+    const etaDate = new Date(etaStr + 'T00:00:00'); if (isNaN(etaDate.getTime())) return `<td>${etaStr}</td>`;
+    const today = new Date(); today.setHours(0,0,0,0); const daysLeft = Math.round((etaDate - today) / 86400000);
+    let pct = Math.max(6, Math.min(100, Math.round(((30 - daysLeft)/30)*100))), st = 'sailing', lbl = `باقي ${daysLeft} يوم`, ico = '🚢';
+    if (daysLeft <= 0) { pct = 100; st = 'arrived'; lbl = daysLeft === 0 ? 'تصل اليوم!' : `وصلت (منذ ${Math.abs(daysLeft)} يوم)`; ico = '⚓'; }
+    else if (daysLeft <= 3) { st = 'soon'; lbl = `باقي ${daysLeft} أيام`; }
+    return `<td class="eta-cell"><div class="eta-box ${st}"><div class="eta-top"><span class="eta-date">${etaStr}</span><span class="eta-tag ${st}">${lbl}</span></div><div class="sea-track"><div class="sea-fill ${st}" style="width:${pct}%;"></div><span class="ship-icon" style="right:${pct}%;">${ico}</span></div></div></td>`;
   }
   function updateStats() {
     document.getElementById('totalCount').innerText = allShipments.length;
@@ -879,31 +924,16 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
     const filterCol = document.getElementById('filterColumnSelect').value;
     const canDelete = currentUser && currentUser.role === 'ADMIN';
     const visCols = getVisibleColumns();
-
-    const filtered = allShipments.filter(s => {
-      const matchText = Object.values(s).some(v => String(v).toLowerCase().includes(q));
-      const matchDyn = (!filterCol || selectedFilterValues.size === 0) ? true : selectedFilterValues.has(String(s[filterCol] || '').trim());
-      return matchText && matchDyn;
-    });
+    const filtered = allShipments.filter(s => Object.values(s).some(v => String(v).toLowerCase().includes(q)) && (!filterCol || selectedFilterValues.size === 0 || selectedFilterValues.has(String(s[filterCol]||'').trim())));
     document.getElementById('filteredCount').innerText = filtered.length;
-
-    document.getElementById('tableBody').innerHTML = filtered.map(s => {
-      const cells = visCols.map(col => {
-        if (col.type === 'action') {
-          const safeSerial = String(s['م'] || '').replace(/'/g, "\\'");
-          return `<td><div class="action-btns"><button class="btn btn-edit" onclick="openModalByRow('${s._rowIndex}')">تعديل</button>${canDelete ? `<button class="btn btn-delete" onclick="deleteShipment('${s._rowIndex}', '${safeSerial}', this)">حذف</button>` : ''}</div></td>`;
-        }
-        if (col.type === 'eta') return renderEtaProgress(s);
-        let val = s[col.key] !== undefined && s[col.key] !== null ? s[col.key] : '';
-        if (col.type === 'date') val = cleanDate(val);
-        if (col.type === 'badge') {
-          const st = String(val);
-          return `<td><span class="badge ${st.includes('معتمد') ? 'badge-approved' : (st.includes('اسيد') ? 'badge-acid' : 'badge-other')}">${st}</span></td>`;
-        }
-        return `<td style="${col.mono?'font-family:monospace;font-weight:700;':''}${col.danger?'color:#dc2626;':''}">${col.bold?`<strong>${val}</strong>`:val}</td>`;
-      }).join('');
-      return `<tr>${cells}</tr>`;
-    }).join('');
+    document.getElementById('tableBody').innerHTML = filtered.map(s => `<tr>${visCols.map(col => {
+      if (col.type === 'action') return `<td><div class="action-btns"><button class="btn btn-edit" onclick="openModalByRow('${s._rowIndex}')">تعديل</button>${canDelete?`<button class="btn btn-delete" onclick="deleteShipment('${s._rowIndex}','${String(s['م']||'').replace(/'/g,"\\'")}',this)">حذف</button>`:''}</div></td>`;
+      if (col.type === 'eta') return renderEtaProgress(s);
+      let val = s[col.key] !== undefined && s[col.key] !== null ? s[col.key] : '';
+      if (col.type === 'date') val = cleanDate(val);
+      if (col.type === 'badge') { const st = String(val); return `<td><span class="badge ${st.includes('معتمد')?'badge-approved':(st.includes('اسيد')?'badge-acid':'badge-other')}">${st}</span></td>`; }
+      return `<td style="${col.mono?'font-family:monospace;font-weight:700;':''}${col.danger?'color:#dc2626;':''}">${col.bold?`<strong>${val}</strong>`:val}</td>`;
+    }).join('')}</tr>`).join('');
   }
   function openModalByRow(idx) { const s = allShipments.find(x => String(x._rowIndex) === String(idx)); if (s) openModal(s); }
   function openModal(shipment = null) {
@@ -912,64 +942,38 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K
       document.getElementById('modalTitle').innerText = `تعديل الشحنة رقم (${shipment['م']})`;
       document.getElementById('_rowIndex').value = shipment._rowIndex;
       formFields.forEach(f => { const el = document.getElementById('f_' + f); if (el) el.value = el.type === 'date' ? cleanDate(shipment[f]) : (shipment[f] || ''); });
-    } else {
-      document.getElementById('modalTitle').innerText = 'إضافة شحنة جديدة';
-      document.getElementById('_rowIndex').value = '';
-    }
+    } else { document.getElementById('modalTitle').innerText = 'إضافة شحنة جديدة'; document.getElementById('_rowIndex').value = ''; }
     document.getElementById('shipmentModal').style.display = 'flex';
   }
   function closeModal() { document.getElementById('shipmentModal').style.display = 'none'; }
-
   document.getElementById('shipmentForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('saveBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-    const rowIndex = document.getElementById('_rowIndex').value;
-    const data = {}; formFields.forEach(f => { const el = document.getElementById('f_' + f); if (el) data[f] = el.value; });
+    e.preventDefault(); const btn = document.getElementById('saveBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
+    const rowIndex = document.getElementById('_rowIndex').value, data = {};
+    formFields.forEach(f => { const el = document.getElementById('f_' + f); if (el) data[f] = el.value; });
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({ action: rowIndex ? 'update' : 'add', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data })
-      });
-      const json = await res.json();
-      if (!json.success) alert(json.error || 'تعذر الحفظ');
-      else { closeModal(); await fetchData(); }
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: rowIndex ? 'update' : 'add', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data }) });
+      const json = await res.json(); if (!json.success) alert(json.error || 'تعذر الحفظ'); else { closeModal(); await fetchData(); }
     } finally { btn.disabled = false; btn.innerText = '💾 حفظ البيانات في الشيت'; }
   });
-
   async function deleteShipment(rowIndex, serialNum, btnEl) {
-    if (!confirm(`⚠️ هل أنت متأكد من حذف الشحنة رقم (${serialNum})؟`)) return;
+    if (!confirm(`⚠️ حذف الشحنة (${serialNum})؟`)) return;
     btnEl.disabled = true;
-    await fetch(SCRIPT_URL, {
-      method: 'POST', redirect: 'follow',
-      body: JSON.stringify({ action: 'delete', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) })
-    });
+    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'delete', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
     await fetchData();
   }
-
   function renderQuickPills() {
-    const bills = allShipments.filter(s => s['رقم البوليصه']).slice(0, 6);
-    document.getElementById('quickTrackPills').innerHTML = bills.map(b => `<span class="pill" onclick="document.getElementById('trackQuery').value='${String(b['رقم البوليصه']).replace(/'/g, "\\'")}'; runDirectTracking();">${b['رقم البوليصه']}</span>`).join('');
+    document.getElementById('quickTrackPills').innerHTML = allShipments.filter(s => s['رقم البوليصه']).slice(0, 6).map(b => `<span class="pill" onclick="document.getElementById('trackQuery').value='${String(b['رقم البوليصه']).replace(/'/g,"\\'")}'; runDirectTracking();">${b['رقم البوليصه']}</span>`).join('');
   }
   function clearDirectTracking() { document.getElementById('trackQuery').value = ''; document.getElementById('localMatchResultArea').innerHTML = ''; renderDefaultCarrierGrid(''); }
-  function renderDefaultCarrierGrid(query) {
-    document.getElementById('directLinksArea').innerHTML = `<div class="track-card"><div class="carriers-grid">${carriers.map(c => `<a class="carrier-card" href="${c.url(query || '')}" target="_blank"><strong>${c.name}</strong><span>${c.hint}</span></a>`).join('')}</div></div>`;
-  }
+  function renderDefaultCarrierGrid(query) { document.getElementById('directLinksArea').innerHTML = `<div class="track-card"><div class="carriers-grid">${carriers.map(c => `<a class="carrier-card" href="${c.url(query||'')}" target="_blank"><strong>${c.name}</strong><span>${c.hint}</span></a>`).join('')}</div></div>`; }
   function runDirectTracking() {
-    const q = document.getElementById('trackQuery').value.trim();
-    renderDefaultCarrierGrid(q);
+    const q = document.getElementById('trackQuery').value.trim(); renderDefaultCarrierGrid(q);
     if (!q) { document.getElementById('localMatchResultArea').innerHTML = ''; return; }
-    const matches = allShipments.filter(s => [s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة']].some(v => String(v || '').toLowerCase().includes(q.toLowerCase())));
-    document.getElementById('localMatchResultArea').innerHTML = matches.map(s => `<div class="track-card"><h3>${s['مصنع']||'-'} — ${s['الصنف']||'-'}</h3><div class="details-grid"><div><span>ACID</span><strong>${s['ACID NO.']||'-'}</strong></div><div><span>وصول</span><strong>${cleanDate(s['موعد وصول'])||'-'}</strong></div><div><span>الميناء</span><strong>${s['ميناء']||'-'}</strong></div></div></div>`).join('');
+    document.getElementById('localMatchResultArea').innerHTML = allShipments.filter(s => [s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة']].some(v => String(v||'').toLowerCase().includes(q.toLowerCase()))).map(s => `<div class="track-card"><h3>${s['مصنع']||'-'} — ${s['الصنف']||'-'}</h3><div class="details-grid"><div><span>ACID</span><strong>${s['ACID NO.']||'-'}</strong></div><div><span>وصول</span><strong>${cleanDate(s['موعد وصول'])||'-'}</strong></div><div><span>الميناء</span><strong>${s['ميناء']||'-'}</strong></div></div></div>`).join('');
   }
 
   const saved = sessionStorage.getItem('embratour_session');
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      currentUser = parsed.user; currentCreds = parsed.creds;
-      unlockApp();
-    } catch (e) { sessionStorage.removeItem('embratour_session'); }
-  }
+  if (saved) { try { const p = JSON.parse(saved); currentUser = p.user; currentCreds = p.creds; unlockApp(); } catch (e) { sessionStorage.removeItem('embratour_session'); } }
 </script>
 </body>
 </html>
