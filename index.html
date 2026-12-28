@@ -488,7 +488,7 @@
 </div>
 
 <script>
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAWP9QcmxxGKMSZUL4K8CS6L6oHQUOiwSK6jnkp0M7di6ca3ANGm01i4Dv8zP_o3A0/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxw3Ivhp2u_MLWGYqxoSzpREroK0IKV76iB0-3IpkJzy7hTyfs2fE9d1CVIQ1Gau3uGg/exec';
 
   let currentUser = null, currentCreds = null;
   let allShipments = [], allExporters = [], allFactories = [], allUsers = [];
@@ -545,13 +545,22 @@
     'المستخلص', 'المستند', 'تاريخ الإستلام', 'تاريخ الإرسال', 'ضريبى مورد', 'اذن التسليم', 'مشاكل  للشهاده'
   ];
 
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   // تحديث قوائم الإكمال التلقائي في فورم الشحنات
   function updateDatalists() {
     document.getElementById('factoriesDatalist').innerHTML = allFactories
-      .map(f => `<option value="${f.name_ar}">${f.name_en ? f.name_en + ' — ' : ''}${f.tax_id || ''}</option>`)
+      .map(f => `<option value="${escapeHtml(f.name_ar)}">${escapeHtml(f.name_en ? f.name_en + ' — ' : '')}${escapeHtml(f.tax_id || '')}</option>`)
       .join('');
     document.getElementById('exportersTaxDatalist').innerHTML = allExporters
-      .map(e => `<option value="${e['الرقم الضريبى']}">${e['المورد'] || ''}</option>`)
+      .map(e => `<option value="${escapeHtml(e['الرقم الضريبى'])}">${escapeHtml(e['المورد'] || '')}</option>`)
       .join('');
   }
 
@@ -594,6 +603,7 @@
     btn.disabled = true; btn.innerText = '⏳ جاري التحقق...'; errEl.innerText = '';
     try {
       const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'login', username, password }) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
       if (json.success && json.user) {
         currentUser = json.user; currentCreds = { username, password };
@@ -639,6 +649,7 @@
     syncEl.innerText = '⏳ جاري المزامنة...';
     try {
       const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'getData', username: currentCreds.username, password: currentCreds.password }) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
       if (!json.success) { alert(json.error || 'انتهت الجلسة'); logoutApp(); return; }
 
@@ -667,16 +678,16 @@
     document.getElementById('exportersTableBody').innerHTML = filtered.map(e => `
       <tr>
         <td><div class="action-btns">
-          <button class="btn btn-edit" onclick="openExporterModal(${e._rowIndex})">تعديل</button>
-          ${canDelete ? `<button class="btn btn-delete" onclick="deleteExporter(${e._rowIndex})">حذف</button>` : ''}
+          <button class="btn btn-edit" onclick="openExporterModal(${Number(e._rowIndex)})">تعديل</button>
+          ${canDelete ? `<button class="btn btn-delete" onclick="deleteExporter(${Number(e._rowIndex)})">حذف</button>` : ''}
         </div></td>
-        <td style="font-family:monospace; font-weight:700;">${e['الرقم الضريبى'] || ''}</td>
-        <td><strong>${e['المورد'] || ''}</strong></td>
-        <td>${e['الدولة'] || ''}</td>
-        <td>${e['مسئول التواصل'] || ''}</td>
-        <td style="font-family:monospace;">${e['رقم التليفون'] || ''}</td>
-        <td>${e['الإيميل'] || ''}</td>
-        <td style="white-space:normal; min-width:220px;">${e['العنوان'] || ''}</td>
+        <td style="font-family:monospace; font-weight:700;">${escapeHtml(e['الرقم الضريبى'] || '')}</td>
+        <td><strong>${escapeHtml(e['المورد'] || '')}</strong></td>
+        <td>${escapeHtml(e['الدولة'] || '')}</td>
+        <td>${escapeHtml(e['مسئول التواصل'] || '')}</td>
+        <td style="font-family:monospace;">${escapeHtml(e['رقم التليفون'] || '')}</td>
+        <td>${escapeHtml(e['الإيميل'] || '')}</td>
+        <td style="white-space:normal; min-width:220px;">${escapeHtml(e['العنوان'] || '')}</td>
       </tr>
     `).join('');
   }
@@ -684,7 +695,7 @@
   function openExporterModal(rowIndex = null) {
     document.getElementById('exporterForm').reset();
     if (rowIndex) {
-      const e = allExporters.find(x => x._rowIndex === rowIndex);
+      const e = allExporters.find(x => Number(x._rowIndex) === Number(rowIndex));
       if (!e) return;
       document.getElementById('exporterModalTitle').innerText = 'تعديل بيانات المورد';
       document.getElementById('exp_rowIndex').value = rowIndex;
@@ -728,7 +739,9 @@
 
   async function deleteExporter(rowIndex) {
     if (!confirm('⚠️ هل أنت متأكد من حذف هذا المورد؟')) return;
-    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex }) });
+    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
+    const json = await res.json();
+    if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
     await fetchData();
   }
 
@@ -741,15 +754,15 @@
     document.getElementById('factoriesTableBody').innerHTML = filtered.map(f => `
       <tr>
         <td><div class="action-btns">
-          <button class="btn btn-edit" onclick="openFactoryModal(${f._rowIndex})">تعديل</button>
-          ${canDelete ? `<button class="btn btn-delete" onclick="deleteFactory(${f._rowIndex})">حذف</button>` : ''}
+          <button class="btn btn-edit" onclick="openFactoryModal(${Number(f._rowIndex)})">تعديل</button>
+          ${canDelete ? `<button class="btn btn-delete" onclick="deleteFactory(${Number(f._rowIndex)})">حذف</button>` : ''}
         </div></td>
-        <td><strong>${f.name_ar || ''}</strong></td>
-        <td>${f.name_en || ''}</td>
-        <td style="font-family:monospace; font-weight:700;">${f.tax_id || ''}</td>
-        <td style="white-space:normal; min-width:200px;">${f.address || ''}</td>
-        <td style="font-family:monospace;">${f.phone || ''}</td>
-        <td>${f.email || ''}</td>
+        <td><strong>${escapeHtml(f.name_ar || '')}</strong></td>
+        <td>${escapeHtml(f.name_en || '')}</td>
+        <td style="font-family:monospace; font-weight:700;">${escapeHtml(f.tax_id || '')}</td>
+        <td style="white-space:normal; min-width:200px;">${escapeHtml(f.address || '')}</td>
+        <td style="font-family:monospace;">${escapeHtml(f.phone || '')}</td>
+        <td>${escapeHtml(f.email || '')}</td>
       </tr>
     `).join('');
   }
@@ -757,7 +770,7 @@
   function openFactoryModal(rowIndex = null) {
     document.getElementById('factoryForm').reset();
     if (rowIndex) {
-      const f = allFactories.find(x => x._rowIndex === rowIndex);
+      const f = allFactories.find(x => Number(x._rowIndex) === Number(rowIndex));
       if (!f) return;
       document.getElementById('factoryModalTitle').innerText = 'تعديل بيانات المصنع';
       document.getElementById('fac_rowIndex').value = rowIndex;
@@ -799,7 +812,9 @@
 
   async function deleteFactory(rowIndex) {
     if (!confirm('⚠️ هل أنت متأكد من حذف هذا المصنع؟')) return;
-    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex }) });
+    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
+    const json = await res.json();
+    if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
     await fetchData();
   }
 
@@ -808,10 +823,10 @@
     document.getElementById('usersTableBody').innerHTML = allUsers.map(u => {
       const roleClass = u.role === 'ADMIN' ? 'badge-role-admin' : (u.role === 'EMPLOYEE' ? 'badge-role-emp' : 'badge-role-cust');
       const statusClass = u.status === 'ACTIVE' ? 'badge-approved' : 'badge-inactive';
-      const safeUser = u.username.replace(/'/g, "\\'");
+      const safeUser = escapeHtml(u.username).replace(/'/g, "\\'");
       const isSelf = u.username.toLowerCase() === currentUser.username.toLowerCase();
       const colLabel = (!u.allowed_columns || u.allowed_columns.toUpperCase() === 'ALL') ? 'الكل (ALL)' : `${u.allowed_columns.split(',').length} أعمدة`;
-      return `<tr><td style="font-family:monospace;font-weight:700;">${u.username}</td><td style="font-family:monospace;">${u.password}</td><td><strong>${u.name}</strong></td><td><span class="badge ${roleClass}">${u.role}</span></td><td>${u.assigned_client}</td><td style="font-size:11.5px;">${u.allowed_tabs||'table'}</td><td style="font-size:11.5px;">${colLabel}</td><td><span class="badge ${statusClass}">${u.status==='ACTIVE'?'نشط':'موقوف'}</span></td><td><div class="action-btns"><button class="btn btn-edit" onclick="editUser('${safeUser}')">تعديل الصلاحيات</button>${!isSelf?`<button class="btn btn-toggle" onclick="toggleUserStatus('${safeUser}',this)">${u.status==='ACTIVE'?'إيقاف':'تفعيل'}</button><button class="btn btn-delete" onclick="deleteUser('${safeUser}',this)">حذف</button>`:''}</div></td></tr>`;
+      return `<tr><td style="font-family:monospace;font-weight:700;">${escapeHtml(u.username)}</td><td style="font-family:monospace;">${escapeHtml(u.password)}</td><td><strong>${escapeHtml(u.name)}</strong></td><td><span class="badge ${roleClass}">${escapeHtml(u.role)}</span></td><td>${escapeHtml(u.assigned_client)}</td><td style="font-size:11.5px;">${escapeHtml(u.allowed_tabs||'table')}</td><td style="font-size:11.5px;">${escapeHtml(colLabel)}</td><td><span class="badge ${statusClass}">${u.status==='ACTIVE'?'نشط':'موقوف'}</span></td><td><div class="action-btns"><button class="btn btn-edit" onclick="editUser('${safeUser}')">تعديل الصلاحيات</button>${!isSelf?`<button class="btn btn-toggle" onclick="toggleUserStatus('${safeUser}',this)">${u.status==='ACTIVE'?'إيقاف':'تفعيل'}</button><button class="btn btn-delete" onclick="deleteUser('${safeUser}',this)">حذف</button>`:''}</div></td></tr>`;
     }).join('');
   }
   function editUser(username) {
@@ -865,14 +880,22 @@
   }
   async function toggleUserStatus(targetUsername, btn) {
     btn.disabled = true;
-    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'toggleUserStatus', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
-    const json = await res.json(); if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+    try {
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'toggleUserStatus', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
+      const json = await res.json();
+      if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+      else alert(json.error || 'تعذر تغيير الحالة');
+    } finally { btn.disabled = false; }
   }
   async function deleteUser(targetUsername, btn) {
     if (!confirm(`⚠️ حذف (${targetUsername})؟`)) return;
     btn.disabled = true;
-    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteUser', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
-    const json = await res.json(); if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+    try {
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteUser', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
+      const json = await res.json();
+      if (json.success) { allUsers = json.users || []; renderUsersTable(); }
+      else alert(json.error || 'تعذر الحذف');
+    } finally { btn.disabled = false; }
   }
 
   // ==================== التنقل والشحنات ====================
@@ -890,7 +913,7 @@
     if (tab === 'admin') renderUsersTable();
   }
   function calcCurrency() { const amt = parseFloat(document.getElementById('calcAmount').value)||0, rate = parseFloat(document.getElementById('calcRate').value)||0; document.getElementById('calcResult').innerText = `= ${(amt*rate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ج.م`; }
-  function filterTariff() { const q = (document.getElementById('tariffSearch').value||'').trim().toLowerCase(); document.getElementById('tariffTableBody').innerHTML = tariffData.filter(t => t.code.includes(q)||t.desc.includes(q)).map(t => `<tr><td><strong>${t.code}</strong></td><td>${t.desc}</td><td>${t.rate}</td><td>${t.note}</td></tr>`).join(''); }
+  function filterTariff() { const q = (document.getElementById('tariffSearch').value||'').trim().toLowerCase(); document.getElementById('tariffTableBody').innerHTML = tariffData.filter(t => t.code.includes(q)||t.desc.includes(q)).map(t => `<tr><td><strong>${escapeHtml(t.code)}</strong></td><td>${escapeHtml(t.desc)}</td><td>${escapeHtml(t.rate)}</td><td>${escapeHtml(t.note)}</td></tr>`).join(''); }
   document.addEventListener('click', (e) => { const w = document.getElementById('multiSelectWrapper'); if (w && !w.contains(e.target)) document.getElementById('multiSelectDropdown').classList.remove('open'); });
   function toggleMultiSelect() { if (!document.getElementById('multiSelectBtn').disabled) document.getElementById('multiSelectDropdown').classList.toggle('open'); }
   function updateMultiSelectLabel() { const c = selectedFilterValues.size; document.getElementById('multiSelectLabel').innerText = c === 0 ? '-- الكل --' : (c <= 2 ? [...selectedFilterValues].join('، ') : `محدد (${c})`); }
@@ -898,7 +921,7 @@
     const colKey = document.getElementById('filterColumnSelect').value; if (!preserve) selectedFilterValues.clear();
     if (!colKey) { document.getElementById('multiSelectOptions').innerHTML = ''; document.getElementById('multiSelectBtn').disabled = true; updateMultiSelectLabel(); renderTable(); return; }
     const vals = [...new Set(allShipments.map(s => String(s[colKey]||'').trim()).filter(v => v && v !== '-'))].sort();
-    document.getElementById('multiSelectOptions').innerHTML = vals.map(v => `<label class="ms-option"><input type="checkbox" value="${v.replace(/"/g,'&quot;')}" ${selectedFilterValues.has(v)?'checked':''} onchange="onFilterCheckboxChange(this)"><span>${v}</span></label>`).join('');
+    document.getElementById('multiSelectOptions').innerHTML = vals.map(v => `<label class="ms-option"><input type="checkbox" value="${escapeHtml(v)}" ${selectedFilterValues.has(v)?'checked':''} onchange="onFilterCheckboxChange(this)"><span>${escapeHtml(v)}</span></label>`).join('');
     document.getElementById('multiSelectBtn').disabled = vals.length === 0; updateMultiSelectLabel(); renderTable();
   }
   function onFilterCheckboxChange(cb) { if (cb.checked) selectedFilterValues.add(cb.value); else selectedFilterValues.delete(cb.value); updateMultiSelectLabel(); renderTable(); }
@@ -907,12 +930,12 @@
   function cleanDate(val) { const s = String(val||''); return (s.includes('T') && s.length >= 10) ? s.substring(0, 10) : s; }
   function renderEtaProgress(s) {
     const etaStr = cleanDate(s['موعد وصول']); if (!etaStr || etaStr === '-') return `<td style="color:#94a3b8;">-</td>`;
-    const etaDate = new Date(etaStr + 'T00:00:00'); if (isNaN(etaDate.getTime())) return `<td>${etaStr}</td>`;
+    const etaDate = new Date(etaStr + 'T00:00:00'); if (isNaN(etaDate.getTime())) return `<td>${escapeHtml(etaStr)}</td>`;
     const today = new Date(); today.setHours(0,0,0,0); const daysLeft = Math.round((etaDate - today) / 86400000);
     let pct = Math.max(6, Math.min(100, Math.round(((30 - daysLeft)/30)*100))), st = 'sailing', lbl = `باقي ${daysLeft} يوم`, ico = '🚢';
     if (daysLeft <= 0) { pct = 100; st = 'arrived'; lbl = daysLeft === 0 ? 'تصل اليوم!' : `وصلت (منذ ${Math.abs(daysLeft)} يوم)`; ico = '⚓'; }
     else if (daysLeft <= 3) { st = 'soon'; lbl = `باقي ${daysLeft} أيام`; }
-    return `<td class="eta-cell"><div class="eta-box ${st}"><div class="eta-top"><span class="eta-date">${etaStr}</span><span class="eta-tag ${st}">${lbl}</span></div><div class="sea-track"><div class="sea-fill ${st}" style="width:${pct}%;"></div><span class="ship-icon" style="right:${pct}%;">${ico}</span></div></div></td>`;
+    return `<td class="eta-cell"><div class="eta-box ${st}"><div class="eta-top"><span class="eta-date">${escapeHtml(etaStr)}</span><span class="eta-tag ${st}">${escapeHtml(lbl)}</span></div><div class="sea-track"><div class="sea-fill ${st}" style="width:${pct}%;"></div><span class="ship-icon" style="right:${pct}%;">${ico}</span></div></div></td>`;
   }
   function updateStats() {
     document.getElementById('totalCount').innerText = allShipments.length;
@@ -927,12 +950,12 @@
     const filtered = allShipments.filter(s => Object.values(s).some(v => String(v).toLowerCase().includes(q)) && (!filterCol || selectedFilterValues.size === 0 || selectedFilterValues.has(String(s[filterCol]||'').trim())));
     document.getElementById('filteredCount').innerText = filtered.length;
     document.getElementById('tableBody').innerHTML = filtered.map(s => `<tr>${visCols.map(col => {
-      if (col.type === 'action') return `<td><div class="action-btns"><button class="btn btn-edit" onclick="openModalByRow('${s._rowIndex}')">تعديل</button>${canDelete?`<button class="btn btn-delete" onclick="deleteShipment('${s._rowIndex}','${String(s['م']||'').replace(/'/g,"\\'")}',this)">حذف</button>`:''}</div></td>`;
+      if (col.type === 'action') return `<td><div class="action-btns"><button class="btn btn-edit" onclick="openModalByRow('${escapeHtml(s._rowIndex)}')">تعديل</button>${canDelete?`<button class="btn btn-delete" onclick="deleteShipment('${escapeHtml(s._rowIndex)}','${escapeHtml(s['م']||'').replace(/'/g,"\\'")}',this)">حذف</button>`:''}</div></td>`;
       if (col.type === 'eta') return renderEtaProgress(s);
       let val = s[col.key] !== undefined && s[col.key] !== null ? s[col.key] : '';
       if (col.type === 'date') val = cleanDate(val);
-      if (col.type === 'badge') { const st = String(val); return `<td><span class="badge ${st.includes('معتمد')?'badge-approved':(st.includes('اسيد')?'badge-acid':'badge-other')}">${st}</span></td>`; }
-      return `<td style="${col.mono?'font-family:monospace;font-weight:700;':''}${col.danger?'color:#dc2626;':''}">${col.bold?`<strong>${val}</strong>`:val}</td>`;
+      if (col.type === 'badge') { const st = String(val); return `<td><span class="badge ${st.includes('معتمد')?'badge-approved':(st.includes('اسيد')?'badge-acid':'badge-other')}">${escapeHtml(st)}</span></td>`; }
+      return `<td style="${col.mono?'font-family:monospace;font-weight:700;':''}${col.danger?'color:#dc2626;':''}">${col.bold?`<strong>${escapeHtml(val)}</strong>`:escapeHtml(val)}</td>`;
     }).join('')}</tr>`).join('');
   }
   function openModalByRow(idx) { const s = allShipments.find(x => String(x._rowIndex) === String(idx)); if (s) openModal(s); }
@@ -958,18 +981,22 @@
   async function deleteShipment(rowIndex, serialNum, btnEl) {
     if (!confirm(`⚠️ حذف الشحنة (${serialNum})؟`)) return;
     btnEl.disabled = true;
-    await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'delete', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
-    await fetchData();
+    try {
+      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'delete', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
+      const json = await res.json();
+      if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
+      await fetchData();
+    } finally { btnEl.disabled = false; }
   }
   function renderQuickPills() {
-    document.getElementById('quickTrackPills').innerHTML = allShipments.filter(s => s['رقم البوليصه']).slice(0, 6).map(b => `<span class="pill" onclick="document.getElementById('trackQuery').value='${String(b['رقم البوليصه']).replace(/'/g,"\\'")}'; runDirectTracking();">${b['رقم البوليصه']}</span>`).join('');
+    document.getElementById('quickTrackPills').innerHTML = allShipments.filter(s => s['رقم البوليصه']).slice(0, 6).map(b => `<span class="pill" onclick="document.getElementById('trackQuery').value='${escapeHtml(b['رقم البوليصه']).replace(/'/g,"\\'")}'; runDirectTracking();">${escapeHtml(b['رقم البوليصه'])}</span>`).join('');
   }
   function clearDirectTracking() { document.getElementById('trackQuery').value = ''; document.getElementById('localMatchResultArea').innerHTML = ''; renderDefaultCarrierGrid(''); }
-  function renderDefaultCarrierGrid(query) { document.getElementById('directLinksArea').innerHTML = `<div class="track-card"><div class="carriers-grid">${carriers.map(c => `<a class="carrier-card" href="${c.url(query||'')}" target="_blank"><strong>${c.name}</strong><span>${c.hint}</span></a>`).join('')}</div></div>`; }
+  function renderDefaultCarrierGrid(query) { document.getElementById('directLinksArea').innerHTML = `<div class="track-card"><div class="carriers-grid">${carriers.map(c => `<a class="carrier-card" href="${c.url(query||'')}" target="_blank"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.hint)}</span></a>`).join('')}</div></div>`; }
   function runDirectTracking() {
     const q = document.getElementById('trackQuery').value.trim(); renderDefaultCarrierGrid(q);
     if (!q) { document.getElementById('localMatchResultArea').innerHTML = ''; return; }
-    document.getElementById('localMatchResultArea').innerHTML = allShipments.filter(s => [s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة']].some(v => String(v||'').toLowerCase().includes(q.toLowerCase()))).map(s => `<div class="track-card"><h3>${s['مصنع']||'-'} — ${s['الصنف']||'-'}</h3><div class="details-grid"><div><span>ACID</span><strong>${s['ACID NO.']||'-'}</strong></div><div><span>وصول</span><strong>${cleanDate(s['موعد وصول'])||'-'}</strong></div><div><span>الميناء</span><strong>${s['ميناء']||'-'}</strong></div></div></div>`).join('');
+    document.getElementById('localMatchResultArea').innerHTML = allShipments.filter(s => [s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة']].some(v => String(v||'').toLowerCase().includes(q.toLowerCase()))).map(s => `<div class="track-card"><h3>${escapeHtml(s['مصنع']||'-')} — ${escapeHtml(s['الصنف']||'-')}</h3><div class="details-grid"><div><span>ACID</span><strong>${escapeHtml(s['ACID NO.']||'-')}</strong></div><div><span>وصول</span><strong>${escapeHtml(cleanDate(s['موعد وصول'])||'-')}</strong></div><div><span>الميناء</span><strong>${escapeHtml(s['ميناء']||'-')}</strong></div></div></div>`).join('');
   }
 
   const saved = sessionStorage.getItem('embratour_session');
@@ -977,3 +1004,4 @@
 </script>
 </body>
 </html>
+```[cite: 2]
