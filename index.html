@@ -122,8 +122,8 @@
     /* كروت التتبع الاحترافية */
     .track-card { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 18px; border-top: 4px solid var(--cyan); }
     .track-hero { background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.80)), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 34px 20px; border-radius: 18px; text-align: center; margin-bottom: 18px; border-bottom: 3px solid var(--gold); }
-    .track-search-box { display: flex; max-width: 920px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
-    .track-search-box input { flex: 2.2; padding: 13px; border-radius: 10px; border: none; font-size: 15px; min-width: 240px; font-family: monospace; text-align: center; }
+    .track-search-box { display: flex; max-width: 980px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
+    .track-search-box input { flex: 2.3; padding: 13px; border-radius: 10px; border: none; font-size: 15px; min-width: 240px; font-family: monospace; text-align: center; }
     .track-search-box select { flex: 1.5; padding: 13px 12px; border-radius: 10px; border: none; font-weight: 700; background: #fff; color: var(--text); }
     .track-search-box button.track-btn-search { flex: 0.8; padding: 13px 20px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--teal), var(--teal-light)); color: #fff; font-weight: 700; cursor: pointer; }
     .track-search-box button.track-btn-clear { flex: 0.6; padding: 13px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35); background: rgba(7, 27, 52, 0.45); color: #fff; font-weight: 700; cursor: pointer; }
@@ -134,6 +134,9 @@
     .track-alert--ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .track-alert--warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
     .track-alert a, .track-alert button { color: #0f766e; text-decoration: underline; background: none; border: none; font-weight: 800; cursor: pointer; }
+    .id-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #e0f2fe; color: #075985; margin-inline-start: 6px; }
+    .id-chip--valid { background: #dcfce7; color: #166534; }
+    .id-chip--warn { background: #fef3c7; color: #92400e; }
 
     .track-result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #eef2f6; margin-bottom: 14px; }
     .track-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
@@ -143,7 +146,7 @@
 
     .carriers-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .carriers-toolbar input { min-width: 260px; padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fafc; outline: none; }
-    .carriers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 10px; margin-top: 10px; }
+    .carriers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; margin-top: 10px; }
     .carrier-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px 12px; text-align: right; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 5px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
     .carrier-card:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 8px 18px rgba(13, 148, 136, 0.10); }
     .carrier-card--matched { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16); }
@@ -236,7 +239,7 @@
       <div class="stat-box" style="border-right-color:#0891b2;"><div class="stat-info"><span>نتائج الفلترة</span><strong id="filteredCount">0</strong></div><div class="stat-icon" style="background:#cffafe;">🔎</div></div>
     </div>
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="🔍 بحث برقم ACID، الفاتورة، البوليصة، الصنف، أو العميل..." oninput="renderTable()">
+      <input type="text" id="searchInput" placeholder="🔍 بحث برقم الحاوية، ACID، الفاتورة، البوليصة، الصنف، أو العميل..." oninput="renderTable()">
       <div class="filter-group">
         <span style="font-size:13px; font-weight:700;">فلترة حسب:</span>
         <select id="filterColumnSelect" onchange="populateFilterValues()">
@@ -320,11 +323,11 @@
   <section id="viewTrack" style="display:none;">
     <div class="track-hero">
       <h2>🚢 بوابة التتبع المباشر عبر التوكيلات الملاحية</h2>
-      <p>اكتب رقم البوليصة أو الحاوية للكشف التلقائي عن التوكيل ونسخ الرقم وفتح موقعه الرسمي</p>
+      <p>اكتب <strong>رقم الحاوية (ISO 6346)</strong> لتحديد التوكيل بدقة — أو رقم البوليصة — لنسخه وفتح صفحة التتبع المباشرة</p>
       <div class="track-search-box">
-        <input type="text" id="trackQuery" placeholder="مثال: COSU8040650700 أو MSCU1234567..." oninput="onTrackInput()" onkeypress="if(event.key==='Enter') runDirectTracking({ autoOpen: true })">
+        <input type="text" id="trackQuery" placeholder="مثال: MSCU1234567 أو COSU8040650700..." oninput="onTrackInput()" onkeypress="if(event.key==='Enter') runDirectTracking({ autoOpen: true })">
         <select id="trackCarrierSelect">
-          <option value="AUTO">🔍 كشف تلقائي للتوكيل</option>
+          <option value="AUTO">🔍 كشف تلقائي (أولوية للحاوية)</option>
         </select>
         <button class="track-btn-search" onclick="runDirectTracking({ autoOpen: true })">استعلام</button>
         <button class="track-btn-clear" onclick="clearDirectTracking()">مسح ✖</button>
@@ -339,9 +342,9 @@
       <div class="carriers-toolbar">
         <div>
           <h3 style="margin:0; color:var(--navy); font-weight:800;">التوكيلات والخطوط الملاحية المعتمدة (<span id="carriersCount">0</span>)</h3>
-          <small style="color:var(--muted);">اضغط على أي توكيل لنسخ رقم البوليصة وفتح صفحة التتبع المباشرة</small>
+          <small style="color:var(--muted);">اضغط على أي توكيل لنسخ الرقم وفتح صفحة التتبع المباشرة</small>
         </div>
-        <input id="carrierFilterInput" type="search" placeholder="ابحث باسم التوكيل أو البادئة (مثل COSU, MSC)..." oninput="renderDefaultCarrierGrid(document.getElementById('trackQuery').value.trim())">
+        <input id="carrierFilterInput" type="search" placeholder="ابحث باسم التوكيل أو بادئة الحاوية/البوليصة..." oninput="renderDefaultCarrierGrid(document.getElementById('trackQuery').value.trim())">
       </div>
       <div id="directLinksArea"></div>
     </div>
@@ -447,7 +450,8 @@
         <div class="form-group"><label>وزن</label><input type="text" id="f_وزن"></div>
         <div class="form-group"><label>قيمة</label><input type="text" id="f_قيمة"></div>
         <div class="form-group"><label>رقم فاتورة</label><input type="text" id="f_رقم الفاتورة"></div>
-        <div class="form-group"><label>رقم بوليصة</label><input type="text" id="f_رقم البوليصه"></div>
+        <div class="form-group"><label>رقم الحاوية (ISO)</label><input type="text" id="f_رقم الحاوية" placeholder="مثال: MSCU1234567" style="font-family:monospace;"></div>
+        <div class="form-group"><label>رقم بوليصة</label><input type="text" id="f_رقم البوليصه" style="font-family:monospace;"></div>
         <div class="form-group"><label>موعد وصول</label><input type="date" id="f_موعد وصول"></div>
         <div class="form-group"><label>46</label><input type="text" id="f_46"></div>
         <div class="form-group"><label>المستند</label><input type="text" id="f_المستند"></div>
@@ -526,43 +530,43 @@
     { code: '8708', desc: 'أجزاء ولوازم السيارات', rate: 'حسب الصنف', note: 'قطع غيار' }
   ];
 
-  // التوكيلات المحدثة من ملف الإكسل + الخطوط الرئيسية
+  // التوكيلات المحدثة من ملف الإكسل + الخطوط الرئيسية مع دعم بادئات الحاويات (ISO) والبوليصات
   const carriers = [
-    { code: 'EGLV', name: 'Evergreen', prefixes: ['EGLV', 'EGHU', 'EISU'], url: 'https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do' },
-    { code: 'YMLU', name: 'Yang Ming', prefixes: ['YMLU'], url: 'https://www.yangming.com/en/ebusiness/cargo_tracking' },
-    { code: 'PCIU', name: 'PIL', prefixes: ['PCIU', 'PILU'], url: 'https://www.visiwise.co/tracking/container/pil/' },
-    { code: 'ARKU', name: 'Arkas Line', prefixes: ['ARKU'], url: 'https://arkasline.com.tr/en/online-tracking/' },
-    { code: 'KMTU', name: 'KMTC', prefixes: ['KMTU'], url: 'https://www.ekmtc.com/index.html#/main' },
-    { code: 'SKLU', name: 'Sinokor', prefixes: ['SKLU'], url: 'https://ebiz.sinokor.co.kr/Tracking' },
-    { code: 'TSLU', name: 'TS Lines', prefixes: ['TSLU'], url: 'https://www.tslines.com/en/tracking' },
-    { code: 'GSLU', name: 'Gold Star Line', prefixes: ['GSLU'], url: 'https://www.goldstarline.com/tools/track_shipment' },
-    { code: 'TRKU', name: 'Turkon Line', prefixes: ['TRKU'], url: 'https://myturkonline.turkon.com/tracking' },
-    { code: 'SEAU', name: 'Sealand', prefixes: ['SEAU'], url: 'https://www.sealandmaersk.com/tracking/' },
-    { code: 'ESPU', name: 'Emirates Shipping Line', prefixes: ['ESPU'], url: 'https://www.emiratesline.com/track/' },
-    { code: 'XPFU', name: 'X-Press Feeders', prefixes: ['XPFU'], url: 'https://www.x-pressfeeders.com/' },
-    { code: 'GRIU', name: 'Grimaldi Lines', prefixes: ['GRIU'], url: 'https://www.gnet.grimaldi-eservice.com/gnet/pages_gatlas/wfcontainertracking' },
-    { code: 'CKLU', name: 'CK Line', prefixes: ['CKLU'], url: 'https://timetocargo.com/shipping-lines/ck-line' },
-    { code: 'NSLU', name: 'Namsung Shipping', prefixes: ['NSLU'], url: 'https://www.visiwise.co/tracking/container/namsung/' },
-    { code: 'SITCU', name: 'SITC', prefixes: ['SITCU', 'SITU'], url: 'https://www.visiwise.co/tracking/bl/sitc/' },
-    { code: 'POCU', name: 'Pan Ocean', prefixes: ['POCU'], url: 'https://timetocargo.com/shipping-lines/pan-ocean' },
-    { code: 'COSU', name: 'COSCO Shipping', prefixes: ['COSU', 'CBHU'], url: 'https://elines.coscoshipping.com/ebusiness/cargotracking' },
-    { code: 'MSCU', name: 'MSC', prefixes: ['MSCU', 'MEDU'], url: 'https://www.msc.com/en/track-a-shipment' },
-    { code: 'MAEU', name: 'Maersk Line', prefixes: ['MAEU', 'MRKU', 'MSKU'], url: 'https://www.maersk.com/tracking/' },
-    { code: 'CMDU', name: 'CMA CGM', prefixes: ['CMDU', 'CGMU'], url: 'https://www.cma-cgm.com/ebusiness/tracking' },
-    { code: 'HLCU', name: 'Hapag-Lloyd', prefixes: ['HLCU', 'HLXU'], url: 'https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html' },
-    { code: 'ONEY', name: 'ONE Line', prefixes: ['ONEY'], url: 'https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking' },
-    { code: 'HDMU', name: 'HMM', prefixes: ['HDMU'], url: 'https://www.hmm21.com/e-service/general/trackNTrace/trackNTrace.do' },
-    { code: 'ZIMU', name: 'ZIM', prefixes: ['ZIMU'], url: 'https://www.zim.com/tools/track-a-shipment' },
-    { code: 'WHLU', name: 'Wan Hai', prefixes: ['WHLU'], url: 'https://www.wanhai.com/views/cargoTrack/CargoTrack.xhtml' },
-    { code: 'OOLU', name: 'OOCL', prefixes: ['OOLU'], url: 'https://www.oocl.com/eng/ourservices/eservices/cargotracking/' },
-    { code: 'APLU', name: 'APL', prefixes: ['APLU'], url: 'https://www.apl.com/ebusiness/tracking' },
-    { code: 'SMLM', name: 'SM Line', prefixes: ['SMLM'], url: 'https://esvc.smlines.com/smline/CUP_HOM_3301.do' },
-    { code: 'SAFM', name: 'Safmarine', prefixes: ['SAFM'], url: 'https://www.maersk.com/tracking/' },
-    { code: 'SUDU', name: 'Hamburg Süd', prefixes: ['SUDU'], url: 'https://www.hamburgsud-line.com/liner/en/liner_services/ecommerce/track_trace/index.html' },
-    { code: 'ANNU', name: 'ANL', prefixes: ['ANNU'], url: 'https://www.anl.com.au/ebusiness/tracking' },
-    { code: 'CNLC', name: 'CNC Line', prefixes: ['CNLC'], url: 'https://www.cnc-line.com/ebusiness/tracking' },
-    { code: 'MATU', name: 'Matson', prefixes: ['MATU'], url: 'https://www.matson.com/matnav/cargo_tracking/track_your_shipment.html' },
-    { code: 'CMLU', name: 'Crowley', prefixes: ['CMLU'], url: 'https://www.crowley.com/logistics/tracking/' }
+    { code: 'EGLV', name: 'Evergreen', containerPrefixes: ['EGHU', 'EISU', 'EGLV'], blPrefixes: ['EGLV', 'EGHU', 'EISU'], url: 'https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do' },
+    { code: 'YMLU', name: 'Yang Ming', containerPrefixes: ['YMLU', 'YMMU', 'YMCU'], blPrefixes: ['YMLU'], url: 'https://www.yangming.com/en/ebusiness/cargo_tracking' },
+    { code: 'PCIU', name: 'PIL', containerPrefixes: ['PCIU', 'PILU'], blPrefixes: ['PCIU', 'PILU'], url: 'https://www.visiwise.co/tracking/container/pil/' },
+    { code: 'ARKU', name: 'Arkas Line', containerPrefixes: ['ARKU', 'ARDU'], blPrefixes: ['ARKU'], url: 'https://arkasline.com.tr/en/online-tracking/' },
+    { code: 'KMTU', name: 'KMTC', containerPrefixes: ['KMTU', 'KMCU'], blPrefixes: ['KMTU'], url: 'https://www.ekmtc.com/index.html#/main' },
+    { code: 'SKLU', name: 'Sinokor', containerPrefixes: ['SKLU', 'SKIU'], blPrefixes: ['SKLU'], url: 'https://ebiz.sinokor.co.kr/Tracking' },
+    { code: 'TSLU', name: 'TS Lines', containerPrefixes: ['TSLU', 'TGHU'], blPrefixes: ['TSLU'], url: 'https://www.tslines.com/en/tracking' },
+    { code: 'GSLU', name: 'Gold Star Line', containerPrefixes: ['GSLU', 'GSCU'], blPrefixes: ['GSLU'], url: 'https://www.goldstarline.com/tools/track_shipment' },
+    { code: 'TRKU', name: 'Turkon Line', containerPrefixes: ['TRKU'], blPrefixes: ['TRKU'], url: 'https://myturkonline.turkon.com/tracking' },
+    { code: 'SEAU', name: 'Sealand', containerPrefixes: ['SEAU', 'SEGU'], blPrefixes: ['SEAU'], url: 'https://www.sealandmaersk.com/tracking/' },
+    { code: 'ESPU', name: 'Emirates Shipping Line', containerPrefixes: ['ESPU', 'EMCU'], blPrefixes: ['ESPU'], url: 'https://www.emiratesline.com/track/' },
+    { code: 'XPFU', name: 'X-Press Feeders', containerPrefixes: ['XPFU'], blPrefixes: ['XPFU'], url: 'https://www.x-pressfeeders.com/' },
+    { code: 'GRIU', name: 'Grimaldi Lines', containerPrefixes: ['GRIU', 'GMDU'], blPrefixes: ['GRIU'], url: 'https://www.gnet.grimaldi-eservice.com/gnet/pages_gatlas/wfcontainertracking' },
+    { code: 'CKLU', name: 'CK Line', containerPrefixes: ['CKLU'], blPrefixes: ['CKLU'], url: 'https://timetocargo.com/shipping-lines/ck-line' },
+    { code: 'NSLU', name: 'Namsung Shipping', containerPrefixes: ['NSLU'], blPrefixes: ['NSLU'], url: 'https://www.visiwise.co/tracking/container/namsung/' },
+    { code: 'SITCU', name: 'SITC', containerPrefixes: ['SITCU', 'SITU', 'SGLU'], blPrefixes: ['SITCU', 'SITU'], url: 'https://www.visiwise.co/tracking/bl/sitc/' },
+    { code: 'POCU', name: 'Pan Ocean', containerPrefixes: ['POCU', 'POBU'], blPrefixes: ['POCU'], url: 'https://timetocargo.com/shipping-lines/pan-ocean' },
+    { code: 'COSU', name: 'COSCO Shipping', containerPrefixes: ['CBHU', 'CCLU', 'CSLU', 'COSU'], blPrefixes: ['COSU', 'CBHU'], url: 'https://elines.coscoshipping.com/ebusiness/cargotracking' },
+    { code: 'MSCU', name: 'MSC', containerPrefixes: ['MSCU', 'MEDU', 'MSDU'], blPrefixes: ['MSCU', 'MEDU'], url: 'https://www.msc.com/en/track-a-shipment' },
+    { code: 'MAEU', name: 'Maersk Line', containerPrefixes: ['MAEU', 'MRKU', 'MSKU', 'PONU'], blPrefixes: ['MAEU', 'MRKU', 'MSKU'], url: 'https://www.maersk.com/tracking/' },
+    { code: 'CMDU', name: 'CMA CGM', containerPrefixes: ['CMAU', 'CGMU', 'ECMU'], blPrefixes: ['CMDU', 'CGMU'], url: 'https://www.cma-cgm.com/ebusiness/tracking' },
+    { code: 'HLCU', name: 'Hapag-Lloyd', containerPrefixes: ['HLCU', 'HLXU', 'HLBU'], blPrefixes: ['HLCU', 'HLXU'], url: 'https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html' },
+    { code: 'ONEY', name: 'ONE Line', containerPrefixes: ['ONEU', 'ONEY'], blPrefixes: ['ONEY'], url: 'https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking' },
+    { code: 'HDMU', name: 'HMM', containerPrefixes: ['HDMU', 'HMMU'], blPrefixes: ['HDMU'], url: 'https://www.hmm21.com/e-service/general/trackNTrace/trackNTrace.do' },
+    { code: 'ZIMU', name: 'ZIM', containerPrefixes: ['ZIMU', 'ZCSU'], blPrefixes: ['ZIMU'], url: 'https://www.zim.com/tools/track-a-shipment' },
+    { code: 'WHLU', name: 'Wan Hai', containerPrefixes: ['WHLU', 'WHSU'], blPrefixes: ['WHLU'], url: 'https://www.wanhai.com/views/cargoTrack/CargoTrack.xhtml' },
+    { code: 'OOLU', name: 'OOCL', containerPrefixes: ['OOLU', 'OOCU'], blPrefixes: ['OOLU'], url: 'https://www.oocl.com/eng/ourservices/eservices/cargotracking/' },
+    { code: 'APLU', name: 'APL', containerPrefixes: ['APLU'], blPrefixes: ['APLU'], url: 'https://www.apl.com/ebusiness/tracking' },
+    { code: 'SMLM', name: 'SM Line', containerPrefixes: ['SMLU', 'SMLM'], blPrefixes: ['SMLM'], url: 'https://esvc.smlines.com/smline/CUP_HOM_3301.do' },
+    { code: 'SAFM', name: 'Safmarine', containerPrefixes: ['SAFM', 'SFCU'], blPrefixes: ['SAFM'], url: 'https://www.maersk.com/tracking/' },
+    { code: 'SUDU', name: 'Hamburg Süd', containerPrefixes: ['SUDU'], blPrefixes: ['SUDU'], url: 'https://www.hamburgsud-line.com/liner/en/liner_services/ecommerce/track_trace/index.html' },
+    { code: 'ANNU', name: 'ANL', containerPrefixes: ['ANLU', 'ANNU'], blPrefixes: ['ANNU'], url: 'https://www.anl.com.au/ebusiness/tracking' },
+    { code: 'CNLC', name: 'CNC Line', containerPrefixes: ['CNCU', 'CNLC'], blPrefixes: ['CNLC'], url: 'https://www.cnc-line.com/ebusiness/tracking' },
+    { code: 'MATU', name: 'Matson', containerPrefixes: ['MATU'], blPrefixes: ['MATU'], url: 'https://www.matson.com/matnav/cargo_tracking/track_your_shipment.html' },
+    { code: 'CMLU', name: 'Crowley', containerPrefixes: ['CMLU'], blPrefixes: ['CMLU'], url: 'https://www.crowley.com/logistics/tracking/' }
   ];
 
   const tableColumns = [
@@ -578,7 +582,8 @@
     { label: 'وزن', key: 'وزن' },
     { label: 'قيمة', key: 'قيمة' },
     { label: 'رقم فاتورة', key: 'رقم الفاتورة' },
-    { label: 'رقم بوليصة', key: 'رقم البوليصه' },
+    { label: 'رقم الحاوية', key: 'رقم الحاوية', mono: true },
+    { label: 'رقم بوليصة', key: 'رقم البوليصه', mono: true },
     { label: 'موعد وصول', key: 'موعد وصول', type: 'eta' },
     { label: '46', key: '46' },
     { label: 'المستند', key: 'المستند' },
@@ -595,7 +600,7 @@
 
   const formFields = [
     'مصنع', 'طرود', 'وزن', 'قيمة', 'رقم الفاتورة', 'ميناء', 'ACID NO.', 'ACID DATE',
-    'الصنف', 'العميل', 'رقم البوليصه', 'موعد وصول', '46', 'الحاله', 'تاريخ الصرف',
+    'الصنف', 'العميل', 'رقم الحاوية', 'رقم البوليصه', 'موعد وصول', '46', 'الحاله', 'تاريخ الصرف',
     'المستخلص', 'المستند', 'تاريخ الإستلام', 'تاريخ الإرسال', 'ضريبى مورد', 'اذن التسليم', 'مشاكل  للشهاده'
   ];
 
@@ -614,15 +619,77 @@
     carriers.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c.code;
-      opt.textContent = `${c.name} (${c.prefixes.join('/')})`;
+      opt.textContent = `${c.name} (${c.containerPrefixes.join('/')})`;
       sel.appendChild(opt);
     });
   }
 
+  // ==================== التحقق من رقم الحاوية (ISO 6346) ====================
+  function charToIsoValue(ch) {
+    const code = ch.charCodeAt(0);
+    if (code >= 48 && code <= 57) return code - 48;
+    const map = {
+      A: 10, B: 12, C: 13, D: 14, E: 15, F: 16, G: 17, H: 18, I: 19, J: 20, K: 21,
+      L: 23, M: 24, N: 25, O: 26, P: 27, Q: 28, R: 29, S: 30, T: 31, U: 32, V: 34,
+      W: 35, X: 36, Y: 37, Z: 38
+    };
+    return map[ch] ?? 0;
+  }
+
+  function validateIsoContainer(raw) {
+    const clean = String(raw || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const match = clean.match(/^([A-Z]{3}[UJZ])(\d{6})(\d)$/);
+    if (!match) return { isContainer: false, normalized: clean, checkValid: null };
+    const body = match[1] + match[2];
+    const checkDigit = Number(match[3]);
+    let sum = 0;
+    for (let i = 0; i < body.length; i++) {
+      sum += charToIsoValue(body[i]) * Math.pow(2, i);
+    }
+    const expected = (sum % 11) % 10;
+    return {
+      isContainer: true,
+      normalized: clean,
+      ownerPrefix: match[1],
+      checkValid: expected === checkDigit,
+      expectedCheck: expected
+    };
+  }
+
+  function parseTrackingIdentifier(query) {
+    const clean = String(query || '').replace(/\s+/g, '').toUpperCase();
+    if (!clean) return { type: 'EMPTY', clean: '' };
+    const iso = validateIsoContainer(clean);
+    if (iso.isContainer) {
+      return { type: 'CONTAINER', clean: iso.normalized, iso };
+    }
+    if (/^\d{9,14}$/.test(clean)) {
+      return { type: 'ACID_OR_NUM', clean };
+    }
+    return { type: 'BL', clean };
+  }
+
   function detectCarrier(query) {
-    const clean = String(query || '').trim().toUpperCase();
+    const parsed = parseTrackingIdentifier(query);
+    const clean = parsed.clean;
     if (!clean) return null;
-    return carriers.find(c => c.prefixes.some(p => clean.startsWith(p.toUpperCase()))) || null;
+
+    if (parsed.type === 'CONTAINER') {
+      const byContainer = carriers.find(c =>
+        c.containerPrefixes.some(p => clean.startsWith(p.toUpperCase()))
+      );
+      if (byContainer) return { carrier: byContainer, matchedBy: 'CONTAINER_ISO' };
+    }
+
+    const byBl = carriers.find(c =>
+      (c.blPrefixes || []).some(p => clean.startsWith(p.toUpperCase()))
+    );
+    if (byBl) return { carrier: byBl, matchedBy: 'BL_PREFIX' };
+
+    const byAny = carriers.find(c =>
+      c.containerPrefixes.some(p => clean.startsWith(p.toUpperCase()))
+    );
+    return byAny ? { carrier: byAny, matchedBy: 'PREFIX' } : null;
   }
 
   function formatArrivalBadge(etaStr) {
@@ -1017,8 +1084,8 @@
     if (tab === 'track') {
       populateCarrierSelect();
       const q = (document.getElementById('trackQuery').value || '').trim();
-      const c = detectCarrier(q);
-      renderDefaultCarrierGrid(q, c ? c.code : '');
+      const det = detectCarrier(q);
+      renderDefaultCarrierGrid(q, det ? det.carrier.code : '');
     }
     if (tab === 'tariff') filterTariff();
     if (tab === 'exporters') renderExportersTable();
@@ -1102,10 +1169,15 @@
     } finally { btnEl.disabled = false; }
   }
 
-  // ==================== التتبع المباشر ====================
+  // ==================== التتبع المباشر (حاوية + بوليصة) ====================
   function renderQuickPills() {
-    document.getElementById('quickTrackPills').innerHTML = allShipments.filter(s => s['رقم البوليصه']).slice(0, 6).map(b =>
-      `<span class="pill" onclick="document.getElementById('trackQuery').value='${escapeHtml(b['رقم البوليصه']).replace(/'/g,"\\'")}'; runDirectTracking({ autoOpen: false });">${escapeHtml(b['رقم البوليصه'])}</span>`
+    const pills = [];
+    allShipments.forEach(s => {
+      const val = String(s['رقم الحاوية'] || s['رقم البوليصه'] || '').trim();
+      if (val && pills.length < 6 && !pills.includes(val)) pills.push(val);
+    });
+    document.getElementById('quickTrackPills').innerHTML = pills.map(v =>
+      `<span class="pill" onclick="document.getElementById('trackQuery').value='${escapeHtml(v).replace(/'/g,"\\'")}'; runDirectTracking({ autoOpen: false });">${escapeHtml(v)}</span>`
     ).join('');
   }
 
@@ -1122,8 +1194,8 @@
     const q = (document.getElementById('trackQuery').value || '').trim();
     const sel = document.getElementById('trackCarrierSelect');
     if (sel && sel.value === 'AUTO') {
-      const detected = detectCarrier(q);
-      renderDefaultCarrierGrid(q, detected ? detected.code : '');
+      const det = detectCarrier(q);
+      renderDefaultCarrierGrid(q, det ? det.carrier.code : '');
     }
   }
 
@@ -1136,7 +1208,8 @@
       !q ||
       c.name.toLowerCase().includes(q) ||
       c.code.toLowerCase().includes(q) ||
-      c.prefixes.some(p => p.toLowerCase().includes(q))
+      c.containerPrefixes.some(p => p.toLowerCase().includes(q)) ||
+      (c.blPrefixes || []).some(p => p.toLowerCase().includes(q))
     );
 
     document.getElementById('directLinksArea').innerHTML = `
@@ -1148,7 +1221,7 @@
                href="${c.url}" target="_blank" rel="noopener noreferrer"
                onclick="copyTrackingValue(document.getElementById('trackQuery').value.trim())">
               <div class="carrier-name">${escapeHtml(c.name)} ${isMatch ? '✅' : ''}</div>
-              <div class="carrier-prefix">${escapeHtml(c.prefixes.join(' • '))}</div>
+              <div class="carrier-prefix">CNT: ${escapeHtml(c.containerPrefixes.join(' • '))}</div>
               <div class="carrier-cta">نسخ الرقم وفتح التتبع ↗</div>
             </a>
           `;
@@ -1158,7 +1231,9 @@
   }
 
   async function runDirectTracking(opts = { autoOpen: true }) {
-    const q = (document.getElementById('trackQuery').value || '').trim();
+    const rawInput = (document.getElementById('trackQuery').value || '').trim();
+    const parsed = parseTrackingIdentifier(rawInput);
+    const q = parsed.clean;
     const selVal = document.getElementById('trackCarrierSelect').value;
     const banner = document.getElementById('trackDetectBanner');
     const resultArea = document.getElementById('localMatchResultArea');
@@ -1166,7 +1241,7 @@
     if (!q) {
       banner.style.display = 'flex';
       banner.className = 'track-alert track-alert--warn';
-      banner.textContent = 'اكتب رقم البوليصة أو الحاوية أو ACID أولاً.';
+      banner.textContent = 'اكتب رقم الحاوية (ISO 6346) أو رقم البوليصة أو ACID أولاً.';
       resultArea.innerHTML = '';
       renderDefaultCarrierGrid('', '');
       return;
@@ -1176,7 +1251,7 @@
 
     const qLow = q.toLowerCase();
     const matches = allShipments.filter(s =>
-      [s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة'], s['مصنع'], s['العميل']]
+      [s['رقم الحاوية'], s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة'], s['مصنع'], s['العميل']]
         .some(v => String(v || '').toLowerCase().includes(qLow))
     );
 
@@ -1189,6 +1264,7 @@
           </div>
           <div class="track-meta-grid">
             <div class="track-meta-box"><div class="track-meta-label">العميل</div><div class="track-meta-value">${escapeHtml(s['العميل'] || '-')}</div></div>
+            <div class="track-meta-box"><div class="track-meta-label">رقم الحاوية</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['رقم الحاوية'] || '-')}</div></div>
             <div class="track-meta-box"><div class="track-meta-label">رقم البوليصة</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['رقم البوليصه'] || '-')}</div></div>
             <div class="track-meta-box"><div class="track-meta-label">ACID NO.</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['ACID NO.'] || '-')}</div></div>
             <div class="track-meta-box"><div class="track-meta-label">الميناء</div><div class="track-meta-value">${escapeHtml(s['ميناء'] || 'Sokhna')}</div></div>
@@ -1199,21 +1275,32 @@
     } else {
       resultArea.innerHTML = `
         <div class="track-alert track-alert--warn">
-          <span>لم يتم العثور على بوليصة مطابقة داخل جدول الشحنات؛ سيتم الاعتماد على الكشف التلقائي للتوكيل.</span>
+          <span>لم يتم العثور على شحنة مطابقة داخل جدول الشحنات؛ سيتم الاعتماد على الكشف التلقائي للتوكيل.</span>
         </div>
       `;
     }
 
     const manualCarrier = selVal && selVal !== 'AUTO' ? carriers.find(c => c.code === selVal) : null;
-    const carrier = manualCarrier || detectCarrier(q);
+    const detected = detectCarrier(q);
+    const carrier = manualCarrier || (detected ? detected.carrier : null);
     renderDefaultCarrierGrid(q, carrier ? carrier.code : '');
+
+    let typeChip = '<span class="id-chip">بوليصة / مرجع</span>';
+    if (parsed.type === 'CONTAINER') {
+      typeChip = parsed.iso.checkValid
+        ? '<span class="id-chip id-chip--valid">حاوية ISO 6346 صحيحة ✓</span>'
+        : `<span class="id-chip id-chip--warn">حاوية ISO (تحقق متوقع: ${parsed.iso.expectedCheck})</span>`;
+    }
 
     banner.style.display = 'flex';
     const copyNote = copied ? 'تم نسخ الرقم للحافظة ✅' : 'انسخ الرقم يدوياً من الخانة';
     if (carrier) {
       banner.className = 'track-alert track-alert--ok';
+      const sourceLabel = manualCarrier
+        ? 'التوكيل المختار'
+        : (detected?.matchedBy === 'CONTAINER_ISO' ? 'تم تحديد التوكيل بدقة من رقم الحاوية' : 'تم تحديد التوكيل تلقائياً');
       banner.innerHTML = `
-        <span>${manualCarrier ? 'التوكيل المختار' : 'تم تحديد التوكيل تلقائياً'}: <strong>${escapeHtml(carrier.name)}</strong> (${copyNote}).</span>
+        <span>${sourceLabel}: <strong>${escapeHtml(carrier.name)}</strong> ${typeChip} (${copyNote}).</span>
         <span style="display:flex;gap:12px;align-items:center;">
           <button type="button" onclick="copyTrackingValue('${escapeHtml(q).replace(/'/g,"\\'")}')">إعادة نسخ</button>
           <a href="${carrier.url}" target="_blank" rel="noopener noreferrer">فتح صفحة ${escapeHtml(carrier.name)} ↗</a>
@@ -1227,7 +1314,7 @@
       }
     } else {
       banner.className = 'track-alert track-alert--warn';
-      banner.innerHTML = `<span>تعذر تحديد نوع التوكيل تلقائياً من الرقم المدخل (<strong>${escapeHtml(q)}</strong>). اختر التوكيل المناسب من القائمة بالأسفل (${copyNote}).</span>`;
+      banner.innerHTML = `<span>تعذر تحديد التوكيل تلقائياً من الرقم المدخل (<strong>${escapeHtml(q)}</strong>) ${typeChip}. اختر التوكيل المناسب من القائمة بالأسفل (${copyNote}).</span>`;
     }
   }
 
