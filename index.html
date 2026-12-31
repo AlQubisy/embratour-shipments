@@ -3,1323 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EL EMBRATOUR — بوابة متابعة الشحنات والتخليص الجمركي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>الإمبراطور — بوابة التتبع والتعريفة وACID</title>
   <style>
     :root {
-      --navy-dark: #071b34; --navy: #0b2c59; --navy-mid: #12407a;
-      --teal: #0d9488; --teal-light: #14b8a6; --cyan: #0891b2;
-      --gold: #d97706; --bg: #eef3f8; --card: #ffffff;
-      --text: #0f172a; --muted: #64748b; --border: #d5dfea;
-      --shadow-sm: 0 2px 8px rgba(11, 44, 89, 0.06);
-      --shadow-md: 0 8px 24px rgba(11, 44, 89, 0.10);
-      --shadow-lg: 0 20px 50px rgba(7, 27, 52, 0.35);
-      --radius: 14px;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --nafeza: #0f766e;
+      --accent: #b45309;
+      --soft: #f8fafc;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
-    body { background: radial-gradient(circle at 10% 0%, rgba(8, 145, 178, 0.08), transparent 36%), var(--bg); margin: 0; padding: 14px; color: var(--text); min-height: 100vh; }
-    .app-container { max-width: 1520px; margin: 0 auto; }
-
-    /* شاشة الدخول */
-    .login-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.82) 55%, rgba(8, 145, 178, 0.72)), url("images/hero-banner.jpg") center/cover no-repeat; display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
-    .login-box { background: rgba(255, 255, 255, 0.96); width: 100%; max-width: 420px; border-radius: 20px; padding: 34px 28px 28px; text-align: center; box-shadow: var(--shadow-lg); border-top: 5px solid var(--gold); }
-    .login-logo-wrap { width: 96px; height: 96px; margin: 0 auto 12px; background: #f8fafc; border-radius: 22px; display: flex; align-items: center; justify-content: center; padding: 8px; }
-    .login-logo { width: 100%; height: 100%; object-fit: contain; }
-    .login-badge { display: inline-block; background: #e0f2fe; color: var(--navy); font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
-    .login-box h2 { margin: 0 0 4px; color: var(--navy); font-size: 22px; font-weight: 800; }
-    .login-box p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
-    .login-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; text-align: center; margin-bottom: 12px; outline: none; background: #f8fafc; }
-    .login-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--cyan)); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .login-error { color: #dc2626; font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 20px; }
-
-    /* الهيدر */
-    .header { background: linear-gradient(to left, rgba(7, 27, 52, 0.90) 25%, rgba(11, 44, 89, 0.68) 65%, rgba(14, 90, 120, 0.45) 100%), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 20px 24px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; box-shadow: var(--shadow-md); border-bottom: 3px solid var(--gold); }
-    .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-logo-frame { width: 66px; height: 66px; background: rgba(255,255,255,0.96); border-radius: 14px; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .header-logo { width: 100%; height: 100%; object-fit: contain; }
-    .header-titles h1 { margin: 0; font-size: 20px; font-weight: 800; }
-    .header-subtitle { font-size: 12.5px; color: #e0f2fe; display: block; margin-top: 2px; }
-    .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .sync-status, .user-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #f1f5f9; background: rgba(7, 27, 52, 0.55); border: 1px solid rgba(255,255,255,0.22); padding: 2px 10px; border-radius: 999px; }
-    .user-pill { background: rgba(13, 148, 136, 0.55); font-weight: 700; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    /* الأزرار */
-    .btn { padding: 9px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: linear-gradient(135deg, var(--teal), var(--cyan)); color: #fff; }
-    .btn-refresh { background: rgba(7, 27, 52, 0.45); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-    .btn-lock { background: rgba(220, 38, 38, 0.90); color: #fff; }
-    .btn-edit { background: var(--navy-mid); color: #fff; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
-    .btn-delete { background: #ef4444; color: #fff; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
-    .btn-toggle { background: #f59e0b; color: #fff; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
-    .btn-clear { background: #e2e8f0; color: #334155; padding: 9px 14px; font-size: 13px; }
-    .btn-nafeza { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; }
-
-    /* التابات */
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; background: var(--card); padding: 7px; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-    .tab-btn { flex: 1; min-width: 130px; padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: #475569; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--navy), var(--cyan)); color: #fff; }
-
-    /* الإحصائيات والبحث */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-box { background: var(--card); padding: 15px 18px; border-radius: var(--radius); border: 1px solid var(--border); border-right: 4px solid var(--navy); box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; }
-    .stat-info span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-info strong { font-size: 22px; color: var(--navy); font-weight: 800; }
-    .stat-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; background: var(--card); padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .controls > input { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; flex: 2; min-width: 220px; outline: none; background: #f8fafc; }
-    .filter-group { display: flex; gap: 8px; flex: 2.2; min-width: 280px; align-items: center; background: #f8fafc; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap; }
-    .filter-group select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; flex: 1; background: #fff; font-weight: 600; }
-
-    .multi-select { position: relative; flex: 1.4; min-width: 175px; }
-    .multi-select-btn { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; text-align: right; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .multi-select-dropdown { display: none; position: absolute; top: calc(100% + 5px); right: 0; left: 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 12px 28px rgba(11, 44, 89, 0.16); z-index: 60; max-height: 270px; flex-direction: column; overflow: hidden; }
-    .multi-select-dropdown.open { display: flex; }
-    .ms-actions { display: flex; justify-content: space-between; padding: 7px 10px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
-    .ms-actions button { background: none; border: none; color: var(--navy-mid); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .ms-options { overflow-y: auto; padding: 4px 0; max-height: 215px; }
-    .ms-option { display: flex; align-items: center; gap: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
-
-    /* الجداول */
-    .table-wrap { background: var(--card); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    header p { margin: 2px 0 0; font-size: 13px; color: #cbd5e1; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .tab-btn.active { background: #fff; color: #0f172a; }
+    main { max-width: 1220px; margin: 22px auto; padding: 0 16px 40px; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); }
+    .panel.active { display: block; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+    .grow { flex: 1 1 260px; }
+    button { border: none; border-radius: 8px; padding: 10px 15px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-nafeza { background: var(--nafeza); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--ink); }
+    .btn-print { background: var(--accent); color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .grid-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+    .line-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--soft); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .line-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 13px; }
+    .status { font-size: 13px; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid #e8eef5; text-align: right; white-space: nowrap; }
-    th { background: var(--navy); color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 2; font-size: 12.5px; }
-    tbody tr:nth-child(even) { background: #f9fbfd; }
-    tbody tr:hover { background: #edf5fc; }
-    .action-btns { display: flex; gap: 5px; }
-    .badge { padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 11.5px; display: inline-block; }
-    .badge-approved { background: #dcfce7; color: #166534; }
-    .badge-acid { background: #fef3c7; color: #92400e; }
-    .badge-other { background: #e2e8f0; color: #334155; }
-    .badge-inactive { background: #fee2e2; color: #991b1b; }
-    .badge-role-admin { background: #ede9fe; color: #5b21b6; }
-    .badge-role-emp { background: #e0f2fe; color: #075985; }
-    .badge-role-cust { background: #fef3c7; color: #92400e; }
-
-    /* مؤشر المركب */
-    .eta-cell { min-width: 195px; }
-    .eta-box { padding: 6px 9px; border-radius: 8px; border: 1px solid transparent; }
-    .eta-box.sailing { background: #eff6ff; border-color: #bfdbfe; }
-    .eta-box.soon { background: #fffbeb; border-color: #fde68a; }
-    .eta-box.arrived { background: #f0fdf4; border-color: #bbf7d0; }
-    .eta-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 6px; gap: 6px; }
-    .eta-date { font-weight: 700; font-family: monospace; font-size: 12px; }
-    .eta-tag { font-weight: 700; padding: 2px 7px; border-radius: 10px; font-size: 10px; }
-    .eta-tag.sailing { background: #dbeafe; color: #1d4ed8; }
-    .eta-tag.soon { background: #fef3c7; color: #b45309; }
-    .eta-tag.arrived { background: #dcfce7; color: #15803d; }
-    .sea-track { position: relative; height: 8px; background: #cbd5e1; border-radius: 10px; margin-top: 8px; }
-    .sea-fill { height: 100%; border-radius: 10px; }
-    .sea-fill.sailing { background: linear-gradient(90deg, #38bdf8, #0284c7); }
-    .sea-fill.soon { background: linear-gradient(90deg, #fbbf24, #d97706); }
-    .sea-fill.arrived { background: linear-gradient(90deg, #34d399, #059669); }
-    .ship-icon { position: absolute; top: -11px; transform: translateX(50%); font-size: 15px; }
-
-    /* كروت التتبع الاحترافية */
-    .track-card { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 18px; border-top: 4px solid var(--cyan); }
-    .track-hero { background: linear-gradient(135deg, rgba(7, 27, 52, 0.88), rgba(11, 44, 89, 0.80)), url("images/hero-banner.jpg") center/cover no-repeat; color: #fff; padding: 34px 20px; border-radius: 18px; text-align: center; margin-bottom: 18px; border-bottom: 3px solid var(--gold); }
-    .track-search-box { display: flex; max-width: 980px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
-    .track-search-box input { flex: 2.3; padding: 13px; border-radius: 10px; border: none; font-size: 15px; min-width: 240px; font-family: monospace; text-align: center; }
-    .track-search-box select { flex: 1.5; padding: 13px 12px; border-radius: 10px; border: none; font-weight: 700; background: #fff; color: var(--text); }
-    .track-search-box button.track-btn-search { flex: 0.8; padding: 13px 20px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--teal), var(--teal-light)); color: #fff; font-weight: 700; cursor: pointer; }
-    .track-search-box button.track-btn-clear { flex: 0.6; padding: 13px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35); background: rgba(7, 27, 52, 0.45); color: #fff; font-weight: 700; cursor: pointer; }
-    .quick-pills { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .pill { background: rgba(7, 27, 52, 0.50); color: #fff; border: 1px solid rgba(255,255,255,0.30); padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; font-family: monospace; }
-
-    .track-alert { padding: 13px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .track-alert--ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .track-alert--warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-    .track-alert a, .track-alert button { color: #0f766e; text-decoration: underline; background: none; border: none; font-weight: 800; cursor: pointer; }
-    .id-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #e0f2fe; color: #075985; margin-inline-start: 6px; }
-    .id-chip--valid { background: #dcfce7; color: #166534; }
-    .id-chip--warn { background: #fef3c7; color: #92400e; }
-
-    .track-result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #eef2f6; margin-bottom: 14px; }
-    .track-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
-    .track-meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 13px; min-width: 0; }
-    .track-meta-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-    .track-meta-value { font-size: 14px; font-weight: 800; color: var(--text); word-break: break-word; overflow-wrap: anywhere; }
-
-    .carriers-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .carriers-toolbar input { min-width: 260px; padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fafc; outline: none; }
-    .carriers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; margin-top: 10px; }
-    .carrier-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px 12px; text-align: right; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 5px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-    .carrier-card:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 8px 18px rgba(13, 148, 136, 0.10); }
-    .carrier-card--matched { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16); }
-    .carrier-name { font-weight: 800; font-size: 14px; color: var(--navy); }
-    .carrier-prefix { font-size: 11px; color: var(--muted); direction: ltr; text-align: left; font-family: monospace; }
-    .carrier-cta { font-size: 12px; color: var(--teal); font-weight: 700; }
-
-    /* الصرف */
-    .fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .fx-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--navy); border-radius: 12px; padding: 14px; text-align: center; }
-    .fx-rate { font-size: 21px; font-weight: 800; color: var(--navy); font-family: monospace; }
-    .calc-bar { background: #f1f6fb; border: 1px solid #cfe0f2; padding: 14px 16px; border-radius: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .calc-bar input, .calc-bar select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
-
-    /* لوحة التحكم */
-    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .perm-section { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-    .perm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .perm-item { display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #dbe4ee; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .perm-item input { width: 15px; height: 15px; accent-color: var(--cyan); cursor: pointer; margin: 0; }
-    .perm-actions-mini { display: flex; gap: 6px; }
-    .perm-actions-mini button { padding: 4px 10px; font-size: 11px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; color: var(--navy); }
-
-    /* Modal */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(7, 27, 52, 0.58); backdrop-filter: blur(3px); justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
-    .modal-content { background: #fff; width: 100%; max-width: 920px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--navy); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
-    .modal-header h3 { margin: 0; color: var(--navy); font-weight: 800; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
-    .form-group input, .form-group select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #f8fafc; outline: none; }
-    .loading { text-align: center; padding: 34px; font-weight: 700; color: var(--muted); }
-    .site-footer { text-align: center; color: var(--muted); font-size: 12px; margin: 22px 0 8px; padding-top: 12px; border-top: 1px solid #dbe4ee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .site-footer a { color: var(--navy-mid); text-decoration: none; font-weight: 700; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { background: var(--soft); color: #334155; font-weight: 700; white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dbeafe; color: #1e40af; }
+    .badge-fabric { background: #fef3c7; color: #92400e; }
+    .acid-sheet { border: 1px solid #94a3b8; border-radius: 10px; padding: 20px; background: #fff; margin-top: 16px; }
+    .acid-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    .toast { position: fixed; bottom: 20px; left: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99; }
+    .toast.show { opacity: 1; }
+    @media print {
+      header, .no-print, .tabs, .toast { display: none !important; }
+      body { background: #fff; }
+      main { margin: 0; padding: 0; max-width: 100%; }
+      .panel { display: none !important; border: none; box-shadow: none; padding: 0; }
+      #panel-acid { display: block !important; }
+      .acid-sheet { border: none; padding: 0; margin: 0; }
+    }
   </style>
 </head>
 <body>
 
-<!-- شاشة الدخول -->
-<div class="login-overlay" id="loginOverlay">
-  <div class="login-box">
-    <div class="login-logo-wrap"><img src="images/logo.png" alt="لوجو الإمبراطور" class="login-logo"></div>
-    <span class="login-badge">بوابة التخليص الجمركي ومتابعة الشحنات</span>
-    <h2>EL EMBRATOUR</h2>
-    <p>أدخل اسم المستخدم وكلمة المرور للوصول إلى البوابة</p>
-    <input type="text" id="loginUsername" class="login-input" placeholder="اسم المستخدم (Username)" onkeypress="if(event.key==='Enter') document.getElementById('loginPassword').focus()">
-    <input type="password" id="loginPassword" class="login-input" placeholder="كلمة المرور (Password)" onkeypress="if(event.key==='Enter') checkLogin()">
-    <button type="button" class="login-btn" id="loginBtn" onclick="checkLogin()">🔓 تسجيل الدخول</button>
-    <div id="loginError" class="login-error"></div>
+<header>
+  <div>
+    <h1>الإمبراطور للاستيراد والتصدير والتخليص الجمركي</h1>
+    <p>تتبع الشحنات والتوكيلات الملاحية • التعريفة ونافذة • منشور القماش 2026 وGPC • ACID</p>
   </div>
-</div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tracking', this)">تتبع الشحنات</button>
+    <button class="tab-btn" onclick="switchTab('tariff', this)">التعريفة والبحث</button>
+    <button class="tab-btn" onclick="switchTab('fabrics', this)">القماش 2026 وGPC</button>
+    <button class="tab-btn" onclick="switchTab('acid', this)">نموذج ACID</button>
+  </div>
+</header>
 
-<!-- محتوى البوابة -->
-<div id="appContent" class="app-container" style="display:none;">
-  <header class="header">
-    <div class="header-brand">
-      <div class="header-logo-frame"><img src="images/logo.png" alt="لوجو الإمبراطور" class="header-logo"></div>
-      <div class="header-titles">
-        <h1>EL EMBRATOUR — متابعة الشحنات</h1>
-        <span class="header-subtitle">بوابة التخليص الجمركي والتتبع المباشر عبر التوكيلات الملاحية</span>
-        <div class="meta-pills">
-          <span id="userBadge" class="user-pill">👤 ...</span>
-          <span id="syncStatus" class="sync-status">● جاهز</span>
-        </div>
-      </div>
+<main>
+  <!-- تتبع الشحنات -->
+  <section id="panel-tracking" class="panel active">
+    <div class="toolbar">
+      <input type="text" id="trackingInput" class="grow" placeholder="أدخل رقم الحاوية (ISO 6346) أو رقم البوليصة للكشف التلقائي..." oninput="detectCarrier()">
+      <select id="carrierSelect" style="width:auto;min-width:210px;"></select>
+      <button class="btn-primary" onclick="trackShipment()">نسخ وفتح التتبع ↗</button>
     </div>
-    <div class="header-actions">
-      <button class="btn btn-refresh" onclick="fetchData()">🔄 تحديث</button>
-      <button class="btn btn-primary" id="addShipmentBtn" onclick="openModal()" style="display:none;">+ شحنة جديدة</button>
-      <button class="btn btn-lock" onclick="logoutApp()">🔒 خروج</button>
+    <div class="status">
+      <span id="detectResult">التوكيل المكتشف: —</span>
+      <span>بدون API خارجي — روابط مباشرة للتوكيلات</span>
     </div>
-  </header>
+    <div id="carriersGrid" class="grid-lines"></div>
+  </section>
 
-  <nav class="tabs" id="mainTabs">
-    <button class="tab-btn active" id="tabBtnTable" onclick="switchTab('table')">📋 جدول الشحنات</button>
-    <button class="tab-btn" id="tabBtnExporters" onclick="switchTab('exporters')">🏢 الموردين</button>
-    <button class="tab-btn" id="tabBtnFactories" onclick="switchTab('factories')">🏭 المصانع</button>
-    <button class="tab-btn" id="tabBtnTrack" onclick="switchTab('track')">🚢 التتبع المباشر</button>
-    <button class="tab-btn" id="tabBtnTariff" onclick="switchTab('tariff')">📑 التعريفة والعملات</button>
-    <button class="tab-btn" id="tabBtnAdmin" onclick="switchTab('admin')" style="display:none;">⚙️ لوحة التحكم</button>
-  </nav>
-
-  <!-- 1. جدول الشحنات -->
-  <section id="viewTable">
-    <div class="stats">
-      <div class="stat-box" style="border-right-color:#0b2c59;"><div class="stat-info"><span>إجمالي الشحنات</span><strong id="totalCount">0</strong></div><div class="stat-icon" style="background:#e0e7ff;">📦</div></div>
-      <div class="stat-box" style="border-right-color:#059669;"><div class="stat-info"><span>شحنات معتمدة</span><strong id="approvedCount">0</strong></div><div class="stat-icon" style="background:#dcfce7;">✅</div></div>
-      <div class="stat-box" style="border-right-color:#d97706;"><div class="stat-info"><span>قيد الإجراء / اسيد</span><strong id="pendingCount">0</strong></div><div class="stat-icon" style="background:#fef3c7;">⏳</div></div>
-      <div class="stat-box" style="border-right-color:#0891b2;"><div class="stat-info"><span>نتائج الفلترة</span><strong id="filteredCount">0</strong></div><div class="stat-icon" style="background:#cffafe;">🔎</div></div>
+  <!-- التعريفة -->
+  <section id="panel-tariff" class="panel">
+    <div class="toolbar">
+      <input type="text" id="tariffQuery" class="grow" placeholder="ابحث برقم البند (HS Code)، وصف الصنف، أو كود GPC...">
+      <select id="sourceFilter" style="width:auto;min-width:170px;">
+        <option value="all">كل المصادر</option>
+        <option value="sheet">قاعدة نافذة / Sheets</option>
+        <option value="fabric">منشور القماش 2026</option>
+      </select>
+      <button class="btn-primary" onclick="runSearch()">بحث فوري</button>
+      <button class="btn-nafeza" onclick="openNafeza(document.getElementById('tariffQuery').value)">فتح نافذة ↗</button>
     </div>
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="🔍 بحث برقم الحاوية، ACID، الفاتورة، البوليصة، الصنف، أو العميل..." oninput="renderTable()">
-      <div class="filter-group">
-        <span style="font-size:13px; font-weight:700;">فلترة حسب:</span>
-        <select id="filterColumnSelect" onchange="populateFilterValues()">
-          <option value="">-- اختر العمود --</option>
-          <option value="الحاله">الحالة</option><option value="العميل">العميل</option>
-          <option value="مصنع">المصنع</option><option value="الصنف">الصنف</option>
-          <option value="ميناء">الميناء</option><option value="المستند">المستند</option>
-        </select>
-        <div class="multi-select" id="multiSelectWrapper">
-          <button type="button" class="multi-select-btn" id="multiSelectBtn" onclick="toggleMultiSelect()" disabled><span id="multiSelectLabel">-- اختر القيم --</span><span style="font-size:10px;">▼</span></button>
-          <div class="multi-select-dropdown" id="multiSelectDropdown">
-            <div class="ms-actions"><button type="button" onclick="selectAllFilterValues(true)">تحديد الكل</button><button type="button" onclick="selectAllFilterValues(false)">إلغاء الكل</button></div>
-            <div class="ms-options" id="multiSelectOptions"></div>
-          </div>
-        </div>
-      </div>
-      <button class="btn btn-clear" onclick="resetFilters()">مسح الفلتر ✖</button>
+    <div class="status">
+      <span id="tariffStatus">جاهز للبحث</span>
+      <span>متصل بـ Google Apps Script</span>
     </div>
     <div class="table-wrap">
-      <div id="loader" class="loading">⏳ جاري الاتصال بـ Google Sheets وتحميل البيانات...</div>
-      <table id="shipmentsTable" style="display:none;"><thead><tr id="tableHeaderRow"></tr></thead><tbody id="tableBody"></tbody></table>
+      <table>
+        <thead>
+          <tr>
+            <th>المصدر</th><th>رقم البند</th><th>وصف الصنف</th><th>الجمرك</th><th>قيمة مضافة</th><th>جدول / تنمية</th><th>GPC</th><th>ملاحظات</th><th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="tariffBody"></tbody>
+      </table>
     </div>
   </section>
 
-  <!-- 2. الموردين (EXPORTER) -->
-  <section id="viewExporters" style="display:none;">
-    <div class="track-card" style="border-top-color:#0d9488;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h3 style="margin:0; color:var(--navy); font-weight:800;">🏢 بيانات الموردين (EXPORTER) — <span id="exportersCount">0</span></h3>
-        <button class="btn btn-primary" onclick="openExporterModal()">+ مورد جديد</button>
-      </div>
-      <input type="text" id="exporterSearch" placeholder="🔍 بحث بالرقم الضريبي، اسم المورد، الدولة، مسئول التواصل، أو التليفون..." oninput="renderExportersTable()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:14px; background:#f8fafc;">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>إجراء</th>
-              <th>الرقم الضريبى</th>
-              <th>المورد</th>
-              <th>الدولة</th>
-              <th>مسئول التواصل</th>
-              <th>رقم التليفون</th>
-              <th>الإيميل</th>
-              <th>العنوان</th>
-            </tr>
-          </thead>
-          <tbody id="exportersTableBody"></tbody>
-        </table>
-      </div>
+  <!-- القماش 2026 وGPC -->
+  <section id="panel-fabrics" class="panel">
+    <div class="toolbar">
+      <input type="text" id="fabricFilter" class="grow" placeholder="تصفية أصناف القماش 2026 أو GPC..." oninput="renderFabrics()">
+      <button class="btn-secondary" onclick="exportFabricsCsv()">تصدير CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>البند</th><th>الصنف</th><th>GPC</th><th>السعر المرجعي</th><th>ملاحظات</th><th>إجراء</th></tr>
+        </thead>
+        <tbody id="fabricsBody"></tbody>
+      </table>
     </div>
   </section>
 
-  <!-- 3. المصانع (FACRTORY) -->
-  <section id="viewFactories" style="display:none;">
-    <div class="track-card" style="border-top-color:#d97706;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h3 style="margin:0; color:var(--navy); font-weight:800;">🏭 بيانات المصانع (FACRTORY) — <span id="factoriesCount">0</span></h3>
-        <button class="btn btn-primary" onclick="openFactoryModal()">+ مصنع جديد</button>
+  <!-- ACID -->
+  <section id="panel-acid" class="panel">
+    <div class="no-print">
+      <div class="grid-2">
+        <div><label>رقم ACID</label><input type="text" id="acidNum"></div>
+        <div><label>الميناء</label><input type="text" id="acidPort" value="ميناء السخنة (Sokhna Port)"></div>
+        <div><label>المستورد</label><input type="text" id="acidImporter" value="الإمبراطور للاستيراد والتصدير والتخليص الجمركي"></div>
+        <div><label>المصدر / المورد</label><input type="text" id="acidExporter"></div>
+        <div><label>رقم البند (HS)</label><input type="text" id="acidHs"></div>
+        <div><label>كود GPC</label><input type="text" id="acidGpc"></div>
       </div>
-      <input type="text" id="factorySearch" placeholder="🔍 بحث باسم المصنع عربي أو إنجليزي، الرقم الضريبي، أو التليفون..." oninput="renderFactoriesTable()" style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:14px; background:#f8fafc;">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>إجراء</th>
-              <th>اسم المصنع عربى</th>
-              <th>اسم المصنع انجليزى</th>
-              <th>رقم ضريبى</th>
-              <th>العنوان</th>
-              <th>تليفون</th>
-              <th>إيميل</th>
-            </tr>
-          </thead>
-          <tbody id="factoriesTableBody"></tbody>
-        </table>
+      <div style="margin-bottom:14px;"><label>وصف البضاعة</label><textarea id="acidDesc" rows="2"></textarea></div>
+      <div class="toolbar">
+        <button class="btn-primary" onclick="updateAcidPreview()">تحديث المعاينة</button>
+        <button class="btn-print" onclick="window.print()">طباعة A4 / PDF</button>
       </div>
+    </div>
+    <div class="acid-sheet">
+      <div class="acid-head">
+        <div><strong>بيان شحنة ACID — الإمبراطور</strong><div style="font-size:12px;color:#475569;">elembratour.logistics@gmail.com</div></div>
+        <div style="text-align:left;font-size:13px;"><div>رقم ACID: <strong id="pAcidNum">—</strong></div><div>التاريخ: <span id="pDate"></span></div></div>
+      </div>
+      <table>
+        <tbody>
+          <tr><th style="width:28%;">الميناء</th><td id="pPort">—</td></tr>
+          <tr><th>المستورد</th><td id="pImporter">—</td></tr>
+          <tr><th>المصدر / المورد</th><td id="pExporter">—</td></tr>
+          <tr><th>رقم البند</th><td id="pHs">—</td></tr>
+          <tr><th>كود GPC</th><td id="pGpc">—</td></tr>
+          <tr><th>الوصف</th><td id="pDesc">—</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
+</main>
 
-  <!-- 4. التتبع المباشر -->
-  <section id="viewTrack" style="display:none;">
-    <div class="track-hero">
-      <h2>🚢 بوابة التتبع المباشر عبر التوكيلات الملاحية</h2>
-      <p>اكتب <strong>رقم الحاوية (ISO 6346)</strong> لتحديد التوكيل بدقة — أو رقم البوليصة — لنسخه وفتح صفحة التتبع المباشرة</p>
-      <div class="track-search-box">
-        <input type="text" id="trackQuery" placeholder="مثال: MSCU1234567 أو COSU8040650700..." oninput="onTrackInput()" onkeypress="if(event.key==='Enter') runDirectTracking({ autoOpen: true })">
-        <select id="trackCarrierSelect">
-          <option value="AUTO">🔍 كشف تلقائي (أولوية للحاوية)</option>
-        </select>
-        <button class="track-btn-search" onclick="runDirectTracking({ autoOpen: true })">استعلام</button>
-        <button class="track-btn-clear" onclick="clearDirectTracking()">مسح ✖</button>
-      </div>
-      <div class="quick-pills" id="quickTrackPills"></div>
-    </div>
-
-    <div id="trackDetectBanner" class="track-alert track-alert--warn" style="display:none;"></div>
-    <div id="localMatchResultArea"></div>
-
-    <div class="track-card">
-      <div class="carriers-toolbar">
-        <div>
-          <h3 style="margin:0; color:var(--navy); font-weight:800;">التوكيلات والخطوط الملاحية المعتمدة (<span id="carriersCount">0</span>)</h3>
-          <small style="color:var(--muted);">اضغط على أي توكيل لنسخ الرقم وفتح صفحة التتبع المباشرة</small>
-        </div>
-        <input id="carrierFilterInput" type="search" placeholder="ابحث باسم التوكيل أو بادئة الحاوية/البوليصة..." oninput="renderDefaultCarrierGrid(document.getElementById('trackQuery').value.trim())">
-      </div>
-      <div id="directLinksArea"></div>
-    </div>
-  </section>
-
-  <!-- 5. التعريفة والعملات -->
-  <section id="viewTariff" style="display:none;">
-    <div class="track-card" style="border-top-color:#d97706;">
-      <h3 style="margin:0 0 12px; color:var(--navy); font-weight:800;">💱 أسعار الصرف الجمركية (منصة نافذة)</h3>
-      <div class="fx-grid">
-        <div class="fx-card"><span>دولار أمريكي (USD)</span><div class="fx-rate">54.161 ج.م</div></div>
-        <div class="fx-card"><span>يورو (EUR)</span><div class="fx-rate">57.773 ج.م</div></div>
-        <div class="fx-card"><span>جنيه إسترليني (GBP)</span><div class="fx-rate">69.174 ج.م</div></div>
-        <div class="fx-card"><span>يوان صيني (CNY)</span><div class="fx-rate">8.08 ج.م</div></div>
-        <div class="fx-card"><span>ريال سعودي (SAR)</span><div class="fx-rate">14.438 ج.م</div></div>
-      </div>
-      <div class="calc-bar">
-        <strong>🧮 حاسبة الفاتورة:</strong>
-        <input type="number" id="calcAmount" placeholder="المبلغ" oninput="calcCurrency()">
-        <select id="calcRate" onchange="calcCurrency()"><option value="54.161">USD — 54.161</option><option value="57.773">EUR — 57.773</option><option value="69.174">GBP — 69.174</option><option value="8.08">CNY — 8.08</option><option value="14.438">SAR — 14.438</option></select>
-        <span id="calcResult" style="font-weight:800; color:#047857;">= 0.00 ج.م</span>
-      </div>
-    </div>
-    <div class="track-card" style="border-top-color:var(--navy);">
-      <h3 style="margin:0 0 12px; color:var(--navy); font-weight:800;">📑 البحث في التعريفة الجمركية</h3>
-      <div style="display:flex; gap:10px; margin-bottom:14px;">
-        <input type="text" id="tariffSearch" placeholder="ابحث برقم البند أو الوصف..." oninput="filterTariff()" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:10px;">
-        <a href="https://www.nafeza.gov.eg/ar/tariff" target="_blank" class="btn btn-nafeza">🌐 فتح نافذة</a>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>البند</th><th>الوصف</th><th>الفئة</th><th>ملاحظات</th></tr></thead><tbody id="tariffTableBody"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- 6. لوحة التحكم -->
-  <section id="viewAdmin" style="display:none;">
-    <div class="track-card" style="border-top-color:#7c3aed;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <h3 id="userFormTitle" style="margin:0; color:var(--navy); font-weight:800;">➕ إضافة مستخدم جديد للنظام</h3>
-        <button type="button" class="btn btn-clear" id="cancelUserEditBtn" onclick="resetUserForm()" style="display:none;">إلغاء التعديل</button>
-      </div>
-      <form id="userForm" onsubmit="submitUserForm(event)">
-        <input type="hidden" id="editTargetUsername" value="">
-        <div class="admin-form-grid">
-          <div class="form-group"><label>اسم المستخدم</label><input type="text" id="u_username" required></div>
-          <div class="form-group"><label>كلمة المرور</label><input type="text" id="u_password" required></div>
-          <div class="form-group"><label>الاسم الكامل</label><input type="text" id="u_name" required></div>
-          <div class="form-group"><label>الصلاحية</label><select id="u_role" onchange="applyRoleDefaults()"><option value="CUSTOMER">عميل (CUSTOMER)</option><option value="EMPLOYEE">موظف (EMPLOYEE)</option><option value="ADMIN">مدير (ADMIN)</option></select></div>
-          <div class="form-group"><label>العميل المخصص (أو ALL)</label><input type="text" id="u_client" value="ALL"></div>
-        </div>
-        <div class="perm-section">
-          <div class="perm-header"><strong>🗂️ التابات المسموح بظهورها:</strong></div>
-          <div class="perm-grid">
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="table" checked> جدول الشحنات</label>
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="exporters"> الموردين</label>
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="factories"> المصانع</label>
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="track"> التتبع المباشر</label>
-            <label class="perm-item"><input type="checkbox" class="tab-perm-cb" value="tariff"> التعريفة والعملات</label>
-          </div>
-        </div>
-        <div class="perm-section">
-          <div class="perm-header">
-            <strong>📋 الأعمدة المسموح بظهورها في جدول الشحنات:</strong>
-            <div class="perm-actions-mini"><button type="button" onclick="setAllColPerms(true)">تحديد الكل</button><button type="button" onclick="setAllColPerms(false)">إلغاء الكل</button></div>
-          </div>
-          <div class="perm-grid" id="adminColPermsGrid"></div>
-        </div>
-        <button type="submit" class="btn btn-primary" id="saveUserBtn" style="width:100%; padding:12px;">💾 حفظ المستخدم والصلاحيات</button>
-      </form>
-      <h3 style="margin:22px 0 10px; color:var(--navy); font-weight:800;">👥 قائمة المستخدمين المسجلين</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>اسم المستخدم</th><th>كلمة المرور</th><th>الاسم</th><th>الصلاحية</th><th>العميل المخصص</th><th>التابات</th><th>الأعمدة</th><th>الحالة</th><th>إجراء</th></tr></thead>
-          <tbody id="usersTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <span>© 2026 <strong>EL EMBRATOUR</strong> — نظام متابعة الشحنات والتخليص الجمركي</span>
-    <span style="display:flex; gap:14px;"><a href="https://www.nafeza.gov.eg/ar" target="_blank">منصة نافذة</a><a href="https://www.nafeza.gov.eg/ar/tariff" target="_blank">التعريفة الجمركية</a></span>
-  </footer>
-</div>
-
-<!-- قوائم الإكمال التلقائي (Autocomplete) للشحنات -->
-<datalist id="factoriesDatalist"></datalist>
-<datalist id="exportersTaxDatalist"></datalist>
-
-<!-- Modal: إضافة / تعديل شحنة -->
-<div class="modal" id="shipmentModal">
-  <div class="modal-content">
-    <div class="modal-header"><h3 id="modalTitle">إضافة شحنة جديدة</h3><button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
-    <form id="shipmentForm">
-      <input type="hidden" id="_rowIndex">
-      <div class="form-grid">
-        <div class="form-group"><label>الحالة</label><input list="statusList" id="f_الحاله"><datalist id="statusList"><option value="اسيد"><option value="جارى"><option value="معتمد"><option value="منتهى"><option value="تم الصرف"></datalist></div>
-        <div class="form-group"><label>مصنع (يظهر تلقائياً)</label><input list="factoriesDatalist" id="f_مصنع" required placeholder="ابحث باسم المصنع..."></div>
-        <div class="form-group"><label>عميل</label><input type="text" id="f_العميل"></div>
-        <div class="form-group"><label>صنف</label><input type="text" id="f_الصنف"></div>
-        <div class="form-group"><label>اسيد نمبر</label><input type="text" id="f_ACID NO."></div>
-        <div class="form-group"><label>تاريخ اسيد</label><input type="date" id="f_ACID DATE"></div>
-        <div class="form-group"><label>طرود</label><input type="text" id="f_طرود"></div>
-        <div class="form-group"><label>وزن</label><input type="text" id="f_وزن"></div>
-        <div class="form-group"><label>قيمة</label><input type="text" id="f_قيمة"></div>
-        <div class="form-group"><label>رقم فاتورة</label><input type="text" id="f_رقم الفاتورة"></div>
-        <div class="form-group"><label>رقم الحاوية (ISO)</label><input type="text" id="f_رقم الحاوية" placeholder="مثال: MSCU1234567" style="font-family:monospace;"></div>
-        <div class="form-group"><label>رقم بوليصة</label><input type="text" id="f_رقم البوليصه" style="font-family:monospace;"></div>
-        <div class="form-group"><label>موعد وصول</label><input type="date" id="f_موعد وصول"></div>
-        <div class="form-group"><label>46</label><input type="text" id="f_46"></div>
-        <div class="form-group"><label>المستند</label><input type="text" id="f_المستند"></div>
-        <div class="form-group"><label>تاريخ الاستلام</label><input type="date" id="f_تاريخ الإستلام"></div>
-        <div class="form-group"><label>تاريخ الارسال</label><input type="date" id="f_تاريخ الإرسال"></div>
-        <div class="form-group"><label>تاريخ الصرف</label><input type="date" id="f_تاريخ الصرف"></div>
-        <div class="form-group"><label>المستخلص</label><input type="text" id="f_المستخلص"></div>
-        <div class="form-group"><label>مشاكل الشهادة</label><input type="text" id="f_مشاكل  للشهاده"></div>
-        <div class="form-group"><label>ضريبي مورد (يظهر تلقائياً)</label><input list="exportersTaxDatalist" id="f_ضريبى مورد" placeholder="ابحث بالرقم الضريبي أو الاسم..."></div>
-        <div class="form-group"><label>ميناء</label><input list="portsList" id="f_ميناء"><datalist id="portsList"><option value="Alexandria"><option value="Sokhna"><option value="Adabiya"><option value="Port Said"></datalist></div>
-        <div class="form-group"><label>إذن التسليم</label><input type="text" id="f_اذن التسليم"></div>
-      </div>
-      <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
-        <button type="button" class="btn btn-clear" onclick="closeModal()">إلغاء</button>
-        <button type="submit" class="btn btn-primary" id="saveBtn">💾 حفظ البيانات في الشيت</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: إضافة / تعديل مورد -->
-<div class="modal" id="exporterModal">
-  <div class="modal-content" style="max-width:650px;">
-    <div class="modal-header"><h3 id="exporterModalTitle">إضافة مورد جديد</h3><button onclick="document.getElementById('exporterModal').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
-    <form id="exporterForm" onsubmit="submitExporterForm(event)">
-      <input type="hidden" id="exp_rowIndex">
-      <div class="form-grid">
-        <div class="form-group"><label>الرقم الضريبى</label><input type="text" id="exp_tax" required></div>
-        <div class="form-group"><label>اسم المورد</label><input type="text" id="exp_name" required></div>
-        <div class="form-group"><label>الدولة</label><input type="text" id="exp_country"></div>
-        <div class="form-group"><label>مسئول التواصل</label><input type="text" id="exp_contact"></div>
-        <div class="form-group"><label>رقم التليفون</label><input type="text" id="exp_phone"></div>
-        <div class="form-group"><label>الإيميل</label><input type="text" id="exp_email"></div>
-        <div class="form-group" style="grid-column:1 / -1;"><label>العنوان</label><input type="text" id="exp_address"></div>
-      </div>
-      <div style="margin-top:18px; display:flex; gap:10px; justify-content:flex-end;">
-        <button type="button" class="btn btn-clear" onclick="document.getElementById('exporterModal').style.display='none'">إلغاء</button>
-        <button type="submit" class="btn btn-primary" id="saveExporterBtn">💾 حفظ المورد</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: إضافة / تعديل مصنع -->
-<div class="modal" id="factoryModal">
-  <div class="modal-content" style="max-width:650px;">
-    <div class="modal-header"><h3 id="factoryModalTitle">إضافة مصنع جديد</h3><button onclick="document.getElementById('factoryModal').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button></div>
-    <form id="factoryForm" onsubmit="submitFactoryForm(event)">
-      <input type="hidden" id="fac_rowIndex">
-      <div class="form-grid">
-        <div class="form-group"><label>اسم المصنع عربى</label><input type="text" id="fac_ar" required></div>
-        <div class="form-group"><label>اسم المصنع انجليزى</label><input type="text" id="fac_en"></div>
-        <div class="form-group"><label>رقم ضريبى</label><input type="text" id="fac_tax"></div>
-        <div class="form-group"><label>تليفون</label><input type="text" id="fac_phone"></div>
-        <div class="form-group"><label>إيميل</label><input type="text" id="fac_email"></div>
-        <div class="form-group" style="grid-column:1 / -1;"><label>العنوان</label><input type="text" id="fac_address"></div>
-      </div>
-      <div style="margin-top:18px; display:flex; gap:10px; justify-content:flex-end;">
-        <button type="button" class="btn btn-clear" onclick="document.getElementById('factoryModal').style.display='none'">إلغاء</button>
-        <button type="submit" class="btn btn-primary" id="saveFactoryBtn">💾 حفظ المصنع</button>
-      </div>
-    </form>
-  </div>
-</div>
+<div id="toast" class="toast"></div>
 
 <script>
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxw3Ivhp2u_MLWGYqxoSzpREroK0IKV76iB0-3IpkJzy7hTyfs2fE9d1CVIQ1Gau3uGg/exec';
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxw3Ivhp2u_MLWGYqxoSzpREroK0IKV76iB0-3IpkJzy7hTyfs2fE9d1CVIQ1Gau3uGg/exec";
 
-  let currentUser = null, currentCreds = null;
-  let allShipments = [], allExporters = [], allFactories = [], allUsers = [];
-  let selectedFilterValues = new Set();
-
-  const tariffData = [
-    { code: '6006', desc: 'أقمشة مصنرة أو كروشيه أخرى', rate: 'حسب الخامة', note: 'راجع منشور القماش 2026' },
-    { code: '6004', desc: 'أقمشة مصنرة بها ليكرا', rate: 'حسب الخامة', note: 'راجع نسبة الليكرا' },
-    { code: '8708', desc: 'أجزاء ولوازم السيارات', rate: 'حسب الصنف', note: 'قطع غيار' }
+  const CARRIERS = [
+    { name: "Maersk", prefixes: ["MRKU", "MAEU", "MSKU", "MWCU"], url: "https://www.maersk.com/tracking/", paramUrl: "https://www.maersk.com/tracking/{ref}" },
+    { name: "MSC", prefixes: ["MSCU", "MEDU"], url: "https://www.msc.com/en/track-a-shipment" },
+    { name: "CMA CGM", prefixes: ["CMAU", "CGMU", "AXIU"], url: "https://www.cma-cgm.com/ebusiness/tracking" },
+    { name: "Hapag-Lloyd", prefixes: ["HLCU", "HLXU"], url: "https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html" },
+    { name: "ONE", prefixes: ["ONEU", "ONEY"], url: "https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking" },
+    { name: "Evergreen", prefixes: ["EGHU", "EISU", "EGLV"], url: "https://ct.shipmentlink.com/tvl2/tvlindex.jsp" },
+    { name: "COSCO", prefixes: ["COSU", "CCLU"], url: "https://elines.coscoshipping.com/ebusiness/cargoTracking" },
+    { name: "Yang Ming", prefixes: ["YMLU"], url: "https://www.yangming.com/e-service/track_trace/track_trace_cargo_tracking.aspx" },
+    { name: "HMM", prefixes: ["HDMU"], url: "https://www.hmm21.com/e-service/general/trackNTrace/trackNTrace.do" },
+    { name: "ZIM", prefixes: ["ZIMU"], url: "https://www.zim.com/tools/track-a-trace" },
+    { name: "Arkas Line", prefixes: ["ARKU"], url: "https://www.arkasline.com.tr/en/tracking" }
   ];
 
-  // التوكيلات المحدثة من ملف الإكسل + الخطوط الرئيسية مع دعم بادئات الحاويات (ISO) والبوليصات
-  const carriers = [
-    { code: 'EGLV', name: 'Evergreen', containerPrefixes: ['EGHU', 'EISU', 'EGLV'], blPrefixes: ['EGLV', 'EGHU', 'EISU'], url: 'https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do' },
-    { code: 'YMLU', name: 'Yang Ming', containerPrefixes: ['YMLU', 'YMMU', 'YMCU'], blPrefixes: ['YMLU'], url: 'https://www.yangming.com/en/ebusiness/cargo_tracking' },
-    { code: 'PCIU', name: 'PIL', containerPrefixes: ['PCIU', 'PILU'], blPrefixes: ['PCIU', 'PILU'], url: 'https://www.visiwise.co/tracking/container/pil/' },
-    { code: 'ARKU', name: 'Arkas Line', containerPrefixes: ['ARKU', 'ARDU'], blPrefixes: ['ARKU'], url: 'https://arkasline.com.tr/en/online-tracking/' },
-    { code: 'KMTU', name: 'KMTC', containerPrefixes: ['KMTU', 'KMCU'], blPrefixes: ['KMTU'], url: 'https://www.ekmtc.com/index.html#/main' },
-    { code: 'SKLU', name: 'Sinokor', containerPrefixes: ['SKLU', 'SKIU'], blPrefixes: ['SKLU'], url: 'https://ebiz.sinokor.co.kr/Tracking' },
-    { code: 'TSLU', name: 'TS Lines', containerPrefixes: ['TSLU', 'TGHU'], blPrefixes: ['TSLU'], url: 'https://www.tslines.com/en/tracking' },
-    { code: 'GSLU', name: 'Gold Star Line', containerPrefixes: ['GSLU', 'GSCU'], blPrefixes: ['GSLU'], url: 'https://www.goldstarline.com/tools/track_shipment' },
-    { code: 'TRKU', name: 'Turkon Line', containerPrefixes: ['TRKU'], blPrefixes: ['TRKU'], url: 'https://myturkonline.turkon.com/tracking' },
-    { code: 'SEAU', name: 'Sealand', containerPrefixes: ['SEAU', 'SEGU'], blPrefixes: ['SEAU'], url: 'https://www.sealandmaersk.com/tracking/' },
-    { code: 'ESPU', name: 'Emirates Shipping Line', containerPrefixes: ['ESPU', 'EMCU'], blPrefixes: ['ESPU'], url: 'https://www.emiratesline.com/track/' },
-    { code: 'XPFU', name: 'X-Press Feeders', containerPrefixes: ['XPFU'], blPrefixes: ['XPFU'], url: 'https://www.x-pressfeeders.com/' },
-    { code: 'GRIU', name: 'Grimaldi Lines', containerPrefixes: ['GRIU', 'GMDU'], blPrefixes: ['GRIU'], url: 'https://www.gnet.grimaldi-eservice.com/gnet/pages_gatlas/wfcontainertracking' },
-    { code: 'CKLU', name: 'CK Line', containerPrefixes: ['CKLU'], blPrefixes: ['CKLU'], url: 'https://timetocargo.com/shipping-lines/ck-line' },
-    { code: 'NSLU', name: 'Namsung Shipping', containerPrefixes: ['NSLU'], blPrefixes: ['NSLU'], url: 'https://www.visiwise.co/tracking/container/namsung/' },
-    { code: 'SITCU', name: 'SITC', containerPrefixes: ['SITCU', 'SITU', 'SGLU'], blPrefixes: ['SITCU', 'SITU'], url: 'https://www.visiwise.co/tracking/bl/sitc/' },
-    { code: 'POCU', name: 'Pan Ocean', containerPrefixes: ['POCU', 'POBU'], blPrefixes: ['POCU'], url: 'https://timetocargo.com/shipping-lines/pan-ocean' },
-    { code: 'COSU', name: 'COSCO Shipping', containerPrefixes: ['CBHU', 'CCLU', 'CSLU', 'COSU'], blPrefixes: ['COSU', 'CBHU'], url: 'https://elines.coscoshipping.com/ebusiness/cargotracking' },
-    { code: 'MSCU', name: 'MSC', containerPrefixes: ['MSCU', 'MEDU', 'MSDU'], blPrefixes: ['MSCU', 'MEDU'], url: 'https://www.msc.com/en/track-a-shipment' },
-    { code: 'MAEU', name: 'Maersk Line', containerPrefixes: ['MAEU', 'MRKU', 'MSKU', 'PONU'], blPrefixes: ['MAEU', 'MRKU', 'MSKU'], url: 'https://www.maersk.com/tracking/' },
-    { code: 'CMDU', name: 'CMA CGM', containerPrefixes: ['CMAU', 'CGMU', 'ECMU'], blPrefixes: ['CMDU', 'CGMU'], url: 'https://www.cma-cgm.com/ebusiness/tracking' },
-    { code: 'HLCU', name: 'Hapag-Lloyd', containerPrefixes: ['HLCU', 'HLXU', 'HLBU'], blPrefixes: ['HLCU', 'HLXU'], url: 'https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html' },
-    { code: 'ONEY', name: 'ONE Line', containerPrefixes: ['ONEU', 'ONEY'], blPrefixes: ['ONEY'], url: 'https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking' },
-    { code: 'HDMU', name: 'HMM', containerPrefixes: ['HDMU', 'HMMU'], blPrefixes: ['HDMU'], url: 'https://www.hmm21.com/e-service/general/trackNTrace/trackNTrace.do' },
-    { code: 'ZIMU', name: 'ZIM', containerPrefixes: ['ZIMU', 'ZCSU'], blPrefixes: ['ZIMU'], url: 'https://www.zim.com/tools/track-a-shipment' },
-    { code: 'WHLU', name: 'Wan Hai', containerPrefixes: ['WHLU', 'WHSU'], blPrefixes: ['WHLU'], url: 'https://www.wanhai.com/views/cargoTrack/CargoTrack.xhtml' },
-    { code: 'OOLU', name: 'OOCL', containerPrefixes: ['OOLU', 'OOCU'], blPrefixes: ['OOLU'], url: 'https://www.oocl.com/eng/ourservices/eservices/cargotracking/' },
-    { code: 'APLU', name: 'APL', containerPrefixes: ['APLU'], blPrefixes: ['APLU'], url: 'https://www.apl.com/ebusiness/tracking' },
-    { code: 'SMLM', name: 'SM Line', containerPrefixes: ['SMLU', 'SMLM'], blPrefixes: ['SMLM'], url: 'https://esvc.smlines.com/smline/CUP_HOM_3301.do' },
-    { code: 'SAFM', name: 'Safmarine', containerPrefixes: ['SAFM', 'SFCU'], blPrefixes: ['SAFM'], url: 'https://www.maersk.com/tracking/' },
-    { code: 'SUDU', name: 'Hamburg Süd', containerPrefixes: ['SUDU'], blPrefixes: ['SUDU'], url: 'https://www.hamburgsud-line.com/liner/en/liner_services/ecommerce/track_trace/index.html' },
-    { code: 'ANNU', name: 'ANL', containerPrefixes: ['ANLU', 'ANNU'], blPrefixes: ['ANNU'], url: 'https://www.anl.com.au/ebusiness/tracking' },
-    { code: 'CNLC', name: 'CNC Line', containerPrefixes: ['CNCU', 'CNLC'], blPrefixes: ['CNLC'], url: 'https://www.cnc-line.com/ebusiness/tracking' },
-    { code: 'MATU', name: 'Matson', containerPrefixes: ['MATU'], blPrefixes: ['MATU'], url: 'https://www.matson.com/matnav/cargo_tracking/track_your_shipment.html' },
-    { code: 'CMLU', name: 'Crowley', containerPrefixes: ['CMLU'], blPrefixes: ['CMLU'], url: 'https://www.crowley.com/logistics/tracking/' }
+  const FABRIC_GPC_DB = [
+    { hsCode: "5407.61", description: "أقمشة منسوجة من خيوط شعيرات تركيبية (بوليستر) غير مخلوطة", gpcCode: "10000210", refPrice: "راجع منشور القماش 2026", notes: "تحقق من نسبة التركيب وشهادة المنشأ" },
+    { hsCode: "5515.11", description: "أقمشة منسوجة من ألياف تركيبية غير مستمرة مخلوطة أساسًا بفسكوز", gpcCode: "10000214", refPrice: "راجع منشور القماش 2026", notes: "مطابقة الفاتورة مع CargoX" },
+    { hsCode: "6001.92", description: "أقمشة مصنرة قطيفة أو وبرية من ألياف تركيبية", gpcCode: "10000229", refPrice: "راجع منشور القماش 2026", notes: "مراجعة الوزن بالمتر المربع" }
   ];
 
-  const tableColumns = [
-    { label: 'إجراء', type: 'action' },
-    { label: 'الحالة', key: 'الحاله', type: 'badge' },
-    { label: 'م', key: 'م' },
-    { label: 'مصنع', key: 'مصنع', bold: true },
-    { label: 'عميل', key: 'العميل' },
-    { label: 'صنف', key: 'الصنف' },
-    { label: 'اسيد نمبر', key: 'ACID NO.', mono: true },
-    { label: 'تاريخ اسيد', key: 'ACID DATE', type: 'date' },
-    { label: 'طرود', key: 'طرود' },
-    { label: 'وزن', key: 'وزن' },
-    { label: 'قيمة', key: 'قيمة' },
-    { label: 'رقم فاتورة', key: 'رقم الفاتورة' },
-    { label: 'رقم الحاوية', key: 'رقم الحاوية', mono: true },
-    { label: 'رقم بوليصة', key: 'رقم البوليصه', mono: true },
-    { label: 'موعد وصول', key: 'موعد وصول', type: 'eta' },
-    { label: '46', key: '46' },
-    { label: 'المستند', key: 'المستند' },
-    { label: 'تاريخ الاستلام', key: 'تاريخ الإستلام', type: 'date' },
-    { label: 'تاريخ الارسال', key: 'تاريخ الإرسال', type: 'date' },
-    { label: 'تاريخ الصرف', key: 'تاريخ الصرف', type: 'date' },
-    { label: 'المستخلص', key: 'المستخلص' },
-    { label: 'مشاكل الشهادة', key: 'مشاكل  للشهاده', danger: true },
-    { label: 'ضريبى مورد', key: 'ضريبى مورد' },
-    { label: 'اذن التسليم', key: 'اذن التسليم' },
-    { label: 'مستورد', key: 'مستورد' },
-    { label: 'مورد', key: 'مورد' }
-  ];
-
-  const formFields = [
-    'مصنع', 'طرود', 'وزن', 'قيمة', 'رقم الفاتورة', 'ميناء', 'ACID NO.', 'ACID DATE',
-    'الصنف', 'العميل', 'رقم الحاوية', 'رقم البوليصه', 'موعد وصول', '46', 'الحاله', 'تاريخ الصرف',
-    'المستخلص', 'المستند', 'تاريخ الإستلام', 'تاريخ الإرسال', 'ضريبى مورد', 'اذن التسليم', 'مشاكل  للشهاده'
-  ];
-
-  function escapeHtml(val) {
-    return String(val ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function populateCarrierSelect() {
-    const sel = document.getElementById('trackCarrierSelect');
-    if (!sel || sel.options.length > 1) return;
-    carriers.forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c.code;
-      opt.textContent = `${c.name} (${c.containerPrefixes.join('/')})`;
-      sel.appendChild(opt);
-    });
-  }
-
-  // ==================== التحقق من رقم الحاوية (ISO 6346) ====================
-  function charToIsoValue(ch) {
-    const code = ch.charCodeAt(0);
-    if (code >= 48 && code <= 57) return code - 48;
-    const map = {
-      A: 10, B: 12, C: 13, D: 14, E: 15, F: 16, G: 17, H: 18, I: 19, J: 20, K: 21,
-      L: 23, M: 24, N: 25, O: 26, P: 27, Q: 28, R: 29, S: 30, T: 31, U: 32, V: 34,
-      W: 35, X: 36, Y: 37, Z: 38
-    };
-    return map[ch] ?? 0;
-  }
-
-  function validateIsoContainer(raw) {
-    const clean = String(raw || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    const match = clean.match(/^([A-Z]{3}[UJZ])(\d{6})(\d)$/);
-    if (!match) return { isContainer: false, normalized: clean, checkValid: null };
-    const body = match[1] + match[2];
-    const checkDigit = Number(match[3]);
-    let sum = 0;
-    for (let i = 0; i < body.length; i++) {
-      sum += charToIsoValue(body[i]) * Math.pow(2, i);
-    }
-    const expected = (sum % 11) % 10;
-    return {
-      isContainer: true,
-      normalized: clean,
-      ownerPrefix: match[1],
-      checkValid: expected === checkDigit,
-      expectedCheck: expected
-    };
-  }
-
-  function parseTrackingIdentifier(query) {
-    const clean = String(query || '').replace(/\s+/g, '').toUpperCase();
-    if (!clean) return { type: 'EMPTY', clean: '' };
-    const iso = validateIsoContainer(clean);
-    if (iso.isContainer) {
-      return { type: 'CONTAINER', clean: iso.normalized, iso };
-    }
-    if (/^\d{9,14}$/.test(clean)) {
-      return { type: 'ACID_OR_NUM', clean };
-    }
-    return { type: 'BL', clean };
-  }
-
-  function detectCarrier(query) {
-    const parsed = parseTrackingIdentifier(query);
-    const clean = parsed.clean;
-    if (!clean) return null;
-
-    if (parsed.type === 'CONTAINER') {
-      const byContainer = carriers.find(c =>
-        c.containerPrefixes.some(p => clean.startsWith(p.toUpperCase()))
-      );
-      if (byContainer) return { carrier: byContainer, matchedBy: 'CONTAINER_ISO' };
-    }
-
-    const byBl = carriers.find(c =>
-      (c.blPrefixes || []).some(p => clean.startsWith(p.toUpperCase()))
-    );
-    if (byBl) return { carrier: byBl, matchedBy: 'BL_PREFIX' };
-
-    const byAny = carriers.find(c =>
-      c.containerPrefixes.some(p => clean.startsWith(p.toUpperCase()))
-    );
-    return byAny ? { carrier: byAny, matchedBy: 'PREFIX' } : null;
-  }
-
-  function formatArrivalBadge(etaStr) {
-    const clean = cleanDate(etaStr);
-    if (!clean || clean === '-') return 'غير مسجل';
-    const d = new Date(clean + 'T00:00:00');
-    if (Number.isNaN(d.getTime())) return clean;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const diff = Math.round((d - today) / 86400000);
-    if (diff > 0) return `${clean} (باقي ${diff} يوم)`;
-    if (diff === 0) return `${clean} (وصول اليوم)`;
-    return `${clean} (وصل منذ ${Math.abs(diff)} يوم)`;
-  }
-
-  async function copyTrackingValue(val) {
-    if (!val) return false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(val);
-        return true;
-      }
-    } catch (_) {}
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = val;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function updateDatalists() {
-    document.getElementById('factoriesDatalist').innerHTML = allFactories
-      .map(f => `<option value="${escapeHtml(f.name_ar)}">${escapeHtml(f.name_en ? f.name_en + ' — ' : '')}${escapeHtml(f.tax_id || '')}</option>`)
-      .join('');
-    document.getElementById('exportersTaxDatalist').innerHTML = allExporters
-      .map(e => `<option value="${escapeHtml(e['الرقم الضريبى'])}">${escapeHtml(e['المورد'] || '')}</option>`)
-      .join('');
-  }
-
-  function buildAdminColCheckboxes() {
-    document.getElementById('adminColPermsGrid').innerHTML = tableColumns
-      .filter(c => c.type !== 'action')
-      .map(c => `<label class="perm-item"><input type="checkbox" class="col-perm-cb" value="${c.key}" checked> ${c.label}</label>`).join('');
-  }
-  function setAllColPerms(checked) { document.querySelectorAll('.col-perm-cb').forEach(cb => cb.checked = checked); }
-  function applyRoleDefaults() {
-    const role = document.getElementById('u_role').value;
-    document.querySelectorAll('.tab-perm-cb').forEach(cb => { cb.checked = role === 'CUSTOMER' ? (cb.value === 'table') : true; });
-  }
-  function getAllowedColumnsList(u) {
-    const raw = String(u.allowed_columns || 'ALL').trim();
-    return (!raw || raw.toUpperCase() === 'ALL') ? null : raw.split(',').map(x => x.trim()).filter(Boolean);
-  }
-  function getAllowedTabsList(u) {
-    if (u.role === 'ADMIN') return ['table', 'exporters', 'factories', 'track', 'tariff', 'admin'];
-    const raw = String(u.allowed_tabs || '').trim();
-    if (!raw) return u.role === 'CUSTOMER' ? ['table'] : ['table', 'exporters', 'factories', 'track', 'tariff'];
-    return raw.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
-  }
-  function getVisibleColumns() {
-    const canEdit = currentUser && currentUser.role !== 'CUSTOMER';
-    const allowedCols = currentUser.role === 'ADMIN' ? null : getAllowedColumnsList(currentUser);
-    return tableColumns.filter(col => col.type === 'action' ? canEdit : (!allowedCols || allowedCols.includes(col.key)));
-  }
-  function buildTableHeaders() {
-    document.getElementById('tableHeaderRow').innerHTML = getVisibleColumns().map(col => `<th>${col.label}</th>`).join('');
-  }
-
-  // ==================== تسجيل الدخول ====================
-  async function checkLogin() {
-    const username = document.getElementById('loginUsername').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
-    const errEl = document.getElementById('loginError');
-    const btn = document.getElementById('loginBtn');
-    if (!username || !password) { errEl.innerText = '⚠️ اكتب اسم المستخدم وكلمة المرور'; return; }
-    btn.disabled = true; btn.innerText = '⏳ جاري التحقق...'; errEl.innerText = '';
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'login', username, password }) });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const json = await res.json();
-      if (json.success && json.user) {
-        currentUser = json.user; currentCreds = { username, password };
-        sessionStorage.setItem('embratour_session', JSON.stringify({ user: currentUser, creds: currentCreds }));
-        unlockApp();
-      } else errEl.innerText = '❌ ' + (json.error || 'بيانات الدخول غير صحيحة');
-    } catch (e) { errEl.innerText = '❌ تعذر الاتصال بالسيرفر'; }
-    finally { btn.disabled = false; btn.innerText = '🔓 تسجيل الدخول'; }
-  }
-
-  function unlockApp() {
-    document.getElementById('loginOverlay').style.display = 'none';
-    document.getElementById('appContent').style.display = 'block';
-    const roleLabel = currentUser.role === 'ADMIN' ? 'مدير' : (currentUser.role === 'EMPLOYEE' ? 'موظف' : 'عميل');
-    document.getElementById('userBadge').innerText = `👤 ${currentUser.name} (${roleLabel})`;
-
-    const allowedTabs = getAllowedTabsList(currentUser);
-    document.getElementById('addShipmentBtn').style.display = currentUser.role !== 'CUSTOMER' ? 'inline-flex' : 'none';
-    document.getElementById('tabBtnTable').style.display = allowedTabs.includes('table') ? 'block' : 'none';
-    document.getElementById('tabBtnExporters').style.display = allowedTabs.includes('exporters') ? 'block' : 'none';
-    document.getElementById('tabBtnFactories').style.display = allowedTabs.includes('factories') ? 'block' : 'none';
-    document.getElementById('tabBtnTrack').style.display = allowedTabs.includes('track') ? 'block' : 'none';
-    document.getElementById('tabBtnTariff').style.display = allowedTabs.includes('tariff') ? 'block' : 'none';
-    document.getElementById('tabBtnAdmin').style.display = currentUser.role === 'ADMIN' ? 'block' : 'none';
-    document.getElementById('mainTabs').style.display = (allowedTabs.length <= 1 && currentUser.role !== 'ADMIN') ? 'none' : 'flex';
-
-    populateCarrierSelect();
-    buildAdminColCheckboxes();
-    switchTab(allowedTabs[0] || 'table');
-    buildTableHeaders();
-    fetchData();
-  }
-
-  function logoutApp() {
-    sessionStorage.removeItem('embratour_session');
-    currentUser = null; currentCreds = null;
-    document.getElementById('appContent').style.display = 'none';
-    document.getElementById('loginPassword').value = '';
-    document.getElementById('loginOverlay').style.display = 'flex';
-  }
-
-  async function fetchData() {
-    const syncEl = document.getElementById('syncStatus');
-    syncEl.innerText = '⏳ جاري المزامنة...';
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'getData', username: currentCreds.username, password: currentCreds.password }) });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const json = await res.json();
-      if (!json.success) { alert(json.error || 'انتهت الجلسة'); logoutApp(); return; }
-
-      allShipments = json.shipments || [];
-      allExporters = json.exporters || [];
-      allFactories = json.factories || [];
-      allUsers = json.users || [];
-
-      updateDatalists();
-      if (document.getElementById('filterColumnSelect').value) populateFilterValues(true);
-      updateStats(); renderTable(); renderExportersTable(); renderFactoriesTable(); renderQuickPills();
-      if (currentUser.role === 'ADMIN') renderUsersTable();
-
-      document.getElementById('loader').style.display = 'none';
-      document.getElementById('shipmentsTable').style.display = 'table';
-      syncEl.innerText = '🟢 متصل (' + new Date().toLocaleTimeString('ar-EG') + ')';
-    } catch (err) { syncEl.innerText = '🟠 تعذر التحديث اللحظي'; }
-  }
-
-  // ==================== الموردين (EXPORTER) ====================
-  function renderExportersTable() {
-    const q = (document.getElementById('exporterSearch').value || '').toLowerCase();
-    const canDelete = currentUser && currentUser.role === 'ADMIN';
-    const filtered = allExporters.filter(e => Object.values(e).some(v => String(v).toLowerCase().includes(q)));
-    document.getElementById('exportersCount').innerText = filtered.length;
-    document.getElementById('exportersTableBody').innerHTML = filtered.map(e => `
-      <tr>
-        <td><div class="action-btns">
-          <button class="btn btn-edit" onclick="openExporterModal(${Number(e._rowIndex)})">تعديل</button>
-          ${canDelete ? `<button class="btn btn-delete" onclick="deleteExporter(${Number(e._rowIndex)})">حذف</button>` : ''}
-        </div></td>
-        <td style="font-family:monospace; font-weight:700;">${escapeHtml(e['الرقم الضريبى'] || '')}</td>
-        <td><strong>${escapeHtml(e['المورد'] || '')}</strong></td>
-        <td>${escapeHtml(e['الدولة'] || '')}</td>
-        <td>${escapeHtml(e['مسئول التواصل'] || '')}</td>
-        <td style="font-family:monospace;">${escapeHtml(e['رقم التليفون'] || '')}</td>
-        <td>${escapeHtml(e['الإيميل'] || '')}</td>
-        <td style="white-space:normal; min-width:220px;">${escapeHtml(e['العنوان'] || '')}</td>
-      </tr>
-    `).join('');
-  }
-
-  function openExporterModal(rowIndex = null) {
-    document.getElementById('exporterForm').reset();
-    if (rowIndex) {
-      const e = allExporters.find(x => Number(x._rowIndex) === Number(rowIndex));
-      if (!e) return;
-      document.getElementById('exporterModalTitle').innerText = 'تعديل بيانات المورد';
-      document.getElementById('exp_rowIndex').value = rowIndex;
-      document.getElementById('exp_tax').value = e['الرقم الضريبى'] || '';
-      document.getElementById('exp_name').value = e['المورد'] || '';
-      document.getElementById('exp_country').value = e['الدولة'] || '';
-      document.getElementById('exp_contact').value = e['مسئول التواصل'] || '';
-      document.getElementById('exp_phone').value = e['رقم التليفون'] || '';
-      document.getElementById('exp_email').value = e['الإيميل'] || '';
-      document.getElementById('exp_address').value = e['العنوان'] || '';
-    } else {
-      document.getElementById('exporterModalTitle').innerText = 'إضافة مورد جديد';
-      document.getElementById('exp_rowIndex').value = '';
-    }
-    document.getElementById('exporterModal').style.display = 'flex';
-  }
-
-  async function submitExporterForm(e) {
-    e.preventDefault();
-    const btn = document.getElementById('saveExporterBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-    const rowIndex = document.getElementById('exp_rowIndex').value;
-    const data = {
-      'الرقم الضريبى': document.getElementById('exp_tax').value.trim(),
-      'المورد': document.getElementById('exp_name').value.trim(),
-      'الدولة': document.getElementById('exp_country').value.trim(),
-      'مسئول التواصل': document.getElementById('exp_contact').value.trim(),
-      'رقم التليفون': document.getElementById('exp_phone').value.trim(),
-      'الإيميل': document.getElementById('exp_email').value.trim(),
-      'العنوان': document.getElementById('exp_address').value.trim()
-    };
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({ action: rowIndex ? 'updateExporter' : 'addExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data })
-      });
-      const json = await res.json();
-      if (json.success) { document.getElementById('exporterModal').style.display = 'none'; await fetchData(); }
-      else alert(json.error || 'تعذر الحفظ');
-    } finally { btn.disabled = false; btn.innerText = '💾 حفظ المورد'; }
-  }
-
-  async function deleteExporter(rowIndex) {
-    if (!confirm('⚠️ هل أنت متأكد من حذف هذا المورد؟')) return;
-    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteExporter', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
-    const json = await res.json();
-    if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
-    await fetchData();
-  }
-
-  // ==================== المصانع (FACRTORY) ====================
-  function renderFactoriesTable() {
-    const q = (document.getElementById('factorySearch').value || '').toLowerCase();
-    const canDelete = currentUser && currentUser.role === 'ADMIN';
-    const filtered = allFactories.filter(f => Object.values(f).some(v => String(v).toLowerCase().includes(q)));
-    document.getElementById('factoriesCount').innerText = filtered.length;
-    document.getElementById('factoriesTableBody').innerHTML = filtered.map(f => `
-      <tr>
-        <td><div class="action-btns">
-          <button class="btn btn-edit" onclick="openFactoryModal(${Number(f._rowIndex)})">تعديل</button>
-          ${canDelete ? `<button class="btn btn-delete" onclick="deleteFactory(${Number(f._rowIndex)})">حذف</button>` : ''}
-        </div></td>
-        <td><strong>${escapeHtml(f.name_ar || '')}</strong></td>
-        <td>${escapeHtml(f.name_en || '')}</td>
-        <td style="font-family:monospace; font-weight:700;">${escapeHtml(f.tax_id || '')}</td>
-        <td style="white-space:normal; min-width:200px;">${escapeHtml(f.address || '')}</td>
-        <td style="font-family:monospace;">${escapeHtml(f.phone || '')}</td>
-        <td>${escapeHtml(f.email || '')}</td>
-      </tr>
-    `).join('');
-  }
-
-  function openFactoryModal(rowIndex = null) {
-    document.getElementById('factoryForm').reset();
-    if (rowIndex) {
-      const f = allFactories.find(x => Number(x._rowIndex) === Number(rowIndex));
-      if (!f) return;
-      document.getElementById('factoryModalTitle').innerText = 'تعديل بيانات المصنع';
-      document.getElementById('fac_rowIndex').value = rowIndex;
-      document.getElementById('fac_ar').value = f.name_ar || '';
-      document.getElementById('fac_en').value = f.name_en || '';
-      document.getElementById('fac_tax').value = f.tax_id || '';
-      document.getElementById('fac_address').value = f.address || '';
-      document.getElementById('fac_phone').value = f.phone || '';
-      document.getElementById('fac_email').value = f.email || '';
-    } else {
-      document.getElementById('factoryModalTitle').innerText = 'إضافة مصنع جديد';
-      document.getElementById('fac_rowIndex').value = '';
-    }
-    document.getElementById('factoryModal').style.display = 'flex';
-  }
-
-  async function submitFactoryForm(e) {
-    e.preventDefault();
-    const btn = document.getElementById('saveFactoryBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-    const rowIndex = document.getElementById('fac_rowIndex').value;
-    const data = {
-      name_ar: document.getElementById('fac_ar').value.trim(),
-      name_en: document.getElementById('fac_en').value.trim(),
-      tax_id: document.getElementById('fac_tax').value.trim(),
-      address: document.getElementById('fac_address').value.trim(),
-      phone: document.getElementById('fac_phone').value.trim(),
-      email: document.getElementById('fac_email').value.trim()
-    };
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST', redirect: 'follow',
-        body: JSON.stringify({ action: rowIndex ? 'updateFactory' : 'addFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data })
-      });
-      const json = await res.json();
-      if (json.success) { document.getElementById('factoryModal').style.display = 'none'; await fetchData(); }
-      else alert(json.error || 'تعذر الحفظ');
-    } finally { btn.disabled = false; btn.innerText = '💾 حفظ المصنع'; }
-  }
-
-  async function deleteFactory(rowIndex) {
-    if (!confirm('⚠️ هل أنت متأكد من حذف هذا المصنع؟')) return;
-    const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteFactory', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
-    const json = await res.json();
-    if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
-    await fetchData();
-  }
-
-  // ==================== لوحة التحكم ====================
-  function renderUsersTable() {
-    document.getElementById('usersTableBody').innerHTML = allUsers.map(u => {
-      const roleClass = u.role === 'ADMIN' ? 'badge-role-admin' : (u.role === 'EMPLOYEE' ? 'badge-role-emp' : 'badge-role-cust');
-      const statusClass = u.status === 'ACTIVE' ? 'badge-approved' : 'badge-inactive';
-      const safeUser = escapeHtml(u.username).replace(/'/g, "\\'");
-      const isSelf = u.username.toLowerCase() === currentUser.username.toLowerCase();
-      const colLabel = (!u.allowed_columns || u.allowed_columns.toUpperCase() === 'ALL') ? 'الكل (ALL)' : `${u.allowed_columns.split(',').length} أعمدة`;
-      return `<tr><td style="font-family:monospace;font-weight:700;">${escapeHtml(u.username)}</td><td style="font-family:monospace;">${escapeHtml(u.password)}</td><td><strong>${escapeHtml(u.name)}</strong></td><td><span class="badge ${roleClass}">${escapeHtml(u.role)}</span></td><td>${escapeHtml(u.assigned_client)}</td><td style="font-size:11.5px;">${escapeHtml(u.allowed_tabs||'table')}</td><td style="font-size:11.5px;">${escapeHtml(colLabel)}</td><td><span class="badge ${statusClass}">${u.status==='ACTIVE'?'نشط':'موقوف'}</span></td><td><div class="action-btns"><button class="btn btn-edit" onclick="editUser('${safeUser}')">تعديل الصلاحيات</button>${!isSelf?`<button class="btn btn-toggle" onclick="toggleUserStatus('${safeUser}',this)">${u.status==='ACTIVE'?'إيقاف':'تفعيل'}</button><button class="btn btn-delete" onclick="deleteUser('${safeUser}',this)">حذف</button>`:''}</div></td></tr>`;
-    }).join('');
-  }
-  function editUser(username) {
-    const u = allUsers.find(x => x.username.toLowerCase() === username.toLowerCase());
-    if (!u) return;
-    document.getElementById('editTargetUsername').value = u.username;
-    document.getElementById('userFormTitle').innerText = `✏️ تعديل المستخدم والصلاحيات: ${u.name}`;
-    document.getElementById('cancelUserEditBtn').style.display = 'inline-flex';
-    document.getElementById('u_username').value = u.username; document.getElementById('u_username').disabled = true;
-    document.getElementById('u_password').value = u.password; document.getElementById('u_name').value = u.name;
-    document.getElementById('u_role').value = u.role; document.getElementById('u_client').value = u.assigned_client;
-    const tabs = String(u.allowed_tabs || 'table').split(',').map(x => x.trim().toLowerCase());
-    document.querySelectorAll('.tab-perm-cb').forEach(cb => cb.checked = tabs.includes(cb.value));
-    const colsRaw = String(u.allowed_columns || 'ALL').trim();
-    const isAll = !colsRaw || colsRaw.toUpperCase() === 'ALL';
-    const cols = isAll ? [] : colsRaw.split(',').map(x => x.trim());
-    document.querySelectorAll('.col-perm-cb').forEach(cb => cb.checked = isAll || cols.includes(cb.value));
-    document.getElementById('userForm').scrollIntoView({ behavior: 'smooth' });
-  }
-  function resetUserForm() {
-    document.getElementById('userForm').reset(); document.getElementById('editTargetUsername').value = '';
-    document.getElementById('u_username').disabled = false; document.getElementById('u_client').value = 'ALL';
-    document.getElementById('userFormTitle').innerText = '➕ إضافة مستخدم جديد للنظام';
-    document.getElementById('cancelUserEditBtn').style.display = 'none';
-    setAllColPerms(true); applyRoleDefaults();
-  }
-  async function submitUserForm(e) {
-    e.preventDefault();
-    const btn = document.getElementById('saveUserBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-    const editTarget = document.getElementById('editTargetUsername').value.trim();
-    const selectedTabs = [...document.querySelectorAll('.tab-perm-cb:checked')].map(cb => cb.value);
-    if (!selectedTabs.length) selectedTabs.push('table');
-    const allColBoxes = [...document.querySelectorAll('.col-perm-cb')];
-    const checkedColBoxes = allColBoxes.filter(cb => cb.checked).map(cb => cb.value);
-    const userData = {
-      username: document.getElementById('u_username').value.trim(),
-      password: document.getElementById('u_password').value.trim(),
-      name: document.getElementById('u_name').value.trim(),
-      role: document.getElementById('u_role').value,
-      assigned_client: document.getElementById('u_client').value.trim() || 'ALL',
-      allowed_tabs: selectedTabs.join(','),
-      allowed_columns: checkedColBoxes.length === allColBoxes.length ? 'ALL' : checkedColBoxes.join(',')
-    };
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: editTarget ? 'updateUser' : 'addUser', targetUsername: editTarget || undefined, username: currentCreds.username, password: currentCreds.password, userData }) });
-      const json = await res.json();
-      if (json.success) { allUsers = json.users || []; renderUsersTable(); resetUserForm(); }
-      else alert(json.error || 'تعذر الحفظ');
-    } catch (err) { alert('خطأ: ' + err.message); }
-    finally { btn.disabled = false; btn.innerText = '💾 حفظ المستخدم والصلاحيات'; }
-  }
-  async function toggleUserStatus(targetUsername, btn) {
-    btn.disabled = true;
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'toggleUserStatus', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
-      const json = await res.json();
-      if (json.success) { allUsers = json.users || []; renderUsersTable(); }
-      else alert(json.error || 'تعذر تغيير الحالة');
-    } finally { btn.disabled = false; }
-  }
-  async function deleteUser(targetUsername, btn) {
-    if (!confirm(`⚠️ حذف (${targetUsername})؟`)) return;
-    btn.disabled = true;
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'deleteUser', username: currentCreds.username, password: currentCreds.password, targetUsername }) });
-      const json = await res.json();
-      if (json.success) { allUsers = json.users || []; renderUsersTable(); }
-      else alert(json.error || 'تعذر الحذف');
-    } finally { btn.disabled = false; }
-  }
-
-  // ==================== التنقل والشحنات ====================
-  function switchTab(tab) {
-    if (!getAllowedTabsList(currentUser).includes(tab)) return;
-    ['table', 'exporters', 'factories', 'track', 'tariff', 'admin'].forEach(t => {
-      document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = tab === t ? 'block' : 'none';
-      const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) btn.classList.toggle('active', tab === t);
-    });
-    if (tab === 'track') {
-      populateCarrierSelect();
-      const q = (document.getElementById('trackQuery').value || '').trim();
-      const det = detectCarrier(q);
-      renderDefaultCarrierGrid(q, det ? det.carrier.code : '');
-    }
-    if (tab === 'tariff') filterTariff();
-    if (tab === 'exporters') renderExportersTable();
-    if (tab === 'factories') renderFactoriesTable();
-    if (tab === 'admin') renderUsersTable();
-  }
-  function calcCurrency() { const amt = parseFloat(document.getElementById('calcAmount').value)||0, rate = parseFloat(document.getElementById('calcRate').value)||0; document.getElementById('calcResult').innerText = `= ${(amt*rate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ج.م`; }
-  function filterTariff() { const q = (document.getElementById('tariffSearch').value||'').trim().toLowerCase(); document.getElementById('tariffTableBody').innerHTML = tariffData.filter(t => t.code.includes(q)||t.desc.includes(q)).map(t => `<tr><td><strong>${escapeHtml(t.code)}</strong></td><td>${escapeHtml(t.desc)}</td><td>${escapeHtml(t.rate)}</td><td>${escapeHtml(t.note)}</td></tr>`).join(''); }
-  document.addEventListener('click', (e) => { const w = document.getElementById('multiSelectWrapper'); if (w && !w.contains(e.target)) document.getElementById('multiSelectDropdown').classList.remove('open'); });
-  function toggleMultiSelect() { if (!document.getElementById('multiSelectBtn').disabled) document.getElementById('multiSelectDropdown').classList.toggle('open'); }
-  function updateMultiSelectLabel() { const c = selectedFilterValues.size; document.getElementById('multiSelectLabel').innerText = c === 0 ? '-- الكل --' : (c <= 2 ? [...selectedFilterValues].join('، ') : `محدد (${c})`); }
-  function populateFilterValues(preserve = false) {
-    const colKey = document.getElementById('filterColumnSelect').value; if (!preserve) selectedFilterValues.clear();
-    if (!colKey) { document.getElementById('multiSelectOptions').innerHTML = ''; document.getElementById('multiSelectBtn').disabled = true; updateMultiSelectLabel(); renderTable(); return; }
-    const vals = [...new Set(allShipments.map(s => String(s[colKey]||'').trim()).filter(v => v && v !== '-'))].sort();
-    document.getElementById('multiSelectOptions').innerHTML = vals.map(v => `<label class="ms-option"><input type="checkbox" value="${escapeHtml(v)}" ${selectedFilterValues.has(v)?'checked':''} onchange="onFilterCheckboxChange(this)"><span>${escapeHtml(v)}</span></label>`).join('');
-    document.getElementById('multiSelectBtn').disabled = vals.length === 0; updateMultiSelectLabel(); renderTable();
-  }
-  function onFilterCheckboxChange(cb) { if (cb.checked) selectedFilterValues.add(cb.value); else selectedFilterValues.delete(cb.value); updateMultiSelectLabel(); renderTable(); }
-  function selectAllFilterValues(all) { selectedFilterValues.clear(); document.querySelectorAll('#multiSelectOptions input[type="checkbox"]').forEach(cb => { cb.checked = all; if (all) selectedFilterValues.add(cb.value); }); updateMultiSelectLabel(); renderTable(); }
-  function resetFilters() { document.getElementById('searchInput').value=''; document.getElementById('filterColumnSelect').value=''; selectedFilterValues.clear(); document.getElementById('multiSelectOptions').innerHTML=''; document.getElementById('multiSelectBtn').disabled=true; renderTable(); }
-  function cleanDate(val) { const s = String(val||''); return (s.includes('T') && s.length >= 10) ? s.substring(0, 10) : s; }
-  function renderEtaProgress(s) {
-    const etaStr = cleanDate(s['موعد وصول']); if (!etaStr || etaStr === '-') return `<td style="color:#94a3b8;">-</td>`;
-    const etaDate = new Date(etaStr + 'T00:00:00'); if (isNaN(etaDate.getTime())) return `<td>${escapeHtml(etaStr)}</td>`;
-    const today = new Date(); today.setHours(0,0,0,0); const daysLeft = Math.round((etaDate - today) / 86400000);
-    let pct = Math.max(6, Math.min(100, Math.round(((30 - daysLeft)/30)*100))), st = 'sailing', lbl = `باقي ${daysLeft} يوم`, ico = '🚢';
-    if (daysLeft <= 0) { pct = 100; st = 'arrived'; lbl = daysLeft === 0 ? 'تصل اليوم!' : `وصلت (منذ ${Math.abs(daysLeft)} يوم)`; ico = '⚓'; }
-    else if (daysLeft <= 3) { st = 'soon'; lbl = `باقي ${daysLeft} أيام`; }
-    return `<td class="eta-cell"><div class="eta-box ${st}"><div class="eta-top"><span class="eta-date">${escapeHtml(etaStr)}</span><span class="eta-tag ${st}">${escapeHtml(lbl)}</span></div><div class="sea-track"><div class="sea-fill ${st}" style="width:${pct}%;"></div><span class="ship-icon" style="right:${pct}%;">${ico}</span></div></div></td>`;
-  }
-  function updateStats() {
-    document.getElementById('totalCount').innerText = allShipments.length;
-    document.getElementById('approvedCount').innerText = allShipments.filter(s => String(s['الحاله']).includes('معتمد')).length;
-    document.getElementById('pendingCount').innerText = allShipments.filter(s => !String(s['الحاله']).includes('معتمد')).length;
-  }
-  function renderTable() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const filterCol = document.getElementById('filterColumnSelect').value;
-    const canDelete = currentUser && currentUser.role === 'ADMIN';
-    const visCols = getVisibleColumns();
-    const filtered = allShipments.filter(s => Object.values(s).some(v => String(v).toLowerCase().includes(q)) && (!filterCol || selectedFilterValues.size === 0 || selectedFilterValues.has(String(s[filterCol]||'').trim())));
-    document.getElementById('filteredCount').innerText = filtered.length;
-    document.getElementById('tableBody').innerHTML = filtered.map(s => `<tr>${visCols.map(col => {
-      if (col.type === 'action') return `<td><div class="action-btns"><button class="btn btn-edit" onclick="openModalByRow('${escapeHtml(s._rowIndex)}')">تعديل</button>${canDelete?`<button class="btn btn-delete" onclick="deleteShipment('${escapeHtml(s._rowIndex)}','${escapeHtml(s['م']||'').replace(/'/g,"\\'")}',this)">حذف</button>`:''}</div></td>`;
-      if (col.type === 'eta') return renderEtaProgress(s);
-      let val = s[col.key] !== undefined && s[col.key] !== null ? s[col.key] : '';
-      if (col.type === 'date') val = cleanDate(val);
-      if (col.type === 'badge') { const st = String(val); return `<td><span class="badge ${st.includes('معتمد')?'badge-approved':(st.includes('اسيد')?'badge-acid':'badge-other')}">${escapeHtml(st)}</span></td>`; }
-      return `<td style="${col.mono?'font-family:monospace;font-weight:700;':''}${col.danger?'color:#dc2626;':''}">${col.bold?`<strong>${escapeHtml(val)}</strong>`:escapeHtml(val)}</td>`;
-    }).join('')}</tr>`).join('');
-  }
-  function openModalByRow(idx) { const s = allShipments.find(x => String(x._rowIndex) === String(idx)); if (s) openModal(s); }
-  function openModal(shipment = null) {
-    document.getElementById('shipmentForm').reset();
-    if (shipment) {
-      document.getElementById('modalTitle').innerText = `تعديل الشحنة رقم (${shipment['م']})`;
-      document.getElementById('_rowIndex').value = shipment._rowIndex;
-      formFields.forEach(f => { const el = document.getElementById('f_' + f); if (el) el.value = el.type === 'date' ? cleanDate(shipment[f]) : (shipment[f] || ''); });
-    } else { document.getElementById('modalTitle').innerText = 'إضافة شحنة جديدة'; document.getElementById('_rowIndex').value = ''; }
-    document.getElementById('shipmentModal').style.display = 'flex';
-  }
-  function closeModal() { document.getElementById('shipmentModal').style.display = 'none'; }
-  document.getElementById('shipmentForm').addEventListener('submit', async function(e) {
-    e.preventDefault(); const btn = document.getElementById('saveBtn'); btn.disabled = true; btn.innerText = 'جاري الحفظ...';
-    const rowIndex = document.getElementById('_rowIndex').value, data = {};
-    formFields.forEach(f => { const el = document.getElementById('f_' + f); if (el) data[f] = el.value; });
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: rowIndex ? 'update' : 'add', username: currentCreds.username, password: currentCreds.password, _rowIndex: rowIndex ? Number(rowIndex) : null, data }) });
-      const json = await res.json(); if (!json.success) alert(json.error || 'تعذر الحفظ'); else { closeModal(); await fetchData(); }
-    } finally { btn.disabled = false; btn.innerText = '💾 حفظ البيانات في الشيت'; }
-  });
-  async function deleteShipment(rowIndex, serialNum, btnEl) {
-    if (!confirm(`⚠️ حذف الشحنة (${serialNum})؟`)) return;
-    btnEl.disabled = true;
-    try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'delete', username: currentCreds.username, password: currentCreds.password, _rowIndex: Number(rowIndex) }) });
-      const json = await res.json();
-      if (!json.success) { alert(json.error || 'تعذر الحذف'); return; }
-      await fetchData();
-    } finally { btnEl.disabled = false; }
-  }
-
-  // ==================== التتبع المباشر (حاوية + بوليصة) ====================
-  function renderQuickPills() {
-    const pills = [];
-    allShipments.forEach(s => {
-      const val = String(s['رقم الحاوية'] || s['رقم البوليصه'] || '').trim();
-      if (val && pills.length < 6 && !pills.includes(val)) pills.push(val);
-    });
-    document.getElementById('quickTrackPills').innerHTML = pills.map(v =>
-      `<span class="pill" onclick="document.getElementById('trackQuery').value='${escapeHtml(v).replace(/'/g,"\\'")}'; runDirectTracking({ autoOpen: false });">${escapeHtml(v)}</span>`
-    ).join('');
-  }
-
-  function clearDirectTracking() {
-    document.getElementById('trackQuery').value = '';
-    document.getElementById('trackCarrierSelect').value = 'AUTO';
-    document.getElementById('carrierFilterInput').value = '';
-    document.getElementById('trackDetectBanner').style.display = 'none';
-    document.getElementById('localMatchResultArea').innerHTML = '';
-    renderDefaultCarrierGrid('', '');
-  }
-
-  function onTrackInput() {
-    const q = (document.getElementById('trackQuery').value || '').trim();
-    const sel = document.getElementById('trackCarrierSelect');
-    if (sel && sel.value === 'AUTO') {
-      const det = detectCarrier(q);
-      renderDefaultCarrierGrid(q, det ? det.carrier.code : '');
-    }
-  }
-
-  function renderDefaultCarrierGrid(query, matchedCode = '') {
-    const q = (document.getElementById('carrierFilterInput')?.value || '').trim().toLowerCase();
-    const countEl = document.getElementById('carriersCount');
-    if (countEl) countEl.textContent = carriers.length;
-
-    const list = carriers.filter(c =>
-      !q ||
-      c.name.toLowerCase().includes(q) ||
-      c.code.toLowerCase().includes(q) ||
-      c.containerPrefixes.some(p => p.toLowerCase().includes(q)) ||
-      (c.blPrefixes || []).some(p => p.toLowerCase().includes(q))
-    );
-
-    document.getElementById('directLinksArea').innerHTML = `
-      <div class="carriers-grid">
-        ${list.map(c => {
-          const isMatch = matchedCode && c.code === matchedCode;
-          return `
-            <a class="carrier-card ${isMatch ? 'carrier-card--matched' : ''}"
-               href="${c.url}" target="_blank" rel="noopener noreferrer"
-               onclick="copyTrackingValue(document.getElementById('trackQuery').value.trim())">
-              <div class="carrier-name">${escapeHtml(c.name)} ${isMatch ? '✅' : ''}</div>
-              <div class="carrier-prefix">CNT: ${escapeHtml(c.containerPrefixes.join(' • '))}</div>
-              <div class="carrier-cta">نسخ الرقم وفتح التتبع ↗</div>
-            </a>
-          `;
-        }).join('')}
+  function initCarriers() {
+    const sel = document.getElementById("carrierSelect");
+    const grid = document.getElementById("carriersGrid");
+    sel.innerHTML = CARRIERS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+    grid.innerHTML = CARRIERS.map(c => `
+      <div class="line-card">
+        <div><strong>${c.name}</strong><div style="font-size:11px;color:#64748b;">بادئات: ${c.prefixes.join(", ")}</div></div>
+        <a href="${c.url}" target="_blank" rel="noopener">فتح التتبع ↗</a>
       </div>
-    `;
+    `).join("");
   }
 
-  async function runDirectTracking(opts = { autoOpen: true }) {
-    const rawInput = (document.getElementById('trackQuery').value || '').trim();
-    const parsed = parseTrackingIdentifier(rawInput);
-    const q = parsed.clean;
-    const selVal = document.getElementById('trackCarrierSelect').value;
-    const banner = document.getElementById('trackDetectBanner');
-    const resultArea = document.getElementById('localMatchResultArea');
-
-    if (!q) {
-      banner.style.display = 'flex';
-      banner.className = 'track-alert track-alert--warn';
-      banner.textContent = 'اكتب رقم الحاوية (ISO 6346) أو رقم البوليصة أو ACID أولاً.';
-      resultArea.innerHTML = '';
-      renderDefaultCarrierGrid('', '');
+  function detectCarrier() {
+    const raw = document.getElementById("trackingInput").value.trim().toUpperCase().replace(/\s+/g, "");
+    const el = document.getElementById("detectResult");
+    if (!raw) {
+      el.textContent = "التوكيل المكتشف: —";
       return;
     }
-
-    const copied = await copyTrackingValue(q);
-
-    const qLow = q.toLowerCase();
-    const matches = allShipments.filter(s =>
-      [s['رقم الحاوية'], s['رقم البوليصه'], s['ACID NO.'], s['رقم الفاتورة'], s['مصنع'], s['العميل']]
-        .some(v => String(v || '').toLowerCase().includes(qLow))
+    const prefix4 = raw.slice(0, 4);
+    const idx = CARRIERS.findIndex(c =>
+      c.prefixes.some(p => prefix4.startsWith(p) || raw.startsWith(p)) ||
+      c.name.toUpperCase().includes(raw)
     );
-
-    if (matches.length) {
-      resultArea.innerHTML = matches.map(s => `
-        <div class="track-card">
-          <div class="track-result-head">
-            <div><strong>${escapeHtml(s['مصنع'] || '-')}</strong> — <span>${escapeHtml(s['الصنف'] || '-')}</span></div>
-            <span class="badge ${String(s['الحاله'] || '').includes('معتمد') ? 'badge-approved' : 'badge-acid'}">${escapeHtml(s['الحاله'] || 'قيد الإجراء')}</span>
-          </div>
-          <div class="track-meta-grid">
-            <div class="track-meta-box"><div class="track-meta-label">العميل</div><div class="track-meta-value">${escapeHtml(s['العميل'] || '-')}</div></div>
-            <div class="track-meta-box"><div class="track-meta-label">رقم الحاوية</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['رقم الحاوية'] || '-')}</div></div>
-            <div class="track-meta-box"><div class="track-meta-label">رقم البوليصة</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['رقم البوليصه'] || '-')}</div></div>
-            <div class="track-meta-box"><div class="track-meta-label">ACID NO.</div><div class="track-meta-value" style="font-family:monospace;">${escapeHtml(s['ACID NO.'] || '-')}</div></div>
-            <div class="track-meta-box"><div class="track-meta-label">الميناء</div><div class="track-meta-value">${escapeHtml(s['ميناء'] || 'Sokhna')}</div></div>
-            <div class="track-meta-box"><div class="track-meta-label">تاريخ الوصول</div><div class="track-meta-value">${escapeHtml(formatArrivalBadge(s['موعد وصول']))}</div></div>
-          </div>
-        </div>
-      `).join('');
+    if (idx >= 0) {
+      document.getElementById("carrierSelect").value = idx;
+      el.textContent = `التوكيل المكتشف: ${CARRIERS[idx].name} (${raw.slice(0, 4)})`;
     } else {
-      resultArea.innerHTML = `
-        <div class="track-alert track-alert--warn">
-          <span>لم يتم العثور على شحنة مطابقة داخل جدول الشحنات؛ سيتم الاعتماد على الكشف التلقائي للتوكيل.</span>
-        </div>
-      `;
-    }
-
-    const manualCarrier = selVal && selVal !== 'AUTO' ? carriers.find(c => c.code === selVal) : null;
-    const detected = detectCarrier(q);
-    const carrier = manualCarrier || (detected ? detected.carrier : null);
-    renderDefaultCarrierGrid(q, carrier ? carrier.code : '');
-
-    let typeChip = '<span class="id-chip">بوليصة / مرجع</span>';
-    if (parsed.type === 'CONTAINER') {
-      typeChip = parsed.iso.checkValid
-        ? '<span class="id-chip id-chip--valid">حاوية ISO 6346 صحيحة ✓</span>'
-        : `<span class="id-chip id-chip--warn">حاوية ISO (تحقق متوقع: ${parsed.iso.expectedCheck})</span>`;
-    }
-
-    banner.style.display = 'flex';
-    const copyNote = copied ? 'تم نسخ الرقم للحافظة ✅' : 'انسخ الرقم يدوياً من الخانة';
-    if (carrier) {
-      banner.className = 'track-alert track-alert--ok';
-      const sourceLabel = manualCarrier
-        ? 'التوكيل المختار'
-        : (detected?.matchedBy === 'CONTAINER_ISO' ? 'تم تحديد التوكيل بدقة من رقم الحاوية' : 'تم تحديد التوكيل تلقائياً');
-      banner.innerHTML = `
-        <span>${sourceLabel}: <strong>${escapeHtml(carrier.name)}</strong> ${typeChip} (${copyNote}).</span>
-        <span style="display:flex;gap:12px;align-items:center;">
-          <button type="button" onclick="copyTrackingValue('${escapeHtml(q).replace(/'/g,"\\'")}')">إعادة نسخ</button>
-          <a href="${carrier.url}" target="_blank" rel="noopener noreferrer">فتح صفحة ${escapeHtml(carrier.name)} ↗</a>
-        </span>
-      `;
-      if (opts.autoOpen) {
-        const win = window.open(carrier.url, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          banner.innerHTML += `<span style="color:#b45309;"> (المتصفح منع الفتح التلقائي — اضغط الرابط)</span>`;
-        }
-      }
-    } else {
-      banner.className = 'track-alert track-alert--warn';
-      banner.innerHTML = `<span>تعذر تحديد التوكيل تلقائياً من الرقم المدخل (<strong>${escapeHtml(q)}</strong>) ${typeChip}. اختر التوكيل المناسب من القائمة بالأسفل (${copyNote}).</span>`;
+      el.textContent = `لم يتم التعرف على البادئة (${prefix4}) — اختر التوكيل يدويًا`;
     }
   }
 
-  const saved = sessionStorage.getItem('embratour_session');
-  if (saved) { try { const p = JSON.parse(saved); currentUser = p.user; currentCreds = p.creds; unlockApp(); } catch (e) { sessionStorage.removeItem('embratour_session'); } }
+  function trackShipment() {
+    const val = document.getElementById("trackingInput").value.trim().toUpperCase();
+    const idx = Number(document.getElementById("carrierSelect").value || 0);
+    const c = CARRIERS[idx];
+    if (!c) return;
+
+    if (val && navigator.clipboard) {
+      navigator.clipboard.writeText(val).catch(() => {});
+    }
+
+    let targetUrl = c.url;
+    if (val && c.paramUrl) {
+      targetUrl = c.paramUrl.replace("{ref}", encodeURIComponent(val));
+    }
+
+    showToast(val ? `تم نسخ ${val} وفتح ${c.name}` : `فتح ${c.name}`);
+    window.open(targetUrl, "_blank", "noopener");
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("panel-" + id).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function openNafeza(value) {
+    const trimmed = (value || "").trim();
+    if (trimmed && navigator.clipboard) navigator.clipboard.writeText(trimmed).catch(() => {});
+    window.open("https://www.nafeza.gov.eg/ar/tariff", "_blank", "noopener");
+  }
+
+  const norm = s => (s || "").toString().toLowerCase().trim();
+
+  async function runSearch() {
+    const q = document.getElementById("tariffQuery").value.trim();
+    const source = document.getElementById("sourceFilter").value;
+    const statusEl = document.getElementById("tariffStatus");
+
+    const localMatches = (source === "sheet" ? [] : FABRIC_GPC_DB)
+      .filter(item => !q || norm(item.hsCode).includes(norm(q)) || norm(item.description).includes(norm(q)) || norm(item.gpcCode).includes(norm(q)))
+      .map(item => ({ source: "fabric", sourceLabel: "قماش 2026", hsCode: item.hsCode, description: item.description, duty: "—", vat: "—", tableDev: "—", gpcCode: item.gpcCode, notes: item.refPrice + " — " + item.notes }));
+
+    let sheetMatches = [];
+    let sheetError = false;
+    if (APPS_SCRIPT_URL && source !== "fabric") {
+      statusEl.textContent = "جاري البحث في Google Sheets...";
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?q=${encodeURIComponent(q)}`);
+        const rows = await res.json();
+        sheetMatches = (Array.isArray(rows) ? rows : []).map(r => ({
+          source: "sheet", sourceLabel: "نافذة / Sheets", hsCode: r.hsCode || "", description: r.description || "",
+          duty: r.duty || "-", vat: r.vat || "-", tableDev: `${r.tableTax || "-"} / ${r.devFee || "-"}`,
+          gpcCode: r.gpcCode || "-", notes: r.notes || "-"
+        }));
+      } catch (e) { sheetError = true; }
+    }
+
+    const all = [...sheetMatches, ...localMatches];
+    const tbody = document.getElementById("tariffBody");
+    statusEl.textContent = sheetError ? `تعذر الاتصال بالشيت؛ عرض ${all.length} نتيجة محلية.` : `عدد النتائج: ${all.length}`;
+    tbody.innerHTML = all.length ? all.map(r => `
+      <tr>
+        <td><span class="badge ${r.source === "fabric" ? "badge-fabric" : ""}">${r.sourceLabel}</span></td>
+        <td><strong>${esc(r.hsCode)}</strong></td>
+        <td>${esc(r.description)}</td>
+        <td>${esc(r.duty)}</td>
+        <td>${esc(r.vat)}</td>
+        <td>${esc(r.tableDev)}</td>
+        <td>${esc(r.gpcCode)}</td>
+        <td>${esc(r.notes)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="fillAcid('${escJs(r.hsCode)}','${escJs(r.gpcCode)}','${escJs(r.description)}')">لـ ACID</button>
+          <button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escJs(r.hsCode)}')">نافذة</button>
+        </td>
+      </tr>
+    `).join("") : `<tr><td colspan="9" style="text-align:center;color:#64748b;">لا توجد نتائج</td></tr>`;
+  }
+
+  function renderFabrics() {
+    const q = norm(document.getElementById("fabricFilter").value);
+    const list = FABRIC_GPC_DB.filter(x => !q || norm(x.hsCode).includes(q) || norm(x.description).includes(q) || norm(x.gpcCode).includes(q));
+    document.getElementById("fabricsBody").innerHTML = list.map(x => `
+      <tr><td><strong>${esc(x.hsCode)}</strong></td><td>${esc(x.description)}</td><td>${esc(x.gpcCode)}</td><td>${esc(x.refPrice)}</td><td>${esc(x.notes)}</td>
+      <td><button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escJs(x.hsCode)}')">تحقق</button></td></tr>
+    `).join("");
+  }
+
+  function fillAcid(hs, gpc, desc) {
+    document.getElementById("acidHs").value = hs;
+    document.getElementById("acidGpc").value = gpc;
+    document.getElementById("acidDesc").value = desc;
+    updateAcidPreview();
+    switchTab("acid", document.querySelectorAll(".tab-btn")[3]);
+    showToast("تم نقل البند إلى نموذج ACID");
+  }
+
+  function updateAcidPreview() {
+    ["AcidNum","Port","Importer","Exporter","Hs","Gpc","Desc"].forEach(k => {
+      document.getElementById("p" + k).textContent = document.getElementById("acid" + k).value || "—";
+    });
+  }
+
+  function exportFabricsCsv() {
+    const lines = ["HS_Code,Description,GPC_Code,Ref_Price,Notes"].concat(
+      FABRIC_GPC_DB.map(r => [r.hsCode, r.description, r.gpcCode, r.refPrice, r.notes].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
+    );
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "fabrics_gpc_2026.csv";
+    a.click();
+  }
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+  document.getElementById("tariffQuery").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+  document.getElementById("pDate").textContent = new Date().toLocaleDateString("ar-EG");
+  initCarriers(); renderFabrics(); runSearch(); updateAcidPreview();
 </script>
 </body>
 </html>
