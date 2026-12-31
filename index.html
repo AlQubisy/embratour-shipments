@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الإمبراطور — بوابة التتبع والتعريفة وACID</title>
+  <title>الإمبراطور — نظام التعريفة الجمركية وACID</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -17,41 +17,218 @@
       --accent: #b45309;
       --soft: #f8fafc;
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
-    header p { margin: 2px 0 0; font-size: 13px; color: #cbd5e1; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
-    .tab-btn.active { background: #fff; color: #0f172a; }
-    main { max-width: 1220px; margin: 22px auto; padding: 0 16px 40px; }
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #0f172a;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
     .panel.active { display: block; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
-    .grow { flex: 1 1 260px; }
-    button { border: none; border-radius: 8px; padding: 10px 15px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .search-grow {
+      flex: 1 1 280px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-nafeza { background: var(--nafeza); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--ink); }
     .btn-print { background: var(--accent); color: #fff; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .grid-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
-    .line-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--soft); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .line-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 13px; }
-    .status { font-size: 13px; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
-    th { background: var(--soft); color: #334155; font-weight: 700; white-space: nowrap; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dbeafe; color: #1e40af; }
-    .badge-fabric { background: #fef3c7; color: #92400e; }
-    .acid-sheet { border: 1px solid #94a3b8; border-radius: 10px; padding: 20px; background: #fff; margin-top: 16px; }
-    .acid-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
-    .toast { position: fixed; bottom: 20px; left: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99; }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      color: #334155;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-fabric {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .acid-sheet {
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      padding: 20px;
+      background: #fff;
+      margin-top: 16px;
+    }
+
+    .acid-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+
     .toast.show { opacity: 1; }
+
     @media print {
       header, .no-print, .tabs, .toast { display: none !important; }
       body { background: #fff; }
@@ -67,35 +244,20 @@
 <header>
   <div>
     <h1>الإمبراطور للاستيراد والتصدير والتخليص الجمركي</h1>
-    <p>تتبع الشحنات والتوكيلات الملاحية • التعريفة ونافذة • منشور القماش 2026 وGPC • ACID</p>
+    <p>بحث التعريفة الجمركية (محلي + منشور القماش 2026 + GPC) وتحقق نافذة وطباعة ACID</p>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('tracking', this)">تتبع الشحنات</button>
-    <button class="tab-btn" onclick="switchTab('tariff', this)">التعريفة والبحث</button>
-    <button class="tab-btn" onclick="switchTab('fabrics', this)">القماش 2026 وGPC</button>
-    <button class="tab-btn" onclick="switchTab('acid', this)">نموذج ACID</button>
+    <button class="tab-btn active" onclick="switchTab('tariff', this)">التعريفة والبحث</button>
+    <button class="tab-btn" onclick="switchTab('fabrics', this)">منشور القماش 2026 وGPC</button>
+    <button class="tab-btn" onclick="switchTab('acid', this)">نموذج ACID للطباعة</button>
   </div>
 </header>
 
 <main>
-  <!-- تتبع الشحنات -->
-  <section id="panel-tracking" class="panel active">
+  <!-- تبويب 1: البحث في التعريفة -->
+  <section id="panel-tariff" class="panel active">
     <div class="toolbar">
-      <input type="text" id="trackingInput" class="grow" placeholder="أدخل رقم الحاوية (ISO 6346) أو رقم البوليصة للكشف التلقائي..." oninput="detectCarrier()">
-      <select id="carrierSelect" style="width:auto;min-width:210px;"></select>
-      <button class="btn-primary" onclick="trackShipment()">نسخ وفتح التتبع ↗</button>
-    </div>
-    <div class="status">
-      <span id="detectResult">التوكيل المكتشف: —</span>
-      <span>بدون API خارجي — روابط مباشرة للتوكيلات</span>
-    </div>
-    <div id="carriersGrid" class="grid-lines"></div>
-  </section>
-
-  <!-- التعريفة -->
-  <section id="panel-tariff" class="panel">
-    <div class="toolbar">
-      <input type="text" id="tariffQuery" class="grow" placeholder="ابحث برقم البند (HS Code)، وصف الصنف، أو كود GPC...">
+      <input type="text" id="tariffQuery" class="search-grow" placeholder="ابحث برقم البند (HS Code)، وصف الصنف، أو كود GPC...">
       <select id="sourceFilter" style="width:auto;min-width:170px;">
         <option value="all">كل المصادر</option>
         <option value="sheet">قاعدة نافذة / Sheets</option>
@@ -104,15 +266,25 @@
       <button class="btn-primary" onclick="runSearch()">بحث فوري</button>
       <button class="btn-nafeza" onclick="openNafeza(document.getElementById('tariffQuery').value)">فتح نافذة ↗</button>
     </div>
+
     <div class="status">
-      <span id="tariffStatus">جاهز للبحث</span>
-      <span>متصل بـ Google Apps Script</span>
+      <span id="tariffStatus">جاهز للبحث — اكتب كلمة أو رقم بند واضغط Enter.</span>
+      <span id="configHint">وضع العمل: متصل بـ Google Sheets (Apps Script) + بيانات مدمجة</span>
     </div>
+
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>المصدر</th><th>رقم البند</th><th>وصف الصنف</th><th>الجمرك</th><th>قيمة مضافة</th><th>جدول / تنمية</th><th>GPC</th><th>ملاحظات</th><th>إجراء</th>
+            <th>المصدر</th>
+            <th>رقم البند</th>
+            <th>وصف الصنف</th>
+            <th>الجمرك</th>
+            <th>قيمة مضافة</th>
+            <th>جدول / تنمية</th>
+            <th>GPC</th>
+            <th>السعر الاسترشادي / ملاحظات</th>
+            <th>إجراء</th>
           </tr>
         </thead>
         <tbody id="tariffBody"></tbody>
@@ -120,52 +292,87 @@
     </div>
   </section>
 
-  <!-- القماش 2026 وGPC -->
+  <!-- تبويب 2: منشور القماش 2026 وGPC -->
   <section id="panel-fabrics" class="panel">
     <div class="toolbar">
-      <input type="text" id="fabricFilter" class="grow" placeholder="تصفية أصناف القماش 2026 أو GPC..." oninput="renderFabrics()">
+      <input type="text" id="fabricFilter" class="search-grow" placeholder="تصفية أصناف القماش 2026 أو أكواد GPC..." oninput="renderFabrics()">
       <button class="btn-secondary" onclick="exportFabricsCsv()">تصدير CSV</button>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>البند</th><th>الصنف</th><th>GPC</th><th>السعر المرجعي</th><th>ملاحظات</th><th>إجراء</th></tr>
+          <tr>
+            <th>البند الجمركي</th>
+            <th>الصنف</th>
+            <th>كود GPC</th>
+            <th>السعر المقبول / الاسترشادي</th>
+            <th>ملاحظات</th>
+            <th>إجراء</th>
+          </tr>
         </thead>
         <tbody id="fabricsBody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- ACID -->
+  <!-- تبويب 3: مولد تفاصيل ACID للطباعة (A4) -->
   <section id="panel-acid" class="panel">
     <div class="no-print">
       <div class="grid-2">
-        <div><label>رقم ACID</label><input type="text" id="acidNum"></div>
-        <div><label>الميناء</label><input type="text" id="acidPort" value="ميناء السخنة (Sokhna Port)"></div>
-        <div><label>المستورد</label><input type="text" id="acidImporter" value="الإمبراطور للاستيراد والتصدير والتخليص الجمركي"></div>
-        <div><label>المصدر / المورد</label><input type="text" id="acidExporter"></div>
-        <div><label>رقم البند (HS)</label><input type="text" id="acidHs"></div>
-        <div><label>كود GPC</label><input type="text" id="acidGpc"></div>
+        <div>
+          <label>رقم ACID</label>
+          <input type="text" id="acidNum" placeholder="مثال: 260123456789">
+        </div>
+        <div>
+          <label>الميناء</label>
+          <input type="text" id="acidPort" value="ميناء السخنة (Sokhna Port)">
+        </div>
+        <div>
+          <label>المستورد</label>
+          <input type="text" id="acidImporter" value="الإمبراطور للاستيراد والتصدير والتخليص الجمركي">
+        </div>
+        <div>
+          <label>المصدر / المورد</label>
+          <input type="text" id="acidExporter" placeholder="اسم الشركة المصدرة">
+        </div>
+        <div>
+          <label>رقم البند (HS Code)</label>
+          <input type="text" id="acidHs" placeholder="مثال: 5407.61">
+        </div>
+        <div>
+          <label>كود GPC</label>
+          <input type="text" id="acidGpc" placeholder="مثال: 10000210">
+        </div>
       </div>
-      <div style="margin-bottom:14px;"><label>وصف البضاعة</label><textarea id="acidDesc" rows="2"></textarea></div>
+      <div style="margin-bottom:14px;">
+        <label>وصف البضاعة وملاحظات التخليص</label>
+        <textarea id="acidDesc" rows="2" placeholder="وصف تفصيلي للأصناف والكميات والمنشأ..."></textarea>
+      </div>
       <div class="toolbar">
         <button class="btn-primary" onclick="updateAcidPreview()">تحديث المعاينة</button>
-        <button class="btn-print" onclick="window.print()">طباعة A4 / PDF</button>
+        <button class="btn-print" onclick="window.print()">طباعة A4 / حفظ PDF</button>
       </div>
     </div>
+
     <div class="acid-sheet">
       <div class="acid-head">
-        <div><strong>بيان شحنة ACID — الإمبراطور</strong><div style="font-size:12px;color:#475569;">elembratour.logistics@gmail.com</div></div>
-        <div style="text-align:left;font-size:13px;"><div>رقم ACID: <strong id="pAcidNum">—</strong></div><div>التاريخ: <span id="pDate"></span></div></div>
+        <div>
+          <strong>بيان شحنة ACID — الإمبراطور</strong>
+          <div style="font-size:12px;color:#475569;">elembratour.logistics@gmail.com</div>
+        </div>
+        <div style="text-align:left;font-size:13px;">
+          <div>رقم ACID: <strong id="pAcidNum">—</strong></div>
+          <div>التاريخ: <span id="pDate"></span></div>
+        </div>
       </div>
       <table>
         <tbody>
           <tr><th style="width:28%;">الميناء</th><td id="pPort">—</td></tr>
           <tr><th>المستورد</th><td id="pImporter">—</td></tr>
           <tr><th>المصدر / المورد</th><td id="pExporter">—</td></tr>
-          <tr><th>رقم البند</th><td id="pHs">—</td></tr>
+          <tr><th>رقم البند (HS Code)</th><td id="pHs">—</td></tr>
           <tr><th>كود GPC</th><td id="pGpc">—</td></tr>
-          <tr><th>الوصف</th><td id="pDesc">—</td></tr>
+          <tr><th>وصف البضاعة والملاحظات</th><td id="pDesc">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -177,81 +384,34 @@
 <script>
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxw3Ivhp2u_MLWGYqxoSzpREroK0IKV76iB0-3IpkJzy7hTyfs2fE9d1CVIQ1Gau3uGg/exec";
 
-  const CARRIERS = [
-    { name: "Maersk", prefixes: ["MRKU", "MAEU", "MSKU", "MWCU"], url: "https://www.maersk.com/tracking/", paramUrl: "https://www.maersk.com/tracking/{ref}" },
-    { name: "MSC", prefixes: ["MSCU", "MEDU"], url: "https://www.msc.com/en/track-a-shipment" },
-    { name: "CMA CGM", prefixes: ["CMAU", "CGMU", "AXIU"], url: "https://www.cma-cgm.com/ebusiness/tracking" },
-    { name: "Hapag-Lloyd", prefixes: ["HLCU", "HLXU"], url: "https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html" },
-    { name: "ONE", prefixes: ["ONEU", "ONEY"], url: "https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking" },
-    { name: "Evergreen", prefixes: ["EGHU", "EISU", "EGLV"], url: "https://ct.shipmentlink.com/tvl2/tvlindex.jsp" },
-    { name: "COSCO", prefixes: ["COSU", "CCLU"], url: "https://elines.coscoshipping.com/ebusiness/cargoTracking" },
-    { name: "Yang Ming", prefixes: ["YMLU"], url: "https://www.yangming.com/e-service/track_trace/track_trace_cargo_tracking.aspx" },
-    { name: "HMM", prefixes: ["HDMU"], url: "https://www.hmm21.com/e-service/general/trackNTrace/trackNTrace.do" },
-    { name: "ZIM", prefixes: ["ZIMU"], url: "https://www.zim.com/tools/track-a-trace" },
-    { name: "Arkas Line", prefixes: ["ARKU"], url: "https://www.arkasline.com.tr/en/tracking" }
-  ];
-
   const FABRIC_GPC_DB = [
-    { hsCode: "5407.61", description: "أقمشة منسوجة من خيوط شعيرات تركيبية (بوليستر) غير مخلوطة", gpcCode: "10000210", refPrice: "راجع منشور القماش 2026", notes: "تحقق من نسبة التركيب وشهادة المنشأ" },
-    { hsCode: "5515.11", description: "أقمشة منسوجة من ألياف تركيبية غير مستمرة مخلوطة أساسًا بفسكوز", gpcCode: "10000214", refPrice: "راجع منشور القماش 2026", notes: "مطابقة الفاتورة مع CargoX" },
-    { hsCode: "6001.92", description: "أقمشة مصنرة قطيفة أو وبرية من ألياف تركيبية", gpcCode: "10000229", refPrice: "راجع منشور القماش 2026", notes: "مراجعة الوزن بالمتر المربع" }
+    {
+      hsCode: "5407.61",
+      description: "أقمشة منسوجة من خيوط شعيرات تركيبية (بوليستر) غير مخلوطة",
+      gpcCode: "10000210",
+      refPrice: "راجع منشور القماش 2026",
+      notes: "تحقق من نسبة التركيب وشهادة المنشأ"
+    },
+    {
+      hsCode: "5515.11",
+      description: "أقمشة منسوجة من ألياف تركيبية غير مستمرة مخلوطة أساسًا بفسكوز",
+      gpcCode: "10000214",
+      refPrice: "راجع منشور القماش 2026",
+      notes: "مطابقة الفاتورة مع CargoX"
+    },
+    {
+      hsCode: "6001.92",
+      description: "أقمشة مصنرة قطيفة أو وبرية من ألياف تركيبية",
+      gpcCode: "10000229",
+      refPrice: "راجع منشور القماش 2026",
+      notes: "مراجعة الوزن بالمتر المربع"
+    }
   ];
 
-  function initCarriers() {
-    const sel = document.getElementById("carrierSelect");
-    const grid = document.getElementById("carriersGrid");
-    sel.innerHTML = CARRIERS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
-    grid.innerHTML = CARRIERS.map(c => `
-      <div class="line-card">
-        <div><strong>${c.name}</strong><div style="font-size:11px;color:#64748b;">بادئات: ${c.prefixes.join(", ")}</div></div>
-        <a href="${c.url}" target="_blank" rel="noopener">فتح التتبع ↗</a>
-      </div>
-    `).join("");
-  }
-
-  function detectCarrier() {
-    const raw = document.getElementById("trackingInput").value.trim().toUpperCase().replace(/\s+/g, "");
-    const el = document.getElementById("detectResult");
-    if (!raw) {
-      el.textContent = "التوكيل المكتشف: —";
-      return;
-    }
-    const prefix4 = raw.slice(0, 4);
-    const idx = CARRIERS.findIndex(c =>
-      c.prefixes.some(p => prefix4.startsWith(p) || raw.startsWith(p)) ||
-      c.name.toUpperCase().includes(raw)
-    );
-    if (idx >= 0) {
-      document.getElementById("carrierSelect").value = idx;
-      el.textContent = `التوكيل المكتشف: ${CARRIERS[idx].name} (${raw.slice(0, 4)})`;
-    } else {
-      el.textContent = `لم يتم التعرف على البادئة (${prefix4}) — اختر التوكيل يدويًا`;
-    }
-  }
-
-  function trackShipment() {
-    const val = document.getElementById("trackingInput").value.trim().toUpperCase();
-    const idx = Number(document.getElementById("carrierSelect").value || 0);
-    const c = CARRIERS[idx];
-    if (!c) return;
-
-    if (val && navigator.clipboard) {
-      navigator.clipboard.writeText(val).catch(() => {});
-    }
-
-    let targetUrl = c.url;
-    if (val && c.paramUrl) {
-      targetUrl = c.paramUrl.replace("{ref}", encodeURIComponent(val));
-    }
-
-    showToast(val ? `تم نسخ ${val} وفتح ${c.name}` : `فتح ${c.name}`);
-    window.open(targetUrl, "_blank", "noopener");
-  }
-
-  function switchTab(id, btn) {
+  function switchTab(tabId, btn) {
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById("panel-" + id).classList.add("active");
+    document.getElementById("panel-" + tabId).classList.add("active");
     btn.classList.add("active");
   }
 
@@ -264,11 +424,16 @@
 
   function openNafeza(value) {
     const trimmed = (value || "").trim();
-    if (trimmed && navigator.clipboard) navigator.clipboard.writeText(trimmed).catch(() => {});
+    if (trimmed && navigator.clipboard) {
+      navigator.clipboard.writeText(trimmed).catch(() => {});
+      showToast("تم نسخ (" + trimmed + ") وفتح نافذة");
+    }
     window.open("https://www.nafeza.gov.eg/ar/tariff", "_blank", "noopener");
   }
 
-  const norm = s => (s || "").toString().toLowerCase().trim();
+  function normalize(str) {
+    return (str || "").toString().toLowerCase().trim();
+  }
 
   async function runSearch() {
     const q = document.getElementById("tariffQuery").value.trim();
@@ -276,85 +441,157 @@
     const statusEl = document.getElementById("tariffStatus");
 
     const localMatches = (source === "sheet" ? [] : FABRIC_GPC_DB)
-      .filter(item => !q || norm(item.hsCode).includes(norm(q)) || norm(item.description).includes(norm(q)) || norm(item.gpcCode).includes(norm(q)))
-      .map(item => ({ source: "fabric", sourceLabel: "قماش 2026", hsCode: item.hsCode, description: item.description, duty: "—", vat: "—", tableDev: "—", gpcCode: item.gpcCode, notes: item.refPrice + " — " + item.notes }));
+      .filter(item => {
+        if (!q) return true;
+        const nq = normalize(q);
+        return normalize(item.hsCode).includes(nq) ||
+               normalize(item.description).includes(nq) ||
+               normalize(item.gpcCode).includes(nq);
+      })
+      .map(item => ({
+        source: "fabric",
+        sourceLabel: "قماش 2026",
+        hsCode: item.hsCode,
+        description: item.description,
+        duty: "—",
+        vat: "—",
+        tableDev: "—",
+        gpcCode: item.gpcCode,
+        notes: item.refPrice + " — " + item.notes
+      }));
 
     let sheetMatches = [];
     let sheetError = false;
+
     if (APPS_SCRIPT_URL && source !== "fabric") {
       statusEl.textContent = "جاري البحث في Google Sheets...";
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?q=${encodeURIComponent(q)}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const rows = await res.json();
         sheetMatches = (Array.isArray(rows) ? rows : []).map(r => ({
-          source: "sheet", sourceLabel: "نافذة / Sheets", hsCode: r.hsCode || "", description: r.description || "",
-          duty: r.duty || "-", vat: r.vat || "-", tableDev: `${r.tableTax || "-"} / ${r.devFee || "-"}`,
-          gpcCode: r.gpcCode || "-", notes: r.notes || "-"
+          source: "sheet",
+          sourceLabel: "نافذة / Sheets",
+          hsCode: r.hsCode || "",
+          description: r.description || "",
+          duty: r.duty || "-",
+          vat: r.vat || "-",
+          tableDev: `${r.tableTax || "-"} / ${r.devFee || "-"}`,
+          gpcCode: r.gpcCode || "-",
+          notes: r.notes || "-"
         }));
-      } catch (e) { sheetError = true; }
+      } catch (e) {
+        sheetError = true;
+      }
     }
 
     const all = [...sheetMatches, ...localMatches];
-    const tbody = document.getElementById("tariffBody");
-    statusEl.textContent = sheetError ? `تعذر الاتصال بالشيت؛ عرض ${all.length} نتيجة محلية.` : `عدد النتائج: ${all.length}`;
-    tbody.innerHTML = all.length ? all.map(r => `
-      <tr>
-        <td><span class="badge ${r.source === "fabric" ? "badge-fabric" : ""}">${r.sourceLabel}</span></td>
-        <td><strong>${esc(r.hsCode)}</strong></td>
-        <td>${esc(r.description)}</td>
-        <td>${esc(r.duty)}</td>
-        <td>${esc(r.vat)}</td>
-        <td>${esc(r.tableDev)}</td>
-        <td>${esc(r.gpcCode)}</td>
-        <td>${esc(r.notes)}</td>
-        <td style="white-space:nowrap;">
-          <button class="btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="fillAcid('${escJs(r.hsCode)}','${escJs(r.gpcCode)}','${escJs(r.description)}')">لـ ACID</button>
-          <button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escJs(r.hsCode)}')">نافذة</button>
-        </td>
-      </tr>
-    `).join("") : `<tr><td colspan="9" style="text-align:center;color:#64748b;">لا توجد نتائج</td></tr>`;
+    renderTariffRows(all, q, sheetError);
   }
 
-  function renderFabrics() {
-    const q = norm(document.getElementById("fabricFilter").value);
-    const list = FABRIC_GPC_DB.filter(x => !q || norm(x.hsCode).includes(q) || norm(x.description).includes(q) || norm(x.gpcCode).includes(q));
-    document.getElementById("fabricsBody").innerHTML = list.map(x => `
-      <tr><td><strong>${esc(x.hsCode)}</strong></td><td>${esc(x.description)}</td><td>${esc(x.gpcCode)}</td><td>${esc(x.refPrice)}</td><td>${esc(x.notes)}</td>
-      <td><button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escJs(x.hsCode)}')">تحقق</button></td></tr>
+  function renderTariffRows(rows, q, sheetError = false) {
+    const tbody = document.getElementById("tariffBody");
+    const statusEl = document.getElementById("tariffStatus");
+
+    if (!rows.length) {
+      statusEl.textContent = sheetError
+        ? "تعذر الاتصال بـ Google Sheets؛ تأكد من صلاحية النشر (Anyone) أو اسم الورقة Tariff."
+        : (q
+            ? `لا توجد نتائج مطابقة لـ "${q}". يمكنك التحقق مباشرة من نافذة.`
+            : "لا توجد سجلات معروضة.");
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;">لا توجد نتائج</td></tr>`;
+      return;
+    }
+
+    statusEl.textContent = sheetError
+      ? `تعذر الاتصال بالشيت؛ عرض ${rows.length} نتيجة محلية فقط.`
+      : `عدد النتائج: ${rows.length}`;
+
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="badge ${r.source === "fabric" ? "badge-fabric" : ""}">${r.sourceLabel}</span></td>
+        <td><strong>${escapeHtml(r.hsCode)}</strong></td>
+        <td>${escapeHtml(r.description)}</td>
+        <td>${escapeHtml(r.duty)}</td>
+        <td>${escapeHtml(r.vat)}</td>
+        <td>${escapeHtml(r.tableDev)}</td>
+        <td>${escapeHtml(r.gpcCode)}</td>
+        <td>${escapeHtml(r.notes)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="fillAcidFromRow('${escapeJs(r.hsCode)}','${escapeJs(r.gpcCode)}','${escapeJs(r.description)}')">لـ ACID</button>
+          <button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escapeJs(r.hsCode)}')">نافذة</button>
+        </td>
+      </tr>
     `).join("");
   }
 
-  function fillAcid(hs, gpc, desc) {
+  function renderFabrics() {
+    const q = normalize(document.getElementById("fabricFilter").value);
+    const tbody = document.getElementById("fabricsBody");
+    const list = FABRIC_GPC_DB.filter(x =>
+      !q || normalize(x.hsCode).includes(q) || normalize(x.description).includes(q) || normalize(x.gpcCode).includes(q)
+    );
+
+    tbody.innerHTML = list.map(x => `
+      <tr>
+        <td><strong>${escapeHtml(x.hsCode)}</strong></td>
+        <td>${escapeHtml(x.description)}</td>
+        <td>${escapeHtml(x.gpcCode)}</td>
+        <td>${escapeHtml(x.refPrice)}</td>
+        <td>${escapeHtml(x.notes)}</td>
+        <td><button class="btn-nafeza" style="padding:6px 10px;font-size:12px;" onclick="openNafeza('${escapeJs(x.hsCode)}')">تحقق</button></td>
+      </tr>
+    `).join("");
+  }
+
+  function fillAcidFromRow(hs, gpc, desc) {
     document.getElementById("acidHs").value = hs;
     document.getElementById("acidGpc").value = gpc;
     document.getElementById("acidDesc").value = desc;
     updateAcidPreview();
-    switchTab("acid", document.querySelectorAll(".tab-btn")[3]);
+    switchTab("acid", document.querySelectorAll(".tab-btn")[2]);
     showToast("تم نقل البند إلى نموذج ACID");
   }
 
   function updateAcidPreview() {
-    ["AcidNum","Port","Importer","Exporter","Hs","Gpc","Desc"].forEach(k => {
-      document.getElementById("p" + k).textContent = document.getElementById("acid" + k).value || "—";
-    });
+    document.getElementById("pAcidNum").textContent = document.getElementById("acidNum").value || "—";
+    document.getElementById("pPort").textContent = document.getElementById("acidPort").value || "—";
+    document.getElementById("pImporter").textContent = document.getElementById("acidImporter").value || "—";
+    document.getElementById("pExporter").textContent = document.getElementById("acidExporter").value || "—";
+    document.getElementById("pHs").textContent = document.getElementById("acidHs").value || "—";
+    document.getElementById("pGpc").textContent = document.getElementById("acidGpc").value || "—";
+    document.getElementById("pDesc").textContent = document.getElementById("acidDesc").value || "—";
   }
 
   function exportFabricsCsv() {
-    const lines = ["HS_Code,Description,GPC_Code,Ref_Price,Notes"].concat(
-      FABRIC_GPC_DB.map(r => [r.hsCode, r.description, r.gpcCode, r.refPrice, r.notes].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
+    const header = ["HS_Code", "Description", "GPC_Code", "Ref_Price", "Notes"];
+    const lines = [header.join(",")].concat(
+      FABRIC_GPC_DB.map(r => [r.hsCode, r.description, r.gpcCode, r.refPrice, r.notes]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
     );
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+    a.href = URL.createObjectURL(blob);
     a.download = "fabrics_gpc_2026.csv";
     a.click();
   }
 
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  function escapeHtml(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
 
-  document.getElementById("tariffQuery").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+  function escapeJs(s) {
+    return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  }
+
+  document.getElementById("tariffQuery").addEventListener("keydown", e => {
+    if (e.key === "Enter") runSearch();
+  });
+
   document.getElementById("pDate").textContent = new Date().toLocaleDateString("ar-EG");
-  initCarriers(); renderFabrics(); runSearch(); updateAcidPreview();
+  renderFabrics();
+  runSearch();
+  updateAcidPreview();
 </script>
 </body>
 </html>
